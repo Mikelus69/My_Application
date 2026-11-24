@@ -92,3 +92,9 @@ Protokoll der Arbeit am Projekt mit Datum. Die Einträge bis zum 18.11.2026 sind
   - Jede Aufgabe vorab in einer Kopie des Repositorys Schritt für Schritt durchgespielt.
   - Plan aus sechs Blickwinkeln geprüft (Abgleich mit der Probe, Entwurf und Vorgaben, Android zur Laufzeit, Sicherheit im Backend, Ausführbarkeit, Doku), jeder Befund von zwei weiteren Prüfungen gegengeprüft. Die bestätigten Befunde sind eingearbeitet, etwa: Das Backend erkennt abgeschnittene Fotos, und ein im Hintergrund gespeichertes Formular kommt nach dem Beenden der App nicht wieder. Danach waren in der Kopie 137 Tests im Backend und 132 in der App grün, Lint meldete keine Fehler.
   - Übergabe auf den Stand mit Plan gebracht.
+
+## 23.11.2026 – Wechsel der Screens ohne Überblendung
+
+- Beim Wechsel zwischen den Tabs, zu Unterseiten und zwischen Login und Registrieren blendete Navigation Compose 0,7 Sekunden über. Dabei lagen beide Screens halb durchsichtig übereinander. Die Überblendung ist abgeschaltet.
+- Danach wirkte der Wechsel im Emulator noch unsauberer. Eine Aufnahme jedes einzelnen Frames zeigte den Grund: Navigation Compose zeichnet beim Wechsel einige Frames lang beide Screens. Die Screens hatten keinen eigenen Hintergrund, deshalb schien der untere voll durch. Jetzt liegt jeder Screen auf einem deckenden Hintergrund.
+- Geprüft im Emulator mit `screenrecord`: Vorher zeigten alle vier aufgenommenen Tab-Wechsel 2 bis 5 Frames mit beiden Screens, danach keiner mehr. Der Wechsel zur Karte, zu einer Unterseite und zurück zeigt ebenfalls kein Doppelbild. Testlauf: 111 Tests in der App, alle grün.
