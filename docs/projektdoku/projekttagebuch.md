@@ -92,3 +92,10 @@ Protokoll der Arbeit am Projekt mit Datum. Die Einträge bis zum 18.11.2026 sind
   - Jede Aufgabe vorab in einer Kopie des Repositorys Schritt für Schritt durchgespielt.
   - Plan aus sechs Blickwinkeln geprüft (Abgleich mit der Probe, Entwurf und Vorgaben, Android zur Laufzeit, Sicherheit im Backend, Ausführbarkeit, Doku), jeder Befund von zwei weiteren Prüfungen gegengeprüft. Die bestätigten Befunde sind eingearbeitet, etwa: Das Backend erkennt abgeschnittene Fotos, und ein im Hintergrund gespeichertes Formular kommt nach dem Beenden der App nicht wieder. Danach waren in der Kopie 137 Tests im Backend und 132 in der App grün, Lint meldete keine Fehler.
   - Übergabe auf den Stand mit Plan gebracht.
+
+## 23.11.2026 – Speichern einer Aktivität in einer Transaktion
+
+- **Speichern abgesichert:** Bei der Durchsicht der Architektur fiel auf, dass das Backend beim Anlegen einer Aktivität jeden Schritt in einer eigenen Transaktion ausführte. Beide Folgen sind behoben:
+  - Scheiterte das Freischalten der Achievements, blieb die Aktivität gespeichert, obwohl die App einen Fehler meldete. Jetzt bilden alle Schritte eine Transaktion: Scheitert einer, bleibt nichts gespeichert.
+  - Zwei gleichzeitige Speichervorgänge derselben Person konnten beide den Bonus für die neue Sportart und den Wochenziel-Bonus bekommen. Jetzt sperrt die Transaktion zuerst die Zeile der Person. Das zweite Speichern wartet und sieht danach die erste Aktivität.
+  - Zwei neue Tests stellen beide Fälle nach und schlugen vor der Änderung fehl. Testlauf: 122 Tests im Backend, alle grün.

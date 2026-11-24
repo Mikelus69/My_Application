@@ -5,6 +5,7 @@ import org.jetbrains.exposed.v1.core.dao.id.LongIdTable
 import org.jetbrains.exposed.v1.core.eq
 import org.jetbrains.exposed.v1.core.lowerCase
 import org.jetbrains.exposed.v1.core.or
+import org.jetbrains.exposed.v1.core.vendors.ForUpdateOption
 import org.jetbrains.exposed.v1.jdbc.Database
 import org.jetbrains.exposed.v1.jdbc.deleteWhere
 import org.jetbrains.exposed.v1.jdbc.insertAndGetId
@@ -35,6 +36,10 @@ data class UserRecord(
 class UserRepository(private val database: Database) {
     fun findById(id: Long): UserRecord? = transaction(database) {
         UsersTable.selectAll().where { UsersTable.id eq id }.singleOrNull()?.toRecord()
+    }
+
+    fun findByIdForUpdate(id: Long): UserRecord? = transaction(database) {
+        UsersTable.selectAll().where { UsersTable.id eq id }.forUpdate(ForUpdateOption.ForUpdate).singleOrNull()?.toRecord()
     }
 
     fun findByLogin(login: String): UserRecord? = transaction(database) {

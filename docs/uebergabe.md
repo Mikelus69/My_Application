@@ -1,6 +1,6 @@
 # TouchGrass – Übergabe
 
-Stand: 18.11.2026. Diese Datei fasst zusammen, was jemand braucht, um in einem neuen Chat oder als neue Person nahtlos weiterzumachen. Sie wird bei jedem größeren Schritt aktualisiert.
+Stand: 23.11.2026. Diese Datei fasst zusammen, was jemand braucht, um in einem neuen Chat oder als neue Person nahtlos weiterzumachen. Sie wird bei jedem größeren Schritt aktualisiert.
 
 **Für einen neuen Chat:** „Wir arbeiten an TouchGrass weiter. Lies zuerst `CLAUDE.md` und `docs/uebergabe.md`, dann machen wir mit dem ersten Punkt unter ‚Nächste Schritte‘ weiter.“
 
@@ -18,10 +18,10 @@ Abzugeben sind die laufende App, eine Projektdokumentation und eine Präsentatio
 ## Stand in Kürze
 
 - **Fertig und auf zwei Handys getestet:** das MVP aus Konten, Aktivitäten, Timer und Karte, Erfolgen, Statistik und Betrieb in der Cloud, dazu die Erweiterung Freunde.
-- **Danach dazugekommen:** Sportart-Auswahl mit Live-Suche, 25 Sportarten, Health-Check mit laufendem Commit, Tests der Wochengrenzen, App-Farben aus dem Logo.
+- **Danach dazugekommen:** Sportart-Auswahl mit Live-Suche, 25 Sportarten, Health-Check mit laufendem Commit, Tests der Wochengrenzen, App-Farben aus dem Logo, Speichern einer Aktivität in einer Transaktion.
 - **Entworfen und geplant, noch nicht gebaut:** Fotos zu Aktivitäten (M8).
 - **Begonnen:** die Projektdokumentation für die Berufsschule.
-- **Tests:** 120 im Backend und 111 in der App, alle grün.
+- **Tests:** 122 im Backend und 111 in der App, alle grün.
 
 ## Erledigt
 
@@ -41,6 +41,7 @@ Abzugeben sind die laufende App, eine Projektdokumentation und eine Präsentatio
 | Farben | 18.11. | eigenes Farbschema aus dem Logo statt Vorlagen-Lila | – |
 | Entwurf Fotos | 18.11. | Entwurf fertig und abgestimmt | `specs/2026-11-18-fotos-design.md` |
 | Plan Fotos | 18.11. | Umsetzungsplan M8 geschrieben und in einer Kopie des Repositorys durchgespielt | `plans/2026-11-18-m8-fotos.md` |
+| Transaktion beim Speichern | 23.11. | Anlegen einer Aktivität als eine Transaktion mit Sperre auf die Person: Scheitert ein Schritt, bleibt nichts gespeichert, und kein Bonus wird doppelt vergeben | – |
 
 Die Pläne liegen unter `docs/superpowers/plans/`, die Entwürfe unter `docs/superpowers/specs/`.
 
@@ -62,6 +63,7 @@ Die Pläne liegen unter `docs/superpowers/plans/`, die Entwürfe unter `docs/sup
 | JWT gilt 30 Tage, ohne Refresh. 401 nur bei fehlendem oder ungültigem Token, alle anderen Fehler 400 mit Feldname. | Die App meldet bei 401 ab, ein Tippfehler darf das nicht auslösen. |
 | Sichtbarkeit privat, Freunde oder öffentlich; die Regel steht nur an einer Stelle (`ActivityRepository`). | Karte, Details und künftig Fotos können nicht voneinander abweichen. |
 | Eine Freundschaft ist eine Zeile pro Paar mit eindeutigem Index. | Doppelte oder gleichzeitige Anfragen sind ausgeschlossen. |
+| Das Anlegen einer Aktivität ist eine Transaktion, die zuerst die Zeile der Person sperrt (READ COMMITTED). | Scheitert ein Schritt, bleibt nichts gespeichert. Ein gleichzeitiges zweites Anlegen wartet und vergibt keinen Bonus doppelt. |
 | Render und Neon im Gratis-Tarif, Region Frankfurt. | Kostenlos und in Deutschland. Der Server schläft nach 15 Minuten ein, deshalb wartet die App bis zu zwei Minuten und zeigt einen Hinweis. |
 | Geheimnisse (`DB_URL`, `JWT_SECRET`) nur bei Render, nie im Git. | Das Repository ist für mehrere Personen zugänglich. |
 | `/api/health` nennt den laufenden Commit. | Damit lässt sich prüfen, ob Render den gepushten Stand wirklich gebaut hat. |
