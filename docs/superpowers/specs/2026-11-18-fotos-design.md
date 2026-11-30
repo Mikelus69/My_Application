@@ -91,7 +91,7 @@ Der Server prüft die Größe vor dem Lesen anhand von `Content-Length` und beim
 - Das Verkleinern läuft im Hintergrund. Ab Android 9 mit `ImageDecoder`, der die Drehung schon berücksichtigt, unter Android 9 mit `BitmapFactory`, `inSampleSize` und der neuen Bibliothek `androidx.exifinterface`. Beide Wege dekodieren in sRGB, das fertige Bild hat immer 8 Bit je Farbkanal. So ist das JPEG auch bei Fotos mit großem Farbraum oder HDR ein gewöhnliches sRGB-JPEG.
 - Ab Android 14 entfernt die App den Ultra-HDR-Anteil, damit das JPEG klein und normal bleibt.
 - Das fertige JPEG liegt bis zum erfolgreichen Hochladen als Datei in der App, in einem Ordner, der nicht in die Datensicherung von Android geht. Beendet Android die App, während die Kamera offen ist, bleiben Foto und Formularfelder erhalten.
-- Vor dem Hochladen legt die App das Foto unter der Nummer seiner Aktivität ab, je Aktivität höchstens eins. Scheitert das Hochladen an Netz oder Server oder bricht es ab, weil man den Screen verlässt oder Android die App beendet, wartet das Foto dort auf einen neuen Versuch. Lehnt der Server es ab (zu groß, kein JPEG, fremde oder fehlende Aktivität), löscht die App es, denn ein neuer Versuch scheiterte genauso.
+- Vor dem Hochladen legt die App das Foto unter der Nummer seiner Aktivität ab, je Aktivität höchstens eins. Im Formular geschieht das erst nach dem Anlegen der Aktivität. Scheitert das Hochladen an Netz oder Server oder bricht es ab, weil man den Screen verlässt oder Android die App beendet, wartet das Foto dort auf einen neuen Versuch. Lehnt der Server es ab (zu groß, kein JPEG, fremde oder fehlende Aktivität), löscht die App es, denn ein neuer Versuch scheiterte genauso.
 - Abmelden, egal ob von Hand, durch Konto löschen oder durch ein 401, löscht alle Fotos der App, auch wartende, und übrig gebliebene Kamera-Aufnahmen. Abgemeldet gibt es kein Formular und keine Details, die sie noch brauchen.
 
 ### Formular
@@ -100,15 +100,15 @@ Gilt für das Eintragen von Hand und nach dem Timer.
 
 - Neuer Bereich „Foto“ mit den Knöpfen „🖼️ Galerie“ und „📷 Kamera“. Nach der Auswahl erscheint eine Vorschau mit „Entfernen“.
 - Speichern legt zuerst die Aktivität an und lädt dann das Foto hoch. Klappt das Hochladen nicht, bleibt die Aktivität gespeichert, und die App meldet: „Gespeichert, aber das Foto konnte nicht hochgeladen werden. Du kannst es in den Details erneut hinzufügen.“ Nach Netz- oder Serverfehlern wartet das Foto in den Details auf „Foto erneut hochladen“, nach einer Ablehnung durch den Server lässt sich dort ein anderes hinzufügen.
-- Der Timer wird wie bisher geleert, sobald die Aktivität gespeichert ist.
-- „Verwerfen“ löscht ein schon gewähltes Foto sofort. Verlässt man das Formular mit „← Zurück“, bleibt das Foto bis zum Abmelden in der App.
+- Der Timer wird wie bisher erst nach erfolgreichem Speichern geleert, oder wenn man „Verwerfen“ wählt.
+- Vor dem Speichern löscht „Verwerfen“ ein schon gewähltes Foto sofort. Verlässt man das Formular mit „← Zurück“, bleibt das Foto bis zum Abmelden in der App. Verlässt man es während des Speicherns, auch mit „Verwerfen“, oder wischt die App weg, kann die Aktivität trotzdem gespeichert sein, aber ohne Foto und ohne „Foto erneut hochladen“.
 
 ### Details
 
 - Das Foto steht groß über die ganze Breite.
 - Bei eigenen Aktivitäten ohne Foto gibt es „Foto hinzufügen“, mit Foto „Foto ändern“ und „Foto entfernen“. Vor dem Entfernen fragt die App „Foto entfernen?“ mit „Entfernen“ und „Abbrechen“.
-- Wartet zu einer eigenen Aktivität noch ein Foto, gibt es zusätzlich „Foto erneut hochladen“. Der Knopf lädt genau dieses Foto hoch und verschwindet, sobald es angekommen ist oder der Server es abgelehnt hat. Ein neues Foto aus Galerie oder Kamera ersetzt das wartende, „Foto entfernen“ betrifft nur das Foto auf dem Server. Löschen der Aktivität löscht auch das wartende Foto.
-- Während ein Foto vorbereitet und hochgeladen wird, steht dort ein Ladekreis, ohne den Hinweis, dass der Server aufwacht.
+- Wartet zu einer eigenen Aktivität noch ein Foto, gibt es zusätzlich „Foto erneut hochladen“. Der Knopf lädt genau dieses Foto hoch und verschwindet, wenn das Hochladen klappt oder der Server das Foto ablehnt. Nach einem Abbruch erscheint er auch dann, wenn der Server das Foto schon gespeichert hat. Das wartende Foto zeigen die Details nicht an. Ein neues Foto aus Galerie oder Kamera ersetzt das wartende, „Foto entfernen“ betrifft nur das Foto auf dem Server. Löschen der Aktivität auf demselben Handy löscht auch das wartende Foto, wenn man in den Details die Antwort des Servers abwartet.
+- Während die Details ein Foto vorbereiten und hochladen, steht dort ein Ladekreis, ohne den Hinweis, dass der Server aufwacht. Lädt das Formular das Foto nach einem Tab-Wechsel noch hoch, zeigen schon offene Details das Ergebnis erst nach erneutem Öffnen. Wählt man dort zugleich ein neues Foto, behält der Server das zuletzt angekommene.
 - Bei Aktivitäten anderer wird das Foto nur angezeigt.
 
 ### Verlauf und Karte
