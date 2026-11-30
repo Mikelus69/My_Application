@@ -79,8 +79,8 @@ class AndroidPhotoPreparer(private val context: Context, private val dir: File) 
         return this
     }
 
-    // Bei einem anderen Farbraum schreibt compress dessen Farbprofil ins JPEG, und HDR-Fotos kommen als RGBA_F16 an.
-    // Deshalb geht immer ARGB_8888 in sRGB hinaus, Transparenz auf Weiß.
+    // Fotos mit mehr als 8 Bit je Kanal (HDR-HEIF als RGBA_1010102, 16-Bit-PNG als RGBA_F16), ein anderer Farbraum
+    // und Transparenz kommen auf eine weiße ARGB_8888-Fläche in sRGB, damit compress ein gewöhnliches sRGB-JPEG schreibt.
     private fun Bitmap.toSrgbOnWhite(): Bitmap {
         if (config == Bitmap.Config.ARGB_8888 && colorSpace == SRGB && !hasAlpha()) return this
         val opaque = createBitmap(width, height, Bitmap.Config.ARGB_8888, hasAlpha = false, colorSpace = SRGB)
