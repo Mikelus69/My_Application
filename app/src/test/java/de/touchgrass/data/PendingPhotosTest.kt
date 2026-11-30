@@ -4,6 +4,10 @@ import de.touchgrass.data.dto.ActivityDto
 import de.touchgrass.testing.FakeSportApi
 import de.touchgrass.testing.httpError
 import de.touchgrass.testing.testActivity
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.RequestBody
@@ -82,10 +86,10 @@ class PendingPhotosTest {
         failedUpload(IOException("Verbindung abgebrochen"), 44, photoFile())
 
         val codes = failures.mapIndexed { index, failure -> failedUpload(failure, 40L + index, photos[index])?.code }
-        val retried = failedUpload(httpError(413, """{"error":"PAYLOAD_TOO_LARGE","message":"Das Foto ist zu groß.","field":"photo"}"""), 44, pending.file(44))?.code
+        val retried = failedUpload(HttpException(Response.error<Any>(413, "<html>Request Entity Too Large</html>".toResponseBody("text/html".toMediaType()))), 44, pending.file(44))?.code
 
         assertEquals(listOf("PAYLOAD_TOO_LARGE", "VALIDATION_ERROR", "FORBIDDEN", "NOT_FOUND"), codes)
-        assertEquals("PAYLOAD_TOO_LARGE", retried)
+        assertEquals("HTTP_413", retried)
         assertEquals(List(5) { false }, (40L..44L).map { pending.has(it) })
         assertTrue(photos.none { it.exists() })
     }
@@ -111,5 +115,23 @@ class PendingPhotosTest {
 
         assertEquals("neu", pending.file(42).readText())
         assertFalse(pending.has(7))
+    }
+
+    @Test
+    fun `bricht das Hochladen ab, wartet das Foto unter der Aktivität`() = runBlocking {
+        val started = CompletableDeferred<Unit>()
+        val api = object : FakeSportApi() {
+            override suspend fun uploadPhoto(id: Long, photo: RequestBody): ActivityDto {
+                started.complete(Unit)
+                awaitCancellation()
+            }
+        }
+        val upload = launch { pending.upload(api, 42, photoFile()) }
+        started.await()
+
+        upload.cancelAndJoin()
+
+        assertTrue(pending.has(42))
+        assertEquals("jpeg", pending.file(42).readText())
     }
 }

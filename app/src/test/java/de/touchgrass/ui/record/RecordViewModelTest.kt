@@ -3,6 +3,7 @@ package de.touchgrass.ui.record
 import androidx.lifecycle.SavedStateHandle
 import de.touchgrass.data.PendingPhotos
 import de.touchgrass.data.TimerState
+import de.touchgrass.data.TimerStore
 import de.touchgrass.data.dto.ActivityDto
 import de.touchgrass.data.dto.CreateActivityRequest
 import de.touchgrass.data.dto.CreateActivityResponse
@@ -21,6 +22,9 @@ import de.touchgrass.ui.map.GeoPoint
 import de.touchgrass.ui.photo.PhotoException
 import de.touchgrass.ui.photo.UNSUPPORTED_PHOTO
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
 import okhttp3.RequestBody
 import okio.Buffer
 import org.junit.Assert.assertEquals
@@ -499,5 +503,22 @@ class RecordViewModelTest {
         viewModel.onPhotoError("Keine Kamera-App gefunden.")
 
         assertEquals("Keine Kamera-App gefunden.", viewModel.state.value.fieldErrors["photo"])
+        assertNull(viewModel.state.value.error)
+    }
+
+    @Test
+    fun `Verwerfen löscht das Foto, bevor der Timer zurückgesetzt ist`() {
+        val photo = photoFile()
+        val store = object : TimerStore {
+            override val state: Flow<TimerState?> = MutableStateFlow(null)
+            override suspend fun save(state: TimerState) {}
+            override suspend fun clear() { awaitCancellation() }
+        }
+        val viewModel = RecordViewModel(Api(), store, fromTimer = false, FakePhotoPreparer { photo }, pending, SavedStateHandle(), clock)
+        viewModel.onPhotoPicked("content://media/picker/0/42")
+
+        viewModel.discard()
+
+        assertFalse(photo.exists())
     }
 }

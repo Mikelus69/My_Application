@@ -84,12 +84,14 @@ class ActivityDetailViewModelTest {
             override suspend fun deleteActivity(id: Long): Unit =
                 throw httpError(403, """{"error":"FORBIDDEN","message":"Das ist nicht deine Aktivität."}""")
         }
+        waitingPhoto(7)
         val viewModel = ActivityDetailViewModel(api, id = 7, noPhoto, pending)
 
         viewModel.delete()
 
         assertFalse(viewModel.state.value.deleted)
         assertEquals("Das ist nicht deine Aktivität.", viewModel.state.value.error)
+        assertTrue(pending.has(7))
     }
 
     @Test
@@ -126,6 +128,7 @@ class ActivityDetailViewModelTest {
     @Test
     fun `Foto entfernen ruft deletePhoto auf und setzt photoVersion auf null`() {
         val api = Api(photoVersion = 5)
+        waitingPhoto(7)
         val viewModel = ActivityDetailViewModel(api, id = 7, noPhoto, pending)
 
         viewModel.removePhoto()
@@ -133,6 +136,7 @@ class ActivityDetailViewModelTest {
         assertEquals(listOf(7L), api.deletedPhotos)
         assertEquals(UiState.Content(testActivity(id = 7)), viewModel.state.value.activity)
         assertFalse(viewModel.state.value.photoBusy)
+        assertTrue(viewModel.state.value.photoPending)
     }
 
     @Test

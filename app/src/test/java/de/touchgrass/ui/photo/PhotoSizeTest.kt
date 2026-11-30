@@ -54,7 +54,7 @@ class PhotoSizeTest {
     fun `scheitert das Speichern oder bleibt das JPEG zu groß, gibt es kein Ergebnis`() {
         val tried = mutableListOf<Int>()
 
-        val failed = jpegWithinLimit { null }
+        val failed = jpegWithinLimit { quality -> if (quality == 85) null else ByteArray(1) }
         val tooLarge = jpegWithinLimit { quality ->
             tried += quality
             ByteArray(MAX_PHOTO_BYTES + 1)
