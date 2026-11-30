@@ -113,12 +113,14 @@ Die Daten hängen eng zusammen: Aktivitäten gehören zu einer Person und einer 
 | Passwort | Anmeldung, gespeichert nur als BCrypt-Hash | nur das Backend |
 | Gewicht | kcal-Schätzung | nur die Person selbst |
 | Aktivitäten mit Ort | Kernfunktion | die Person selbst, bei „👥 Freunde“ ihre Freunde, bei „🌎 Öffentlich“ alle |
+| Fotos zu Aktivitäten | Anzeige in Details, Verlauf und Karte | wer die Aktivität sehen darf |
 | Freundschaften und Anfragen | Freunde-Funktion | die beiden Beteiligten |
 
 - Neue Aktivitäten sind privat. Auf der Karte sehen andere nur öffentliche Aktivitäten, Freunde zusätzlich die mit „👥 Freunde“.
 - Im Leaderboard zählen alle Aktivitäten mit, auch private. Andere sehen dort nur Benutzername und Summe.
-- Ort und Gewicht sind freiwillig.
-- „Konto löschen“ entfernt das Konto mit allen Aktivitäten, Achievements und Freundschaften (Recht auf Löschung). Die Datenbank löscht sie über `ON DELETE CASCADE` mit.
+- Ort, Gewicht und Fotos sind freiwillig.
+- Vor dem Hochladen speichert die App jedes Foto neu und verkleinert größere auf höchstens 512 Pixel. Dabei fallen alle Zusatzdaten weg, auch der Aufnahmeort. Die so gespeicherten Fotos kommen nicht in die Datensicherung von Android. Abmelden leert den Zwischenspeicher der Bilder und löscht Fotos, die noch nicht hochgeladen sind.
+- „Konto löschen“ entfernt das Konto mit allen Aktivitäten samt Fotos, Achievements und Freundschaften (Recht auf Löschung). Die Datenbank löscht sie über `ON DELETE CASCADE` mit.
 - Das Backend schreibt keine Anfragen ins Log, Passwörter tauchen dort also nicht auf. Der Schlüssel für die Login-Tokens und die Zugangsdaten der Datenbank liegen nicht im Git (siehe „Backend in der Cloud“).
 - Backend und Datenbank laufen in Frankfurt bei Render und Neon. Die Verbindungen sind verschlüsselt: App ↔ Render über HTTPS, Render ↔ Neon über SSL.
 
@@ -129,5 +131,9 @@ Die Daten hängen eng zusammen: Aktivitäten gehören zu einer Person und einer 
 - **Logout gilt nur für dieses Handy:** Die App löscht ihren Login-Token. Der Token selbst bleibt bis zu 30 Tage gültig und lässt sich nicht vorzeitig sperren.
 - **Kaltstart:** Der kostenlose Server bei Render schläft nach 15 Minuten ohne Anfrage ein. Die erste Anfrage danach dauert etwa eine Minute.
 - **HTTP nur lokal:** In der Cloud läuft alles über HTTPS. Klartext-HTTP erlaubt nur der Debug-Build, für das lokale Backend.
-- **Ohne Server geht fast nichts:** Auf dem Handy liegen nur Login-Token und Timer. Der Timer läuft auch ohne Netz, alles andere braucht das Backend.
+- **Ohne Server geht fast nichts:** Auf dem Handy liegen nur Login-Token, Timer, Fotos bis zum Hochladen und der Zwischenspeicher der Bilder. Der Timer läuft auch ohne Netz, alles andere braucht das Backend.
 - **Keine Benachrichtigung bei Anfragen:** Eine Freundschaftsanfrage sieht man erst im Profil unter „👥 Freunde“.
+- **Fotos werden nicht inhaltlich geprüft:** Das Backend prüft nur Format, Dateigröße und Seitenlänge. Was ein Foto zeigt, prüft niemand, auch nicht bei „🌎 Öffentlich“.
+- **Keine Obergrenze für Fotos pro Konto:** Ein Konto kann beliebig viele Aktivitäten mit Foto anlegen. Rund 5.000 Fotos zu je 200 KB füllen die 1 GB bei Neon. Danach scheitert dort für alle Konten jedes Speichern, das mehr Platz braucht.
+- **Fotos auf dem Handy nur bis zum Abmelden:** Ein Foto, das nach einem Netz- oder Serverfehler auf „Foto erneut hochladen“ wartet, bleibt als Datei in der App, ebenso ein Foto aus einem Formular, das man ohne Speichern mit „← Zurück“ verlässt oder wegwischt. Abmelden löscht beide, auch durch „Konto löschen“. Ein Foto aus der Kamera ist dann weg, denn TouchGrass legt es nicht in der Galerie ab. Die Details zeigen ein wartendes Foto nicht an, „Foto entfernen“ betrifft nur das Foto auf dem Server.
+- **Formular beim Speichern verlassen:** Verlässt man das Formular während „Speichern …“, auch mit „Verwerfen“, oder wischt die App weg, kann die Aktivität trotzdem gespeichert sein, aber ohne Foto und ohne „Foto erneut hochladen“.

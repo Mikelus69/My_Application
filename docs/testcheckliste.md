@@ -1,11 +1,12 @@
 # Test-Checkliste
 
-Von oben nach unten durchgehen, vor jeder Abgabe und vor der Präsentation. Die Abschnitte 1 bis 8 sind zugleich der Ablauf der Vorführung, Abschnitt 9 gehört nicht dazu.
+Von oben nach unten durchgehen, vor jeder Abgabe und vor der Präsentation. Die Abschnitte 1 bis 9 sind zugleich der Ablauf der Vorführung, Abschnitt 10 gehört nicht dazu.
 
 ## Vorbereitung
 
 - [ ] Die App ist installiert (▶ Run oder APK, siehe README). Etwa eine Minute vor der Vorführung die App einmal öffnen, damit der Server bei Render wach ist.
 - [ ] Ein zweites Konto `lisa_k` ist auf einem zweiten Handy angemeldet und hat zwei, drei öffentliche Aktivitäten an verschiedenen Orten, damit Karte und Leaderboard nicht leer sind.
+- [ ] Beide Handys haben die aktuelle App-Version, ältere zeigen keine Fotos. In der Galerie des ersten Handys liegen ein mit seiner Kamera aufgenommenes Foto im Hochformat, `kaputt.jpg` und `logo.png`. `kaputt.jpg` ist eine Textdatei mit beliebigem Inhalt, am Rechner in `kaputt.jpg` umbenannt. `logo.png` ist die Datei `app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png` aus dem Repository (Logo auf durchsichtigem Grund), in `logo.png` umbenannt. Beide per USB-Kabel in den Ordner `Pictures` des Handys kopieren. Wer nur Abschnitt 8 durchgeht: Das Konto auf dem ersten Handy ist nicht mit `lisa_k` befreundet, sonst vorher unter 👤 Profil → „👥 Freunde“ bei lisa_k „Entfernen“ → „Beenden“.
 - [ ] Im Emulator ist ein Standort gesetzt: **⋮ (Extended Controls) → Location**.
 
 ## 1. Konto anlegen
@@ -62,13 +63,27 @@ Von oben nach unten durchgehen, vor jeder Abgabe und vor der Präsentation. Die 
 - [ ] 🏆 Leaderboard → „Freunde“: nur du und lisa_k. „Alle“ zeigt wieder alle.
 - [ ] 👥 Freunde: bei lisa_k „Entfernen“ → „Freundschaft mit lisa_k beenden?“ → „Beenden“ → „Noch keine Freunde. …“. Auf der Karte ist die „👥 Freunde“-Aktivität von lisa_k verschwunden.
 
-## 8. Passwort, Abmelden, Konto löschen
+## 8. Fotos (mit dem zweiten Handy)
+
+- [ ] ➕ Aktivität → Formular „Aktivität eintragen“ (vom Timer aus über „Ohne Timer nachtragen“). Es bietet „🖼️ Galerie“ und „📷 Kamera“. „🖼️ Galerie“ öffnet die Fotoauswahl von Android, ohne nach einer Berechtigung zu fragen. `kaputt.jpg` wählen → „Dieses Bildformat wird nicht unterstützt.“, es erscheint keine Vorschau.
+- [ ] „🖼️ Galerie“ → `logo.png` → die Vorschau zeigt das Logo auf weißem, nicht auf schwarzem Grund. „Entfernen“, dann „🖼️ Galerie“ → das Foto im Hochformat → die Vorschau zeigt es aufrecht, dazu „Entfernen“. „Entfernen“ → die Vorschau ist weg.
+- [ ] „📷 Kamera“ öffnet die Kamera-App, ebenfalls ohne Frage nach einer Berechtigung. Das Handy quer halten, ein Foto aufnehmen und bestätigen → die Vorschau zeigt es im Querformat und richtig herum.
+- [ ] 🥾 Wandern, Dauer `30`, „📍 Aktueller Standort“, „🌎 Öffentlich“, „Speichern“ → „Gespeichert! …“ wie sonst auch. 👤 Profil → 📜 Verlauf: Die Wanderung hat links ein kleines quadratisches Vorschaubild. Antippen → Details mit dem Foto über die ganze Breite, dazu „Foto ändern“ und „Foto entfernen“.
+- [ ] Zweites Handy: 🗺️ Karte, war sie schon offen, kurz einen anderen Tab wählen und zurück. Den Marker der Wanderung antippen, liegen dort mehrere Marker übereinander, vorher weit hineinzoomen → das Bottom Sheet zeigt „🥾 Wandern“ und dasselbe Foto im Querformat.
+- [ ] Erstes Handy, Details: „Foto ändern“ → „🖼️ Galerie“ → das Foto im Hochformat → die Details zeigen es aufrecht. Zweites Handy: Karte wie oben neu laden, den Marker der Wanderung antippen → „🥾 Wandern“ mit dem neuen Foto.
+- [ ] Erstes Handy: „Foto entfernen“ → „Foto entfernen?“ → „Abbrechen“ → das Foto bleibt. Noch einmal, diesmal „Entfernen“ → das Foto ist weg, dafür steht dort „Foto hinzufügen“. „← Zurück“ → im Verlauf fehlt das Vorschaubild. Zweites Handy: Karte neu laden, den Marker der Wanderung antippen → „🥾 Wandern“ ohne Foto.
+- [ ] Erstes Handy am USB-Kabel des Rechners (als einziges Gerät, kein Emulator gestartet): ➕ Aktivität → Formular: 🧘 Yoga, Dauer `20`, Beschreibung `Kameratest`, „📍 Aktueller Standort“, „👥 Freunde“, dann „📷 Kamera“. Solange die Kamera-App offen ist, am Rechner in PowerShell `& "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" shell am kill de.touchgrass` ausführen. Derselbe Befehl mit `shell pidof de.touchgrass` statt `shell am kill de.touchgrass` zeigt danach nichts an, Android hat TouchGrass also beendet. Ein Foto aufnehmen und bestätigen → TouchGrass startet neu, Sportart, Dauer, Ort, Beschreibung und „👥 Freunde“ stehen noch da, die Vorschau zeigt das neue Foto. „Speichern“ → „Gespeichert! …“.
+- [ ] Zweites Handy: Karte neu laden → die Yoga-Aktivität fehlt, weil ihr seit Abschnitt 7 nicht mehr befreundet seid.
+- [ ] Erstes Handy: 👤 Profil → 📜 Verlauf → die Yoga-Aktivität antippen. Flugmodus einschalten (WLAN muss aus sein), „Foto ändern“ → „🖼️ Galerie“ → `logo.png` → „Server nicht erreichbar“ und darunter der Knopf „Foto erneut hochladen“, oben bleibt das Kamera-Foto. Flugmodus aus und warten, bis oben in der Statusleiste wieder das WLAN- oder Mobilfunk-Symbol steht, dann „← Zurück“ und die Yoga-Aktivität wieder antippen → „Foto erneut hochladen“ steht noch da. Antippen → die Details zeigen das Logo auf weißem Grund, der Knopf ist weg. Noch einmal mit Flugmodus „Foto ändern“ → „🖼️ Galerie“ → das Foto im Hochformat → „Foto erneut hochladen“ erscheint. Flugmodus aus und den Knopf für den nächsten Punkt stehen lassen.
+- [ ] Einstellungen des Handys → Apps → TouchGrass → Speicher: den Wert bei „Cache“ merken. In TouchGrass 👤 Profil → ⚙️ Einstellungen → „Abmelden“ → in den Einstellungen des Handys ist der Cache kleiner geworden. Wieder anmelden → im Verlauf hat die Yoga-Aktivität das Logo als Vorschaubild, und in ihren Details fehlt „Foto erneut hochladen“: Abmelden hat das wartende Foto gelöscht.
+
+## 9. Passwort, Abmelden, Konto löschen
 
 - [ ] ⚙️ Einstellungen: „Passwort ändern“ mit falschem bisherigen Passwort → „Das bisherige Passwort ist falsch.“ am Feld. Mit dem richtigen → „Passwort geändert.“
 - [ ] „Abmelden“ → „Anmelden“. Mit dem neuen Passwort anmelden → klappt.
 - [ ] „Konto löschen“ → Rückfrage „Konto löschen?“ → „Löschen“ → zurück bei „Anmelden“. Anmelden mit den alten Daten → „Benutzername/E-Mail oder Passwort ist falsch.“
 
-## 9. Leere Zustände und Fehler (nicht vorführen)
+## 10. Leere Zustände und Fehler (nicht vorführen)
 
 - [ ] Frisch registriertes Konto: Die Statistik zeigt dreimal „Noch keine Daten. Trag eine Aktivität ein, dann erscheint hier ein Diagramm.“, der Verlauf „Noch keine Aktivitäten in diesem Zeitraum.“
 - [ ] Mit dem lokalen Backend, nach dem Zurücksetzen der Datenbank (siehe README) und mit einem neuen Konto ohne Aktivitäten: Die Karte zeigt „Noch keine Aktivitäten mit Ort. Wähl beim Speichern einen Ort, dann erscheint hier ein Marker.“, das Leaderboard „In diesem Zeitraum hat noch niemand Sport eingetragen.“
