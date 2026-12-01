@@ -57,6 +57,7 @@ Die Pläne liegen unter `docs/superpowers/plans/`, die Entwürfe unter `docs/sup
 |---|---|
 | Das Backend rechnet kcal, Punkte, Achievements, Serie und Leaderboard. | Eine Wahrheit für alle Geräte, die App bleibt schlank. |
 | kcal und Punkte werden beim Anlegen gespeichert. | Ändert jemand später sein Gewicht, bleiben alte Werte richtig. |
+| Den Wochenziel-Bonus bekommt die Aktivität, mit der das Ziel erreicht wird. Wird sie gelöscht, ist der Bonus dieser Woche meist weg. | Punkte werden beim Anlegen vergeben und nicht nachträglich neu verteilt. So entschieden am 01.12.2026. |
 | Sportarten und Achievements stehen in der Datenbank. | Neue Sportarten kommen per Migration ohne App-Update. Bestehende Migrationen werden nie geändert, sonst startet das Backend wegen der Prüfsumme von Flyway nicht. |
 | Alle Tages-, Wochen- und Monatsgrenzen gelten in Europe/Berlin, die Woche läuft von Montag bis Sonntag, eine Aktivität zählt an ihrem Starttag. | Schule und Nutzer sind in Deutschland. Zeitumstellung und Jahreswechsel sind getestet. |
 | JWT gilt 30 Tage, ohne Refresh. 401 nur bei fehlendem oder ungültigem Token und beim falschen Login, Eingabefehler 400 mit Feldname, nur ein zu großes Foto 413 mit Feld `photo`. | Die App meldet bei 401 ab, ein Tippfehler darf das nicht auslösen. |
@@ -78,15 +79,14 @@ Die Pläne liegen unter `docs/superpowers/plans/`, die Entwürfe unter `docs/sup
 ## Offene Punkte
 
 - **Projektdokumentation:** Markdown unter `docs/projektdoku/`. Kapitel 1 bis 7 sind geschrieben, gegen die Quellen geprüft und auf rund 5.000 Wörter gekürzt; Projekttagebuch und Vorgaben der Berufsschule Lauingen liegen daneben. Offen sind die Platzhalter in eckigen Klammern (Lehrkraft, Termine, Screenshots, Kosten, Arbeitsstunden, Gründe für einige Technikentscheidungen, Testprotokoll), die Klärung mit der Lehrkraft, wie der KI-Einsatz anzugeben ist, und die Übertragung nach Word und PDF mit den Diagrammen als Bilder.
-- **Wochenziel-Bonus:** Wird die Aktivität gelöscht, die den Bonus bekommen hat, ist der Bonus dieser Woche meist weg. Noch offen, ob das so bleiben soll.
-- **GPS-Tracking:** drittes Stretch Goal nach Freunden und Fotos, braucht einen eigenen Entwurf.
+- **GPS-Tracking und Schrittzähler:** nächste Erweiterungen nach Freunden und Fotos, brauchen einen eigenen Entwurf.
 - **Präsentation:** noch nicht begonnen.
 
 ## Nächste Schritte
 
-1. Platzhalter der Projektdokumentation füllen, mit der Lehrkraft den KI-Einsatz klären und die Doku nach Word und PDF übertragen.
-2. Präsentation vorbereiten.
-3. Danach GPS-Tracking entwerfen.
+1. GPS-Tracking und Schrittzähler entwerfen und umsetzen.
+2. Präsentation vorbereiten, lieber früh als spät.
+3. Projektdokumentation bis zur Abgabe ausbauen (laut Teams voraussichtlich am 22.01.2027): Platzhalter füllen, mit der Lehrkraft den KI-Einsatz klären, nach Word und PDF übertragen.
 
 ## Relevante Dateien
 
