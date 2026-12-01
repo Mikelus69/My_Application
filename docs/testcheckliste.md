@@ -42,7 +42,7 @@ Von oben nach unten durchgehen, vor jeder Abgabe und vor der Präsentation. Die 
 ## 5. Erfolge
 
 - [ ] 🏆 Übersicht: Wochenziel-Balken voll mit „… / 60 Minuten – geschafft! 🎉“, „🔥 1 Tag in Folge“, unter dem heutigen Wochentag ✅.
-- [ ] Achievements: sechs Karten. „🥉 Erste Schritte“ ist freigeschaltet mit Datum, die anderen sind blass und zeigen „x / y“.
+- [ ] Achievements: Der Reiter oben zeigt „Achievements“ in einer Zeile, darunter sechs Karten. „🥉 Erste Schritte“ ist freigeschaltet mit Datum, die anderen sind blass und zeigen „x / y“.
 - [ ] Leaderboard: der eigene Platz ist farbig hinterlegt. „Monat“ und „Minuten“ umschalten → Liste und Einheit ändern sich.
 
 ## 6. Profil, Statistik und Verlauf

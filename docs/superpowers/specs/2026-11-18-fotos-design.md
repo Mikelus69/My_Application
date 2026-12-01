@@ -105,7 +105,7 @@ Gilt für das Eintragen von Hand und nach dem Timer.
 
 ### Details
 
-- Das Foto steht groß über die ganze Breite.
+- Das Foto steht groß und unbeschnitten in einem Rahmen 4:3 über die ganze Breite.
 - Bei eigenen Aktivitäten ohne Foto gibt es „Foto hinzufügen“, mit Foto „Foto ändern“ und „Foto entfernen“. Vor dem Entfernen fragt die App „Foto entfernen?“ mit „Entfernen“ und „Abbrechen“.
 - Wartet zu einer eigenen Aktivität noch ein Foto, gibt es zusätzlich „Foto erneut hochladen“. Der Knopf lädt genau dieses Foto hoch und verschwindet, wenn das Hochladen klappt oder der Server das Foto ablehnt. Nach einem Abbruch erscheint er auch dann, wenn der Server das Foto schon gespeichert hat. Das wartende Foto zeigen die Details nicht an. Ein neues Foto aus Galerie oder Kamera ersetzt das wartende, „Foto entfernen“ betrifft nur das Foto auf dem Server. Löschen der Aktivität auf demselben Handy löscht auch das wartende Foto, wenn man in den Details die Antwort des Servers abwartet.
 - Während die Details ein Foto vorbereiten und hochladen, steht dort ein Ladekreis, ohne den Hinweis, dass der Server aufwacht. Lädt das Formular das Foto nach einem Tab-Wechsel noch hoch, zeigen schon offene Details das Ergebnis erst nach erneutem Öffnen. Wählt man dort zugleich ein neues Foto, behält der Server das zuletzt angekommene.
