@@ -3,10 +3,12 @@ package de.touchgrass.ui.activities
 import de.touchgrass.data.dto.ActivityDto
 import de.touchgrass.data.dto.SportDto
 import de.touchgrass.testing.FakeSportApi
+import de.touchgrass.testing.Gate
 import de.touchgrass.testing.MainDispatcherRule
 import de.touchgrass.testing.testActivity
 import de.touchgrass.testing.testSports
 import de.touchgrass.ui.UiState
+import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -43,6 +45,21 @@ class HistoryViewModelTest {
     }
 
     @Test
+    fun `Sportarten und Aktivitäten werden gleichzeitig geladen`() {
+        val gate = Gate()
+        val viewModel = HistoryViewModel(object : FakeSportApi() {
+            override suspend fun sports() = gate.pass("sports", testSports)
+            override suspend fun activities(sport: String?, from: String?, to: String?) = gate.pass("activities", listOf(testActivity()))
+        }, clock)
+
+        viewModel.refresh()
+        assertEquals(setOf("sports", "activities"), gate.started)
+
+        gate.open()
+        assertEquals(UiState.Content(listOf(testActivity())), viewModel.state.value.activities)
+    }
+
+    @Test
     fun `Filter werden als Sportart und Startdatum geschickt`() {
         val api = Api()
         val viewModel = HistoryViewModel(api, clock)
@@ -54,7 +71,7 @@ class HistoryViewModelTest {
     }
 
     @Test
-    fun `ohne Server erscheint eine Fehlermeldung`() {
+    fun `ohne Server erscheint eine Fehlermeldung`() = runTest {
         val viewModel = HistoryViewModel(object : FakeSportApi() {
             override suspend fun sports(): List<SportDto> = throw IOException("offline")
         }, clock)

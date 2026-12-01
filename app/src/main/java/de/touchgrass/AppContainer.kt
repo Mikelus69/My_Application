@@ -7,6 +7,7 @@ import coil3.network.okhttp.OkHttpNetworkFetcherFactory
 import de.touchgrass.data.AuthInterceptor
 import de.touchgrass.data.AuthSession
 import de.touchgrass.data.AuthState
+import de.touchgrass.data.CachingSportApi
 import de.touchgrass.data.DataStoreTimerStore
 import de.touchgrass.data.DataStoreTokenStore
 import de.touchgrass.data.PendingPhotos
@@ -44,7 +45,7 @@ class AppContainer(context: Context, baseUrl: String) {
 
     private val okHttpClient = httpClient(AuthInterceptor(session))
 
-    val api: SportApi = createSportApi(baseUrl, okHttpClient)
+    val api: SportApi = CachingSportApi(createSportApi(baseUrl, okHttpClient))
 
     private val imageHttpClient = imageClient(okHttpClient)
 

@@ -21,7 +21,7 @@ Abzugeben sind die laufende App, eine Projektdokumentation und eine Präsentatio
 - **Fertig und auf zwei Handys getestet:** das MVP aus Konten, Aktivitäten, Timer und Karte, Erfolgen, Statistik und Betrieb in der Cloud, dazu die Erweiterungen Freunde und Fotos.
 - **Zwischen Freunden und Fotos dazugekommen:** Sportart-Auswahl mit Live-Suche, 25 Sportarten, Health-Check mit laufendem Commit, Tests der Wochengrenzen, App-Farben aus dem Logo.
 - **Begonnen:** die Projektdokumentation für die Berufsschule.
-- **Tests:** 140 im Backend und 152 in der App, alle grün.
+- **Tests:** 140 im Backend und 160 in der App, alle grün.
 
 ## Erledigt
 
