@@ -5,6 +5,7 @@ import de.touchgrass.data.dto.ActivityDto
 import de.touchgrass.data.dto.SportDto
 import de.touchgrass.testing.FakePhotoPreparer
 import de.touchgrass.testing.FakeSportApi
+import de.touchgrass.testing.Gate
 import de.touchgrass.testing.MainDispatcherRule
 import de.touchgrass.testing.httpError
 import de.touchgrass.testing.testActivity
@@ -12,6 +13,7 @@ import de.touchgrass.testing.testSports
 import de.touchgrass.ui.UiState
 import de.touchgrass.ui.photo.PhotoException
 import de.touchgrass.ui.photo.UNSUPPORTED_PHOTO
+import kotlinx.coroutines.test.runTest
 import okhttp3.RequestBody
 import okio.Buffer
 import org.junit.Assert.assertEquals
@@ -68,6 +70,20 @@ class ActivityDetailViewModelTest {
     }
 
     @Test
+    fun `Sportarten und Aktivität werden gleichzeitig geladen`() {
+        val gate = Gate()
+        val viewModel = ActivityDetailViewModel(object : FakeSportApi() {
+            override suspend fun sports() = gate.pass("sports", testSports)
+            override suspend fun activity(id: Long) = gate.pass("activity", testActivity(id = id))
+        }, id = 7, noPhoto, pending)
+
+        assertEquals(setOf("sports", "activity"), gate.started)
+
+        gate.open()
+        assertEquals(UiState.Content(testActivity(id = 7)), viewModel.state.value.activity)
+    }
+
+    @Test
     fun `Löschen ruft die API auf und meldet deleted`() {
         val api = Api()
         val viewModel = ActivityDetailViewModel(api, id = 7, noPhoto, pending)
@@ -95,7 +111,7 @@ class ActivityDetailViewModelTest {
     }
 
     @Test
-    fun `nach einem Ladefehler lädt Erneut versuchen die Aktivität`() {
+    fun `nach einem Ladefehler lädt Erneut versuchen die Aktivität`() = runTest {
         var calls = 0
         val failingOnce = object : Api() {
             override suspend fun activity(id: Long): ActivityDto = if (calls++ == 0) throw IOException("offline") else testActivity(id = id)

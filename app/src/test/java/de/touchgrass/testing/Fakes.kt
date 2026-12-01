@@ -31,6 +31,7 @@ import de.touchgrass.data.dto.Visibility
 import de.touchgrass.data.dto.WeekMinutesDto
 import de.touchgrass.data.dto.WeekSummaryDto
 import de.touchgrass.ui.photo.PhotoPreparer
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -96,6 +97,22 @@ class FakeTimerStore(initial: TimerState? = null) : TimerStore {
 
 class FakePhotoPreparer(private val block: suspend (String) -> File) : PhotoPreparer {
     override suspend fun prepare(source: String): File = block(source)
+}
+
+/** Hält die Antworten der Fake-API zurück, bis der Test [open] aufruft, und merkt sich, welche Aufrufe schon laufen. */
+class Gate {
+    val started = mutableSetOf<String>()
+    private val opened = CompletableDeferred<Unit>()
+
+    suspend fun <T> pass(call: String, answer: T): T {
+        started += call
+        opened.await()
+        return answer
+    }
+
+    fun open() {
+        opened.complete(Unit)
+    }
 }
 
 @OptIn(ExperimentalCoroutinesApi::class)

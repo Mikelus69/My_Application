@@ -8,6 +8,8 @@ import de.touchgrass.data.apiCall
 import de.touchgrass.data.dto.ActivityDto
 import de.touchgrass.data.dto.SportDto
 import de.touchgrass.ui.UiState
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -23,7 +25,11 @@ class MapViewModel(private val api: SportApi) : ViewModel() {
     fun refresh() {
         viewModelScope.launch {
             _state.value = try {
-                UiState.Content(MapContent(apiCall { api.mapActivities() }, apiCall { api.sports() }))
+                coroutineScope {
+                    val activities = async { apiCall { api.mapActivities() } }
+                    val sports = async { apiCall { api.sports() } }
+                    UiState.Content(MapContent(activities.await(), sports.await()))
+                }
             } catch (e: ApiException) {
                 UiState.Error(e.message)
             }

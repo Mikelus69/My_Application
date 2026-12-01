@@ -22,7 +22,7 @@ Abzugeben sind die laufende App, eine Projektdokumentation und eine Präsentatio
 - **Danach dazugekommen:** Sportart-Auswahl mit Live-Suche, 25 Sportarten, Health-Check mit laufendem Commit, Tests der Wochengrenzen, App-Farben aus dem Logo.
 - **Gebaut, noch nicht auf den Handys getestet:** Fotos zu Aktivitäten (M8).
 - **Begonnen:** die Projektdokumentation für die Berufsschule.
-- **Tests:** 140 im Backend und 152 in der App, alle grün.
+- **Tests:** 140 im Backend und 160 in der App, alle grün.
 
 ## Erledigt
 

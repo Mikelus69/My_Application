@@ -72,6 +72,7 @@ Die JSON-Datenklassen existieren in App und Backend je einmal. Verbindlich ist `
 | Zustand | Ein ViewModel je Screen, Zustand als `StateFlow` |
 | Abhängigkeiten | Kein DI-Framework, ein `AppContainer` erzeugt OkHttp-Client, API-Client, Bildlader, `TokenStore` und `TimerStore` einmal |
 | HTTP | Retrofit + kotlinx.serialization, ein OkHttp-Interceptor setzt `Authorization: Bearer <JWT>` |
+| Laden | Braucht ein Screen mehrere Antworten, stellt er die Anfragen gleichzeitig. Die Sportarten holt die App einmal pro Start und behält sie im Speicher, eine neue Sportart erscheint also nach dem nächsten Start |
 | Lokale Daten | DataStore nur für Token und Timer-Zustand, keine lokale Datenbank. Fotos liegen bis zum erfolgreichen Hochladen als Datei in der App |
 | Karte | MapLibre Compose mit OpenFreeMap-Style (OSM-Daten, kostenlos, kein API-Key) |
 | Diagramme | Vico |
@@ -539,6 +540,7 @@ de.touchgrass
 - Unit-Tests der Timer-Rechnung (Start, Pausen, Fortsetzen nach Neustart).
 - Unit-Tests der Sportsuche (Reihenfolge, Treffer im Namen, Umlaute und ß).
 - Unit-Tests der Größenberechnung und der Wahl der JPEG-Qualität für Fotos, Tests der wartenden Fotos mit Dateien in einem Testordner, ViewModel-Tests für das Hochladen nach dem Speichern und für Ändern, Entfernen und erneutes Hochladen in den Details.
+- Tests des Zwischenspeichers für Sportarten und ViewModel-Tests, dass Profil, Karte, Statistik, Verlauf und Details ihre Anfragen gleichzeitig stellen.
 - Manuelle Test-Checkliste für alle Screens, gleichzeitig Demo-Ablauf für die Präsentation.
 
 ## 9. Meilensteine
