@@ -7,8 +7,10 @@ import de.touchgrass.data.PendingPhotos
 import de.touchgrass.data.SportApi
 import de.touchgrass.data.apiCall
 import de.touchgrass.data.dto.ActivityDto
+import de.touchgrass.data.dto.RouteDto
 import de.touchgrass.data.dto.SportDto
 import de.touchgrass.ui.UiState
+import de.touchgrass.ui.map.routeState
 import de.touchgrass.ui.photo.PhotoException
 import de.touchgrass.ui.photo.PhotoPreparer
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -24,6 +26,7 @@ data class ActivityDetailUiState(
     val photoPending: Boolean = false,
     val deleted: Boolean = false,
     val error: String? = null,
+    val route: UiState<RouteDto>? = null,
 )
 
 class ActivityDetailViewModel(
@@ -45,7 +48,18 @@ class ActivityDetailViewModel(
             try {
                 val sports = apiCall { api.sports() }
                 val activity = apiCall { api.activity(id) }
-                _state.update { it.copy(sports = sports, activity = UiState.Content(activity), photoPending = pending.has(id)) }
+                _state.update {
+                    it.copy(
+                        sports = sports,
+                        activity = UiState.Content(activity),
+                        photoPending = pending.has(id),
+                        route = if (activity.hasRoute) UiState.Loading else null,
+                    )
+                }
+                if (activity.hasRoute) {
+                    val route = api.routeState(id)
+                    _state.update { it.copy(route = route) }
+                }
             } catch (e: ApiException) {
                 _state.update { it.copy(activity = UiState.Error(e.message)) }
             }

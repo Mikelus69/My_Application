@@ -36,6 +36,7 @@ import de.touchgrass.data.dto.ActivityDto
 import de.touchgrass.data.photoUrl
 import de.touchgrass.ui.UiState
 import de.touchgrass.ui.components.LoadingIndicator
+import de.touchgrass.ui.map.RouteSection
 import de.touchgrass.ui.photo.PhotoPickers
 import de.touchgrass.ui.photo.rememberPhotoPickers
 
@@ -61,9 +62,12 @@ fun ActivityDetailScreen(viewModel: ActivityDetailViewModel, onBack: () -> Unit)
             is UiState.Content -> {
                 val activity = s.data
                 ActivityPhoto(activity)
+                RouteSection(state.route)
                 Text(state.sports.labelFor(activity.sportCode), style = MaterialTheme.typography.headlineMedium)
                 Text(activity.startedAtLabel())
                 Text("${activity.durationMin} Minuten")
+                activity.distanceM?.let { Text(formatKm(it, 2)) }
+                activity.steps?.let { Text(stepsLabel(it)) }
                 Text("~${activity.caloriesKcal} kcal (geschätzt)")
                 Text("${activity.points} Punkte")
                 Text(activity.visibility.label())

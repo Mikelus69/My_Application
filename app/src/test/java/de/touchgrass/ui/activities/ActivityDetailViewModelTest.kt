@@ -2,20 +2,24 @@ package de.touchgrass.ui.activities
 
 import de.touchgrass.data.PendingPhotos
 import de.touchgrass.data.dto.ActivityDto
+import de.touchgrass.data.dto.RouteDto
 import de.touchgrass.data.dto.SportDto
 import de.touchgrass.testing.FakePhotoPreparer
 import de.touchgrass.testing.FakeSportApi
 import de.touchgrass.testing.MainDispatcherRule
 import de.touchgrass.testing.httpError
 import de.touchgrass.testing.testActivity
+import de.touchgrass.testing.testRoute
 import de.touchgrass.testing.testSports
 import de.touchgrass.ui.UiState
 import de.touchgrass.ui.photo.PhotoException
 import de.touchgrass.ui.photo.UNSUPPORTED_PHOTO
+import kotlinx.coroutines.CompletableDeferred
 import okhttp3.RequestBody
 import okio.Buffer
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -38,6 +42,7 @@ class ActivityDetailViewModelTest {
         var deletedId: Long? = null
         val uploads = mutableListOf<Pair<Long, String>>()
         val deletedPhotos = mutableListOf<Long>()
+        val routeCalls = mutableListOf<Long>()
         override suspend fun sports(): List<SportDto> = testSports
         override suspend fun activity(id: Long): ActivityDto = testActivity(id = id).copy(photoVersion = photoVersion)
         override suspend fun deleteActivity(id: Long) {
@@ -50,6 +55,10 @@ class ActivityDetailViewModelTest {
         override suspend fun deletePhoto(id: Long) {
             deletedPhotos += id
         }
+        override suspend fun route(id: Long): RouteDto {
+            routeCalls += id
+            return testRoute
+        }
     }
 
     private fun photoFile(): File = folder.newFile().apply { writeText("jpeg") }
@@ -59,6 +68,8 @@ class ActivityDetailViewModelTest {
             parentFile?.mkdirs()
             writeText("wartet")
         }
+
+    private fun withRoute(id: Long): ActivityDto = testActivity(id = id).copy(distanceM = 2430, steps = 3120, hasRoute = true)
 
     @Test
     fun `lädt die Aktivität mit der übergebenen ID`() {
@@ -242,5 +253,49 @@ class ActivityDetailViewModelTest {
 
         assertTrue(viewModel.state.value.deleted)
         assertFalse(pending.has(7))
+    }
+
+    @Test
+    fun `Aktivität mit Strecke lädt die Strecke`() {
+        val loaded = CompletableDeferred<RouteDto>()
+        val api = object : Api() {
+            override suspend fun activity(id: Long): ActivityDto = withRoute(id)
+            override suspend fun route(id: Long): RouteDto {
+                routeCalls += id
+                return loaded.await()
+            }
+        }
+        val viewModel = ActivityDetailViewModel(api, id = 7, noPhoto, pending)
+        val whileLoading = viewModel.state.value
+
+        loaded.complete(testRoute)
+
+        assertEquals(UiState.Content(withRoute(7)), whileLoading.activity)
+        assertEquals(UiState.Loading, whileLoading.route)
+        assertEquals(UiState.Content(testRoute), viewModel.state.value.route)
+        assertEquals(listOf(7L), api.routeCalls)
+    }
+
+    @Test
+    fun `scheitert das Laden der Strecke, erscheint der Hinweis`() {
+        val api = object : Api() {
+            override suspend fun activity(id: Long): ActivityDto = withRoute(id)
+            override suspend fun route(id: Long): RouteDto = throw IOException("offline")
+        }
+        val viewModel = ActivityDetailViewModel(api, id = 7, noPhoto, pending)
+
+        val state = viewModel.state.value
+        assertEquals(UiState.Error("Strecke konnte nicht geladen werden."), state.route)
+        assertEquals(UiState.Content(withRoute(7)), state.activity)
+        assertNull(state.error)
+    }
+
+    @Test
+    fun `ohne Strecke wird nichts geladen`() {
+        val api = Api()
+        val viewModel = ActivityDetailViewModel(api, id = 7, noPhoto, pending)
+
+        assertNull(viewModel.state.value.route)
+        assertEquals(emptyList<Long>(), api.routeCalls)
     }
 }

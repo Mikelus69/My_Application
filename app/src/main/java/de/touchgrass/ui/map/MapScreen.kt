@@ -27,6 +27,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import de.touchgrass.data.dto.ActivityDto
+import de.touchgrass.data.dto.RouteDto
 import de.touchgrass.data.dto.SportDto
 import de.touchgrass.ui.UiState
 import de.touchgrass.ui.activities.ActivityPhoto
@@ -42,6 +43,7 @@ import org.maplibre.compose.style.BaseStyle
 @Composable
 fun MapScreen(viewModel: MapViewModel) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val route by viewModel.route.collectAsStateWithLifecycle()
     LaunchedEffect(Unit) { viewModel.refresh() }
 
     when (val s = state) {
@@ -50,14 +52,14 @@ fun MapScreen(viewModel: MapViewModel) {
             Text(s.message, color = MaterialTheme.colorScheme.error)
             TextButton(onClick = viewModel::refresh) { Text("Erneut versuchen") }
         }
-        is UiState.Content -> ActivityMap(s.data)
+        is UiState.Content -> ActivityMap(s.data, route, viewModel::loadRoute)
     }
 }
 
 private const val NO_MARKERS_HINT = "Noch keine Aktivitäten mit Ort. Wähl beim Speichern einen Ort, dann erscheint hier ein Marker."
 
 @Composable
-private fun ActivityMap(content: MapContent) {
+private fun ActivityMap(content: MapContent, route: SheetRoute?, onLoadRoute: (Long) -> Unit) {
     val cameraState = rememberCameraState(firstPosition = startPosition(content.activities))
     var selected by remember { mutableStateOf<ActivityDto?>(null) }
     var showMyLocation by remember { mutableStateOf(false) }
@@ -98,22 +100,27 @@ private fun ActivityMap(content: MapContent) {
         ) { Text("📍 Mein Standort") }
     }
 
-    selected?.let { ActivitySheet(it, content.sports, onDismiss = { selected = null }) }
+    selected?.let { activity ->
+        LaunchedEffect(activity.id) { if (activity.hasRoute) onLoadRoute(activity.id) }
+        val sheetRoute = if (activity.hasRoute) route?.takeIf { it.activityId == activity.id }?.route ?: UiState.Loading else null
+        ActivitySheet(activity, content.sports, sheetRoute, onDismiss = { selected = null })
+    }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun ActivitySheet(activity: ActivityDto, sports: List<SportDto>, onDismiss: () -> Unit) {
+private fun ActivitySheet(activity: ActivityDto, sports: List<SportDto>, route: UiState<RouteDto>?, onDismiss: () -> Unit) {
     ModalBottomSheet(onDismissRequest = onDismiss) {
         Column(
             modifier = Modifier.verticalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, bottom = 32.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             ActivityPhoto(activity)
+            RouteSection(route)
             Text(sports.labelFor(activity.sportCode), style = MaterialTheme.typography.headlineSmall)
             Text(activity.ownerLabel())
             Text(activity.startedAtLabel())
-            Text("${activity.durationMin} Minuten · ~${activity.caloriesKcal} kcal")
+            Text(activity.sheetFacts())
             activity.description?.let { Text("„$it“") }
         }
     }

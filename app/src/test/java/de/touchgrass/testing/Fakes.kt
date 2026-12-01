@@ -174,3 +174,10 @@ val testStats = StatsDto(
         MonthKcalDto(YearMonth.of(2026, 5).plusMonths(month.toLong()).toString(), kcal)
     },
 )
+
+val testRoute = RouteDto(
+    listOf(
+        listOf(listOf(48.0, 11.0), listOf(48.01, 11.0)),
+        listOf(listOf(48.1, 11.0), listOf(48.11, 11.02)),
+    ),
+)

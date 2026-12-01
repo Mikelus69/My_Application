@@ -1,12 +1,16 @@
 package de.touchgrass.ui.map
 
 import de.touchgrass.data.dto.ActivityDto
+import de.touchgrass.data.dto.RouteDto
 import de.touchgrass.data.dto.SportDto
 import de.touchgrass.testing.FakeSportApi
 import de.touchgrass.testing.MainDispatcherRule
+import de.touchgrass.testing.httpError
 import de.touchgrass.testing.testActivity
+import de.touchgrass.testing.testRoute
 import de.touchgrass.testing.testSports
 import de.touchgrass.ui.UiState
+import kotlinx.coroutines.CompletableDeferred
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -41,5 +45,39 @@ class MapViewModelTest {
         viewModel.refresh()
 
         assertEquals(UiState.Error("Server nicht erreichbar"), viewModel.state.value)
+    }
+
+    @Test
+    fun `Karten-Fenster lädt die Strecke der angetippten Aktivität`() {
+        val loading = mapOf(7L to CompletableDeferred<RouteDto>(), 8L to CompletableDeferred<RouteDto>())
+        val api = object : FakeSportApi() {
+            override suspend fun route(id: Long): RouteDto = loading.getValue(id).await()
+        }
+        val viewModel = MapViewModel(api)
+
+        viewModel.loadRoute(8)
+        viewModel.loadRoute(7)
+        val whileLoading = viewModel.route.value
+        loading.getValue(7).complete(testRoute)
+        loading.getValue(8).complete(RouteDto(emptyList()))
+
+        assertEquals(SheetRoute(7, UiState.Loading), whileLoading)
+        assertEquals(SheetRoute(7, UiState.Content(testRoute)), viewModel.route.value)
+    }
+
+    @Test
+    fun `scheitert das Laden im Karten-Fenster, erscheint der Hinweis`() {
+        val api = object : FakeSportApi() {
+            override suspend fun route(id: Long): RouteDto =
+                if (id == 7L) throw IOException("kein Netz") else throw httpError(404, """{"error":"NOT_FOUND","message":"Strecke nicht gefunden."}""")
+        }
+        val viewModel = MapViewModel(api)
+
+        viewModel.loadRoute(7)
+        val offline = viewModel.route.value
+        viewModel.loadRoute(8)
+
+        assertEquals(SheetRoute(7, UiState.Error("Strecke konnte nicht geladen werden.")), offline)
+        assertEquals(SheetRoute(8, UiState.Error("Strecke konnte nicht geladen werden.")), viewModel.route.value)
     }
 }
