@@ -526,7 +526,7 @@ Geheime Werte liegen nicht im Repository, sondern als Umgebungsvariablen bei Ren
 
 Andere Personen erhalten die App laut README als etwa 60 MB große APK der Entwicklungsfassung, zum Beispiel per E-Mail oder Messenger.
 
-Den Betrieb kontrolliert das Team über `/api/health`. Die Antwort `{"status":"ok","database":"ok","commit":"…"}` bestätigt Server und Datenbank und nennt den laufenden Commit. Steht dort nach einem Push ein älterer Commit, stößt das Team den Neubau bei Render von Hand an („Manual Deploy → Deploy latest commit“).
+Den Betrieb kontrolliert das Team über `/api/health`. Die Antwort `{"status":"ok","database":"ok","commit":"…"}` bestätigt Server und Datenbank und nennt den laufenden Commit. Steht dort nach einem Push mit Änderungen unter `backend/` ein älterer Commit, stößt das Team den Neubau bei Render von Hand an („Manual Deploy → Deploy latest commit“).
 
 ## 6 Verwendete Techniken und Hilfsmittel
 
@@ -574,7 +574,7 @@ Wie der Einsatz von KI formal anzugeben ist, klärt das Team mit der Betreuungsl
 
 ### 7.1 Fazit
 
-Die Problemstellung verlangte eine App, mit der man sportliche Tätigkeiten einträgt, den Kalorienverbrauch schätzt und sich mit Freunden und Familie vergleicht. TouchGrass erfüllt diese Anforderungen. Aktivitäten lassen sich per Timer oder von Hand eintragen, der Verbrauch wird über MET-Werte geschätzt, und ein eigenes Leaderboard vergleicht Freunde untereinander. Das Backend läuft in der Cloud, und die App bestand am 04.11.2026 den Test mit zwei Handys. Seit dem 30.11.2026 lassen sich Aktivitäten zudem mit einem Foto ergänzen.
+Die Problemstellung verlangte eine App, mit der man sportliche Tätigkeiten einträgt, den Kalorienverbrauch schätzt und sich mit Freunden und Familie vergleicht. TouchGrass erfüllt diese Anforderungen. Aktivitäten lassen sich per Timer oder von Hand eintragen, der Verbrauch wird über MET-Werte geschätzt, und ein eigenes Leaderboard vergleicht Freunde untereinander. Das Backend läuft in der Cloud, und die App bestand am 04.11.2026 den Test mit zwei Handys. Die Foto-Funktion ist umgesetzt und automatisiert getestet, ihr Test mit zwei Handys steht noch aus.
 
 ### 7.2 Kritische Reflexion
 

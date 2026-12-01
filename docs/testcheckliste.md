@@ -1,6 +1,6 @@
 # Test-Checkliste
 
-Von oben nach unten durchgehen, vor jeder Abgabe und vor der Präsentation. Die Abschnitte 1 bis 9 sind zugleich der Ablauf der Vorführung, Abschnitt 10 gehört nicht dazu.
+Von oben nach unten durchgehen, vor jeder Abgabe und vor der Präsentation. Die Abschnitte 1 bis 9 sind zugleich der Ablauf der Vorführung, ohne den Teil „Nur zum Testen“ in Abschnitt 8. Abschnitt 10 gehört nicht dazu.
 
 ## Vorbereitung
 
@@ -72,6 +72,9 @@ Von oben nach unten durchgehen, vor jeder Abgabe und vor der Präsentation. Die 
 - [ ] Zweites Handy: 🗺️ Karte, war sie schon offen, kurz einen anderen Tab wählen und zurück. Den Marker der Wanderung antippen, liegen dort mehrere Marker übereinander, vorher weit hineinzoomen → das Bottom Sheet zeigt „🥾 Wandern“ und dasselbe Foto im Querformat.
 - [ ] Erstes Handy, Details: „Foto ändern“ → „🖼️ Galerie“ → das Foto im Hochformat → die Details zeigen es aufrecht. Zweites Handy: Karte wie oben neu laden, den Marker der Wanderung antippen → „🥾 Wandern“ mit dem neuen Foto.
 - [ ] Erstes Handy: „Foto entfernen“ → „Foto entfernen?“ → „Abbrechen“ → das Foto bleibt. Noch einmal, diesmal „Entfernen“ → das Foto ist weg, dafür steht dort „Foto hinzufügen“. „← Zurück“ → im Verlauf fehlt das Vorschaubild. Zweites Handy: Karte neu laden, den Marker der Wanderung antippen → „🥾 Wandern“ ohne Foto.
+
+### Nur zum Testen (nicht vorführen)
+
 - [ ] Erstes Handy am USB-Kabel des Rechners (als einziges Gerät, kein Emulator gestartet): ➕ Aktivität → Formular: 🧘 Yoga, Dauer `20`, Beschreibung `Kameratest`, „📍 Aktueller Standort“, „👥 Freunde“, dann „📷 Kamera“. Solange die Kamera-App offen ist, am Rechner in PowerShell `& "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" shell am kill de.touchgrass` ausführen. Derselbe Befehl mit `shell pidof de.touchgrass` statt `shell am kill de.touchgrass` zeigt danach nichts an, Android hat TouchGrass also beendet. Ein Foto aufnehmen und bestätigen → TouchGrass startet neu, Sportart, Dauer, Ort, Beschreibung und „👥 Freunde“ stehen noch da, die Vorschau zeigt das neue Foto. „Speichern“ → „Gespeichert! …“.
 - [ ] Zweites Handy: Karte neu laden → die Yoga-Aktivität fehlt, weil ihr seit Abschnitt 7 nicht mehr befreundet seid.
 - [ ] Erstes Handy: 👤 Profil → 📜 Verlauf → die Yoga-Aktivität antippen. Flugmodus einschalten (WLAN muss aus sein), „Foto ändern“ → „🖼️ Galerie“ → `logo.png` → „Server nicht erreichbar“ und darunter der Knopf „Foto erneut hochladen“, oben bleibt das Kamera-Foto. Flugmodus aus und warten, bis oben in der Statusleiste wieder das WLAN- oder Mobilfunk-Symbol steht, dann „← Zurück“ und die Yoga-Aktivität wieder antippen → „Foto erneut hochladen“ steht noch da. Antippen → die Details zeigen das Logo auf weißem Grund, der Knopf ist weg. Noch einmal mit Flugmodus „Foto ändern“ → „🖼️ Galerie“ → das Foto im Hochformat → „Foto erneut hochladen“ erscheint. Flugmodus aus und den Knopf für den nächsten Punkt stehen lassen.

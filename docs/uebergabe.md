@@ -1,6 +1,6 @@
 # TouchGrass – Übergabe
 
-Stand: 30.11.2026. Diese Datei fasst zusammen, was jemand braucht, um in einem neuen Chat oder als neue Person nahtlos weiterzumachen. Sie wird bei jedem größeren Schritt aktualisiert.
+Stand: 01.12.2026. Diese Datei fasst zusammen, was jemand braucht, um in einem neuen Chat oder als neue Person nahtlos weiterzumachen. Sie wird bei jedem größeren Schritt aktualisiert.
 
 **Für einen neuen Chat:** „Wir arbeiten an TouchGrass weiter. Lies zuerst `CLAUDE.md` und `docs/uebergabe.md`, dann machen wir mit dem ersten Punkt unter ‚Nächste Schritte‘ weiter.“
 
@@ -72,12 +72,12 @@ Die Pläne liegen unter `docs/superpowers/plans/`, die Entwürfe unter `docs/sup
 | Fotos: in der Datenbank statt im Ordner, höchstens 512 Pixel und 200 KB, ein Foto pro Aktivität. | Render löscht Dateien bei jedem Neustart. Neon hat 1 GB, das reicht für über 5.000 Fotos. |
 | Fotos lädt Coil über den OkHttp-Client der App mit eigener Warteschlange, die Adresse endet auf `?v=` mit der `photoVersion`. | Das Login geht mit. Der Client hängt das Token an jede Anfrage und meldet bei jedem 401 ab, deshalb lädt Coil nur Adressen des eigenen Servers. Coil prüft gespeicherte Bilder nie neu, deshalb bekommt jedes neue Foto eine neue Adresse. Abmelden leert den Bildzwischenspeicher. |
 | Ein Foto, das nach dem Anlegen der Aktivität nicht hochgeladen werden konnte, wartet auf „Foto erneut hochladen“: nach Netz- und Serverfehlern und nach einem abgebrochenen Hochladen, nicht nach einer Ablehnung durch den Server. Abmelden löscht es. | Ein Foto aus der Kamera liegt sonst nirgends. Lehnt der Server ein Foto ab, hilft ein neuer Versuch nicht. |
-| Arbeitsweise: Entwurf, Plan, Umsetzung mit Tests zuerst, ein Commit pro Aufgabe, alles direkt auf `master`. Gepusht wird von Hand. | Kleine, nachvollziehbare Schritte. Jeder Push löst einen Deploy aus, das soll bewusst geschehen. |
+| Arbeitsweise: Entwurf, Plan, Umsetzung mit Tests zuerst, ein Commit pro Aufgabe, alles direkt auf `master`. Gepusht wird von Hand. | Kleine, nachvollziehbare Schritte. Jeder Push mit Änderungen unter `backend/` löst einen Deploy aus, das soll bewusst geschehen. |
 
 ## Offene Punkte
 
 - **Projektdokumentation:** Markdown unter `docs/projektdoku/`. Kapitel 1 bis 7 sind geschrieben, gegen die Quellen geprüft und auf rund 5.000 Wörter gekürzt; Projekttagebuch und Vorgaben der Berufsschule Lauingen liegen daneben. Offen sind die Platzhalter in eckigen Klammern (Lehrkraft, Termine, Screenshots, Kosten, Arbeitsstunden, Gründe für einige Technikentscheidungen, Testprotokoll), die Klärung mit der Lehrkraft, wie der KI-Einsatz anzugeben ist, und die Übertragung nach Word und PDF mit den Diagrammen als Bilder.
-- **Fotos:** gebaut und automatisch getestet, noch nicht gepusht. Nach dem Push prüfen, ob Render den neuen Commit ausführt, dann den Abschnitt „8. Fotos“ der Testcheckliste mit zwei Handys durchgehen. Danach einmal von Hand prüfen und im Projekttagebuch festhalten, was weder Tests noch Testcheckliste abdecken:
+- **Fotos:** gebaut und automatisch getestet. App und Backend sind bis `6eac7cd` gepusht, Render führt das Backend mit Fotos aus. Die Commits danach ändern nichts unter `backend/`, deshalb nennt `/api/health` auch nach dem nächsten Push weiter `095ff45`. Nach dem Push den Abschnitt „8. Fotos“ der Testcheckliste mit zwei Handys durchgehen. Danach einmal von Hand prüfen und im Projekttagebuch festhalten, was weder Tests noch Testcheckliste abdecken:
   - Bricht das Hochladen in den Details ab, weil man bei schlafendem Server „← Zurück“ tippt oder die App im Hintergrund mit `adb shell am kill de.touchgrass` beendet, lädt danach „Foto erneut hochladen“ das Foto hoch.
   - Nach „Abmelden“ und Wegwischen aus den letzten Apps startet die App ohne Absturz mit „Anmelden“.
   - Ein wartendes Foto liegt im Device Explorer von Android Studio unter `/data/data/de.touchgrass/no_backup/photos/pending/{id}.jpg`, nach dem Abmelden fehlen `no_backup/photos` und `cache/camera`.
@@ -92,7 +92,7 @@ Die Pläne liegen unter `docs/superpowers/plans/`, die Entwürfe unter `docs/sup
 
 ## Nächste Schritte
 
-1. Pushen, unter `/api/health` den Commit prüfen, beide Handys aktualisieren, den Abschnitt „8. Fotos“ der Testcheckliste und die Prüfungen von Hand unter „Offene Punkte“ durchgehen.
+1. Die Commits seit dem 30.11. pushen (nur Doku, Tests und ein Kommentar, Render baut dafür nicht neu), beide Handys aktualisieren, den Abschnitt „8. Fotos“ der Testcheckliste und die Prüfungen von Hand unter „Offene Punkte“ durchgehen.
 2. Platzhalter der Projektdokumentation füllen, mit der Lehrkraft den KI-Einsatz klären und die Doku nach Word und PDF übertragen.
 3. Präsentation vorbereiten.
 4. Danach GPS-Tracking entwerfen.
