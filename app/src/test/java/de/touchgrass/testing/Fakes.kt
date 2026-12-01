@@ -31,6 +31,8 @@ import de.touchgrass.data.dto.UserDto
 import de.touchgrass.data.dto.Visibility
 import de.touchgrass.data.dto.WeekMinutesDto
 import de.touchgrass.data.dto.WeekSummaryDto
+import de.touchgrass.recording.Recorder
+import de.touchgrass.recording.RecordingAccess
 import de.touchgrass.ui.photo.PhotoPreparer
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -98,6 +100,16 @@ class FakeTimerStore(initial: TimerState? = null) : TimerStore {
 
 class FakePhotoPreparer(private val block: suspend (String) -> File) : PhotoPreparer {
     override suspend fun prepare(source: String): File = block(source)
+}
+
+class FakeRecorder(
+    var granted: RecordingAccess = RecordingAccess(fineLocation = true, activityRecognition = true, notifications = true, stepCounter = true),
+) : Recorder {
+    val started = mutableListOf<TimerState>()
+    var stops = 0
+    override fun access(): RecordingAccess = granted
+    override fun start(timer: TimerState) { started += timer }
+    override fun stop() { stops++ }
 }
 
 @OptIn(ExperimentalCoroutinesApi::class)

@@ -118,7 +118,7 @@ fun TouchGrassNavigation(container: AppContainer, openTimer: Boolean = false, on
             navigation<RecordGraph>(startDestination = TimerRoute) {
                 composable<TimerRoute> {
                     TimerScreen(
-                        viewModel = viewModel { TimerViewModel(container.api, container.timerStore) },
+                        viewModel = viewModel { TimerViewModel(container.api, container.timerStore, container.trackStore, container.recorder) },
                         onOpenForm = { navController.navigate(RecordFormRoute(fromTimer = true)) },
                         onRecordManually = { navController.navigate(RecordFormRoute(fromTimer = false)) },
                     )

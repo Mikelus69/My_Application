@@ -6,8 +6,16 @@ import de.touchgrass.data.ApiException
 import de.touchgrass.data.SportApi
 import de.touchgrass.data.TimerState
 import de.touchgrass.data.TimerStore
+import de.touchgrass.data.Track
+import de.touchgrass.data.TrackStore
 import de.touchgrass.data.apiCall
 import de.touchgrass.data.dto.SportDto
+import de.touchgrass.recording.Recorder
+import de.touchgrass.recording.RecordingAccess
+import de.touchgrass.recording.RecordingParts
+import de.touchgrass.recording.recordingParts
+import de.touchgrass.recording.recordingPermissions
+import de.touchgrass.ui.activities.label
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -22,14 +30,22 @@ data class TimerUiState(
     val timer: TimerState? = null,
     val error: String? = null,
     val openForm: Boolean = false,
-)
+    val track: Track? = null,
+    val access: RecordingAccess = RecordingAccess(),
+) {
+    val recordingLabel: String? get() = if (timer != null) null else sports.firstOrNull { it.code == sportCode }?.recordingLabel()
+    val parts: RecordingParts? get() = track?.let { recordingParts(it, access) }
+    val hints: List<String> get() = track?.let { recordingHints(it, access) }.orEmpty()
+}
 
 class TimerViewModel(
     private val api: SportApi,
     private val timerStore: TimerStore,
+    private val tracks: TrackStore,
+    private val recorder: Recorder,
     private val clock: Clock = Clock.systemDefaultZone(),
 ) : ViewModel() {
-    private val _state = MutableStateFlow(TimerUiState())
+    private val _state = MutableStateFlow(TimerUiState(access = recorder.access()))
     val state: StateFlow<TimerUiState> = _state.asStateFlow()
 
     init {
@@ -38,6 +54,9 @@ class TimerViewModel(
             timerStore.state.collect { timer ->
                 _state.update { it.copy(timer = timer, sportCode = timer?.sportCode ?: it.sportCode) }
             }
+        }
+        viewModelScope.launch {
+            tracks.track.collect { track -> _state.update { it.copy(track = track) } }
         }
     }
 
@@ -54,21 +73,50 @@ class TimerViewModel(
 
     fun onSportChange(code: String) = _state.update { it.copy(sportCode = code, error = null) }
 
+    fun permissionsForStart(sdkInt: Int): List<String> {
+        val current = _state.value
+        return recordingPermissions(current.sports.firstOrNull { it.code == current.sportCode }, recorder.access().stepCounter, sdkInt)
+    }
+
+    fun refreshAccess() = _state.update { it.copy(access = recorder.access()) }
+
     fun start() {
-        val sportCode = _state.value.sportCode ?: return _state.update { it.copy(error = "Bitte eine Sportart wählen.") }
-        save(TimerState(sportCode, clock.instant()))
+        val current = _state.value
+        val sportCode = current.sportCode ?: return _state.update { it.copy(error = "Bitte eine Sportart wählen.") }
+        val recordingSport = current.sports.firstOrNull { it.code == sportCode }?.takeIf { it.tracksRoute || it.countsSteps }
+        _state.update { it.copy(access = recorder.access()) }
+        if (recordingSport != null) {
+            tracks.start(Track(sportLabel = recordingSport.label(), tracksRoute = recordingSport.tracksRoute, countsSteps = recordingSport.countsSteps))
+        } else {
+            tracks.clear()
+        }
+        val timer = TimerState(sportCode, clock.instant())
+        viewModelScope.launch {
+            timerStore.save(timer)
+            if (recordingSport != null) recorder.start(timer)
+        }
     }
 
     fun pause() {
-        _state.value.timer?.let { save(it.pause(clock.instant())) }
+        val timer = _state.value.timer ?: return
+        recorder.stop()
+        tracks.update(Track::pause)
+        save(timer.pause(clock.instant()))
     }
 
     fun resume() {
-        _state.value.timer?.let { save(it.resume(clock.instant())) }
+        val timer = _state.value.timer?.resume(clock.instant()) ?: return
+        _state.update { it.copy(access = recorder.access()) }
+        viewModelScope.launch {
+            timerStore.save(timer)
+            if (tracks.track.value != null) recorder.start(timer)
+        }
     }
 
     fun stop() {
         val timer = _state.value.timer ?: return
+        recorder.stop()
+        tracks.update(Track::pause)
         viewModelScope.launch {
             timerStore.save(timer.pause(clock.instant()))
             _state.update { it.copy(openForm = true) }
