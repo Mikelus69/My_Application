@@ -21,6 +21,7 @@ import de.touchgrass.data.dto.LoginRequest
 import de.touchgrass.data.dto.MonthKcalDto
 import de.touchgrass.data.dto.ProgressDto
 import de.touchgrass.data.dto.RegisterRequest
+import de.touchgrass.data.dto.RouteDto
 import de.touchgrass.data.dto.SendFriendRequest
 import de.touchgrass.data.dto.SportCountDto
 import de.touchgrass.data.dto.SportDto
@@ -65,6 +66,7 @@ open class FakeSportApi : SportApi {
     override suspend fun deleteActivity(id: Long): Unit = notExpected("deleteActivity")
     override suspend fun uploadPhoto(id: Long, photo: RequestBody): ActivityDto = notExpected("uploadPhoto")
     override suspend fun deletePhoto(id: Long): Unit = notExpected("deletePhoto")
+    override suspend fun route(id: Long): RouteDto = notExpected("route")
     override suspend fun mapActivities(): List<ActivityDto> = notExpected("mapActivities")
     override suspend fun achievements(): List<AchievementDto> = notExpected("achievements")
     override suspend fun progress(): ProgressDto = notExpected("progress")

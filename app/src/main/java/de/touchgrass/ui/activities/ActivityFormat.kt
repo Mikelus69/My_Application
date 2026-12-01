@@ -4,10 +4,13 @@ import de.touchgrass.data.dto.ActivityDto
 import de.touchgrass.data.dto.PointsBreakdownDto
 import de.touchgrass.data.dto.SportDto
 import de.touchgrass.data.dto.Visibility
+import java.math.BigDecimal
+import java.math.RoundingMode
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.OffsetDateTime
 import java.time.format.DateTimeFormatter
+import java.util.Locale
 
 private val dateFormat = DateTimeFormatter.ofPattern("dd.MM.yyyy")
 private val timeFormat = DateTimeFormatter.ofPattern("HH:mm")
@@ -39,3 +42,10 @@ fun Visibility.label(): String = when (this) {
     Visibility.FRIENDS -> "👥 Freunde"
     Visibility.PUBLIC -> "🌎 Öffentlich"
 }
+
+fun formatKm(meters: Int, decimals: Int): String =
+    BigDecimal(meters).movePointLeft(3).setScale(decimals, RoundingMode.HALF_UP).toPlainString().replace('.', ',') + " km"
+
+fun formatCount(value: Int): String = "%,d".format(Locale.GERMANY, value)
+
+fun stepsLabel(steps: Int): String = if (steps == 1) "1 Schritt" else "${formatCount(steps)} Schritte"

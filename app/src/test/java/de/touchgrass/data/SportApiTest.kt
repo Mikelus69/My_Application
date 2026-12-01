@@ -8,9 +8,13 @@ import de.touchgrass.data.dto.LeaderboardMetric
 import de.touchgrass.data.dto.LeaderboardPeriod
 import de.touchgrass.data.dto.LeaderboardScope
 import de.touchgrass.data.dto.RegisterRequest
+import de.touchgrass.data.dto.RouteDto
 import de.touchgrass.data.dto.SendFriendRequest
+import de.touchgrass.data.dto.SportDto
 import de.touchgrass.data.dto.UpdateMeRequest
 import de.touchgrass.data.dto.Visibility
+import de.touchgrass.data.dto.WeekMetersDto
+import de.touchgrass.data.dto.WeekStepsDto
 import kotlinx.coroutines.runBlocking
 import okhttp3.Interceptor
 import okhttp3.mockwebserver.MockResponse
@@ -277,5 +281,73 @@ class SportApiTest {
 
         val request = server.takeRequest()
         assertEquals("DELETE /api/activities/7/photo", "${request.method} ${request.path}")
+    }
+
+    @Test
+    fun `createActivity schickt Strecke und Schritte mit`() = runBlocking {
+        enqueueJson(201, """{"activity":{"id":1,"username":"max_m","mine":true,"sportCode":"RUNNING","startedAt":"2026-10-05T09:30:00+02:00","durationMin":45,"caloriesKcal":480,"points":75,"visibility":"PRIVATE","distanceM":150,"steps":3120,"hasRoute":true},"pointsBreakdown":{"minutes":45,"completed":10,"newSport":20,"weeklyGoal":0,"total":75}}""")
+
+        api.createActivity(
+            CreateActivityRequest(
+                "RUNNING",
+                "2026-10-05T09:30:00+02:00",
+                45,
+                route = listOf(listOf(listOf(48.1642, 11.6056), listOf(48.1651, 11.6071))),
+                steps = 3120,
+            ),
+        )
+
+        val request = server.takeRequest()
+        assertEquals("POST /api/activities", "${request.method} ${request.path}")
+        assertEquals(
+            """{"sportCode":"RUNNING","startedAt":"2026-10-05T09:30:00+02:00","durationMin":45,"route":[[[48.1642,11.6056],[48.1651,11.6071]]],"steps":3120}""",
+            request.body.readUtf8(),
+        )
+    }
+
+    @Test
+    fun `route lädt die Abschnitte einer Aktivität`() = runBlocking {
+        enqueueJson(200, """{"segments":[[[48.1642,11.6056],[48.1651,11.6071]],[[48.1702,11.6123],[48.171,11.614]]]}""")
+
+        val route = api.route(7)
+
+        val request = server.takeRequest()
+        assertEquals("GET /api/activities/7/route", "${request.method} ${request.path}")
+        assertEquals(
+            RouteDto(
+                listOf(
+                    listOf(listOf(48.1642, 11.6056), listOf(48.1651, 11.6071)),
+                    listOf(listOf(48.1702, 11.6123), listOf(48.171, 11.614)),
+                ),
+            ),
+            route,
+        )
+    }
+
+    @Test
+    fun `Aktivität, Sportart und Statistik lesen die Felder für Strecke und Schritte`() = runBlocking {
+        enqueueJson(
+            200,
+            """[{"id":7,"username":"max_m","mine":true,"sportCode":"RUNNING","startedAt":"2026-10-05T09:30:00+02:00","durationMin":45,"caloriesKcal":480,"points":75,"visibility":"PRIVATE","distanceM":2430,"steps":3120,"hasRoute":true},{"id":8,"username":"max_m","mine":true,"sportCode":"YOGA","startedAt":"2026-10-06T18:00:00+02:00","durationMin":30,"caloriesKcal":94,"points":40,"visibility":"PRIVATE","hasRoute":false}]""",
+        )
+        enqueueJson(200, """[{"code":"RUNNING","name":"Joggen","emoji":"🏃","met":8.0,"tracksRoute":true,"countsSteps":true},{"code":"YOGA","name":"Yoga","emoji":"🧘","met":2.5,"tracksRoute":false,"countsSteps":false}]""")
+        enqueueJson(
+            200,
+            """{"thisWeek":{"activities":2,"minutes":75,"kcal":574},"minutesPerWeek":[{"weekStart":"2026-10-05","minutes":75}],"activitiesPerSport":[{"sportCode":"RUNNING","count":1},{"sportCode":"YOGA","count":1}],"kcalPerMonth":[{"month":"2026-10","kcal":574}],"metersPerWeek":[{"weekStart":"2026-10-05","meters":2430}],"stepsPerWeek":[{"weekStart":"2026-10-05","steps":3120}]}""",
+        )
+
+        val activities = api.activities()
+        val sports = api.sports()
+        val stats = api.stats()
+
+        assertEquals(listOf(2430, null), activities.map { it.distanceM })
+        assertEquals(listOf(3120, null), activities.map { it.steps })
+        assertEquals(listOf(true, false), activities.map { it.hasRoute })
+        assertEquals(
+            listOf(SportDto("RUNNING", "Joggen", "🏃", 8.0, tracksRoute = true, countsSteps = true), SportDto("YOGA", "Yoga", "🧘", 2.5)),
+            sports,
+        )
+        assertEquals(listOf(WeekMetersDto("2026-10-05", 2430)), stats.metersPerWeek)
+        assertEquals(listOf(WeekStepsDto("2026-10-05", 3120)), stats.stepsPerWeek)
     }
 }

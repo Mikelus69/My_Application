@@ -15,6 +15,7 @@ import de.touchgrass.data.dto.LeaderboardScope
 import de.touchgrass.data.dto.LoginRequest
 import de.touchgrass.data.dto.ProgressDto
 import de.touchgrass.data.dto.RegisterRequest
+import de.touchgrass.data.dto.RouteDto
 import de.touchgrass.data.dto.SendFriendRequest
 import de.touchgrass.data.dto.SportDto
 import de.touchgrass.data.dto.StatsDto
@@ -84,6 +85,9 @@ interface SportApi {
 
     @DELETE("activities/{id}/photo")
     suspend fun deletePhoto(@Path("id") id: Long)
+
+    @GET("activities/{id}/route")
+    suspend fun route(@Path("id") id: Long): RouteDto
 
     @GET("map/activities")
     suspend fun mapActivities(): List<ActivityDto>
