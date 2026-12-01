@@ -123,6 +123,12 @@ val testSports = listOf(
     SportDto("RUNNING", "Joggen", "🏃", 8.0),
 )
 
+val recordingSports = listOf(
+    SportDto("CYCLING", "Radfahren", "🚴", 7.0, tracksRoute = true),
+    SportDto("RUNNING", "Joggen", "🏃", 8.0, tracksRoute = true, countsSteps = true),
+    SportDto("YOGA", "Yoga", "🧘", 2.5),
+)
+
 fun testActivity(id: Long = 42, sportCode: String = "RUNNING", startedAt: String = "2026-10-05T09:30:00+02:00") = ActivityDto(
     id = id,
     username = "max_m",

@@ -6,6 +6,7 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.createSavedStateHandle
@@ -67,10 +68,22 @@ private val tabs = listOf(
 )
 
 @Composable
-fun TouchGrassNavigation(container: AppContainer) {
+fun TouchGrassNavigation(container: AppContainer, openTimer: Boolean = false, onTimerOpened: () -> Unit = {}) {
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = backStackEntry?.destination
+    // Ein Tipp auf die Benachrichtigung wirkt wie ein Tipp auf „➕ Aktivität“ und nimmt dort alles über dem Timer vom Stapel.
+    LaunchedEffect(openTimer) {
+        if (openTimer) {
+            navController.navigate(RecordGraph) {
+                popUpTo(navController.graph.findStartDestination().id) { saveState = true }
+                launchSingleTop = true
+                restoreState = true
+            }
+            navController.popBackStack<TimerRoute>(inclusive = false)
+            onTimerOpened()
+        }
+    }
 
     Scaffold(
         bottomBar = {
