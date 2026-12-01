@@ -24,7 +24,8 @@ fun ActivityDto.startedAtLabel(): String {
     return "${formatDate(startedAt.toLocalDate())}, ${formatTime(startedAt.toLocalTime())} Uhr"
 }
 
-fun ActivityDto.summary(): String = "$durationMin min · ~$caloriesKcal kcal · $points Punkte"
+fun ActivityDto.summary(): String =
+    listOfNotNull("$durationMin min", distanceM?.let { formatKm(it, 1) }, "~$caloriesKcal kcal", "$points Punkte").joinToString(" · ")
 
 fun PointsBreakdownDto.describe(): String = buildList {
     add("$minutes min")

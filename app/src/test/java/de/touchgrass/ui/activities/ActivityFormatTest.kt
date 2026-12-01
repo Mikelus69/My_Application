@@ -23,6 +23,14 @@ class ActivityFormatTest {
     }
 
     @Test
+    fun `Verlauf nennt die Distanz mit einer Nachkommastelle, ohne Schritte`() {
+        val tracked = testActivity().copy(distanceM = 2430, steps = 3120, hasRoute = true)
+
+        assertEquals("45 min · 2,4 km · ~480 kcal · 75 Punkte", tracked.summary())
+        assertEquals("45 min · ~480 kcal · 75 Punkte", testActivity().copy(steps = 3120).summary())
+    }
+
+    @Test
     fun `Sportart wird mit Emoji angezeigt, unbekannte mit Code`() {
         assertEquals("🏃 Joggen", testSports.labelFor("RUNNING"))
         assertEquals("CURLING", testSports.labelFor("CURLING"))

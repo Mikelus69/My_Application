@@ -1,10 +1,12 @@
 package de.touchgrass.ui.stats
 
 import de.touchgrass.data.dto.SportDto
+import de.touchgrass.data.dto.WeekMetersDto
 import de.touchgrass.data.dto.WeekSummaryDto
 import java.time.LocalDate
 import java.time.YearMonth
 import java.time.temporal.IsoFields
+import kotlin.math.ceil
 import kotlin.math.floor
 import kotlin.math.log10
 import kotlin.math.pow
@@ -20,7 +22,15 @@ fun monthLabel(month: String): String = MONTHS[YearMonth.parse(month).monthValue
 
 fun List<SportDto>.emojiFor(code: String): String = firstOrNull { it.code == code }?.emoji ?: code
 
-// Abstand der Achsenbeschriftung in runden Schritten (1, 2, 5, 10, 20, 50 …), damit keine Werte wie 0,5 erscheinen.
+fun kmPerWeek(weeks: List<WeekMetersDto>): List<Double> = weeks.map { ((it.meters.toLong() + 50) / 100) / 10.0 }
+
+// Kilometer rechnet die Achse in Zehnteln, sonst stünde unter 1 km nur „0,0“ da.
+fun axisStep(values: List<Number>, decimals: Int): Double {
+    val scale = 10.0.pow(decimals)
+    return axisStep(values.maxOfOrNull { ceil(it.toDouble() * scale).toInt() } ?: 0) / scale
+}
+
+// Abstand der Achsenbeschriftung in runden Schritten (1, 2, 5, 10, 20, 50 …), damit bei ganzen Zahlen keine Werte wie 0,5 erscheinen.
 fun axisStep(max: Int): Double {
     val rough = max / 4.0
     if (rough <= 1) return 1.0

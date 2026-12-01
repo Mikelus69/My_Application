@@ -12,11 +12,16 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.patrykandpatrick.vico.core.cartesian.data.CartesianValueFormatter
 import de.touchgrass.ui.UiState
 import de.touchgrass.ui.components.LoadingIndicator
+import java.text.DecimalFormat
+import java.text.DecimalFormatSymbols
+import java.util.Locale
 
 @Composable
 fun StatsScreen(viewModel: StatsViewModel, onBack: () -> Unit) {
@@ -59,14 +64,36 @@ private fun StatsCharts(content: StatsContent) {
         values = stats.kcalPerMonth.map { it.kcal },
         labels = stats.kcalPerMonth.map { monthLabel(it.month) },
     )
+    ChartSection(
+        title = "Kilometer pro Woche",
+        values = kmPerWeek(stats.metersPerWeek),
+        labels = stats.metersPerWeek.map { weekLabel(it.weekStart) },
+        empty = "Noch keine Strecken.",
+        valueFormatter = remember { CartesianValueFormatter.decimal(DecimalFormat("0.0", DecimalFormatSymbols(Locale.GERMANY))) },
+        decimals = 1,
+    )
+    ChartSection(
+        title = "Schritte pro Woche",
+        values = stats.stepsPerWeek.map { it.steps },
+        labels = stats.stepsPerWeek.map { weekLabel(it.weekStart) },
+        empty = "Noch keine Schritte.",
+        valueFormatter = remember { CartesianValueFormatter.decimal(DecimalFormat("#,##0", DecimalFormatSymbols(Locale.GERMANY))) },
+    )
 }
 
 @Composable
-private fun ChartSection(title: String, values: List<Int>, labels: List<String>) {
+private fun ChartSection(
+    title: String,
+    values: List<Number>,
+    labels: List<String>,
+    empty: String = "Noch keine Daten. Trag eine Aktivität ein, dann erscheint hier ein Diagramm.",
+    valueFormatter: CartesianValueFormatter = CartesianValueFormatter.decimal(),
+    decimals: Int = 0,
+) {
     Text(title, style = MaterialTheme.typography.titleMedium)
-    if (values.none { it > 0 }) {
-        Text("Noch keine Daten. Trag eine Aktivität ein, dann erscheint hier ein Diagramm.")
+    if (values.none { it.toDouble() > 0 }) {
+        Text(empty)
     } else {
-        ColumnChart(values, labels)
+        ColumnChart(values, labels, valueFormatter = valueFormatter, decimals = decimals)
     }
 }
