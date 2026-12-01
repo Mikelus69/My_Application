@@ -30,7 +30,7 @@
 - Logging (`android.util.Log`, Tag `TouchGrass`) nur in Klassen, die in keinem JVM-Test laufen.
 - In Code, den JVM-Tests laden, kein `Build.VERSION.SDK_INT` (im Test 0) und kein `CartesianValueFormatter` von Vico (sein Companion legt einen `android.util.LruCache` an).
 - Testnamen deutsch in Backticks, Code englisch, UI-Texte deutsch und wörtlich wie im Schnittstellenvertrag, wenig Kommentare: eine Begründung an genau einer Stelle.
-- Testzahlen heute: Backend 140, App 152. Nach Task 11: Backend 159, App 195.
+- Testzahlen heute: Backend 140, App 152. Nach Task 11: Backend 159, App 196.
 
 ## Entscheidungen
 
@@ -93,7 +93,7 @@ Vier neue Achievements, Summe über alle Aktivitäten:
   - **Festlegung im Plan:** Ein Punkt ohne Angabe der Genauigkeit wird behalten. „Der letzte behaltene“ ist der letzte Punkt des laufenden Abschnitts; der erste Punkt eines neuen Abschnitts wird immer behalten. Breite und Länge rundet die App auf 6 Nachkommastellen (etwa 11 cm), damit ein Punkt rund 20 Byte JSON braucht. Mehr als 20.000 Punkte nimmt der Zwischenspeicher nicht auf.
   - Schritte liefert der Schrittzähler, als Differenz zum Wert beim Start bzw. beim „Weiter“. **Festlegung im Plan:** Der erste Wert nach Start, „Weiter“ oder einem Neustart des Zählers ist der Ausgangswert. Die App meldet den Schrittzähler mit `SENSOR_DELAY_NORMAL` und höchstens 5 Sekunden Verzögerung (`5_000_000` µs) an. Bis zum ersten Wert hat die Aufzeichnung keine Schritte; gesendet werden höchstens 300.000.
   - Live unter der Zeit stehen „📍 2,43 km“ und „👟 3.120 Schritte“.
-- **Zwischenspeicher:** Punkte und Schritte landen laufend in einer Datei unter `noBackupFilesDir`, wie die wartenden Fotos. Sie übersteht App-Ende und Prozess-Tod. Gelöscht wird sie nach erfolgreichem Speichern, bei „Verwerfen“ und beim Abmelden. Abmelden beendet auch eine laufende Aufzeichnung, der Timer bleibt wie bisher erhalten. **Festlegung im Plan:** Datei `noBackupFilesDir/track.json` als JSON, geschrieben über `track.json.tmp` und `Files.move(…, ATOMIC_MOVE)`. Ein Schreibfehler beendet die Aufzeichnung nicht, sie läuft im Speicher weiter. Eine kaputte Datei gilt als keine Aufzeichnung.
+- **Zwischenspeicher:** Punkte und Schritte landen laufend in einer Datei unter `noBackupFilesDir`, wie die wartenden Fotos. Sie übersteht App-Ende und Prozess-Tod. Gelöscht wird sie nach erfolgreichem Speichern, bei „Verwerfen“ und beim Abmelden. Abmelden beendet auch eine laufende Aufzeichnung, der Timer bleibt wie bisher erhalten. **Festlegung im Plan:** Datei `noBackupFilesDir/track.json` als JSON, geschrieben über `track.json.tmp` und `Files.move(…, ATOMIC_MOVE)`. Ein Schreibfehler beendet die Aufzeichnung nicht, sie läuft im Speicher weiter; die App schreibt ihn mit dem Tag `TouchGrass` ins Log. Eine kaputte Datei gilt als keine Aufzeichnung.
 - **Pause und Weiter:** „Pause“ beendet den Dienst, die Benachrichtigung verschwindet. „Weiter“ startet ihn neu, und es beginnt ein neuer Abschnitt. **Festlegung im Plan:** Die Pause steht auch im Zwischenspeicher (`paused`), Punkte und Schritte, die nach „Pause“ noch eintreffen, verwirft die App. Jeder Start des Dienstes beginnt einen neuen Abschnitt und hebt die Pause auf.
 - **Unterbrechungen:** Beendet Android den Dienst, etwa nach einem Neustart des Handys oder bei Samsung mit Akku „Eingeschränkt“, startet die App ihn beim nächsten Öffnen neu, solange der Timer läuft und nicht pausiert ist. Die Strecke hat dann eine Lücke, gezählte Schritte bleiben. Springt der Schrittzähler nach einem Neustart zurück, zählt die App ab dem neuen Wert weiter. **Festlegung im Plan:** Neu gestartet wird in `MainActivity.onResume`, nur mit Anmeldung. Ohne Neustart des Handys bleibt der letzte Zählerstand gültig, Schritte während der Lücke zählen also mit, soweit das Handy sie gezählt hat.
 - **Stopp und Formular:**
@@ -164,7 +164,7 @@ Vier neue Achievements, Summe über alle Aktivitäten:
 - „Rot“ heißt oft „kompiliert nicht“, weil der neue Test Klassen oder Funktionen nutzt, die es noch nicht gibt. Das zählt als roter Schritt. Bei angepassten bestehenden Tests ist der rote Lauf der Lauf gegen den alten Code (z. B. sechs statt zehn Achievements).
 - Build und Lint laufen am Ende von Task 6 bis 10 vor dem Commit. Erwartet: Build erfolgreich, Lint ohne Fehler (Stand vor M9: 0 Fehler, 24 Warnungen). Neue Warnungen wie `InlinedApi` für `ServiceInfo.FOREGROUND_SERVICE_TYPE_HEALTH`, `Manifest.permission.ACTIVITY_RECOGNITION` oder `POST_NOTIFICATIONS` sind erlaubt, Fehler nicht.
 - Git läuft in der Shell, nicht im Terminal-Panel. `git add` nennt jede Datei einzeln.
-- Testzahlen: Start Backend 140, App 152. Backend 142 nach Task 1, 152 nach Task 2, 159 nach Task 3. App 157 nach Task 4, 167 nach Task 5, 170 nach Task 6, 178 nach Task 7, 184 nach Task 8, 192 nach Task 9, 195 nach Task 10 und 11.
+- Testzahlen: Start Backend 140, App 152. Backend 142 nach Task 1, 152 nach Task 2, 159 nach Task 3. App 157 nach Task 4, 168 nach Task 5, 171 nach Task 6, 179 nach Task 7, 185 nach Task 8, 193 nach Task 9, 196 nach Task 10 und 11.
 - Nicht in JVM-Tests prüfbar sind `RecordingService`, `AndroidRecorder`, `recordingNotification`, `AppContainer`, `MainActivity`, `RouteSection` und alle Screens. Für sie gibt es Build, Lint und den Abschnitt „9. Strecke und Schritte“ der Testcheckliste aus Task 11.
 - Schritte „Prüfung von Hand“ führt bei der Umsetzung niemand aus, auch nicht mit einem lokalen Backend. Sie sind die Vorlage für die Testcheckliste aus Task 11, geprüft wird nach der Auslieferung (Backend zuerst).
 - Reihenfolge: Task 1 bis 11 nacheinander. Jede Aufgabe baut auf dem Stand nach der vorigen auf; Dateien, die mehrere Aufgaben ändern, und ihre Einfügestellen stehen im Schnittstellenvertrag (Abschnitt 11).
@@ -250,15 +250,15 @@ Doku: `README.md`, `docs/testcheckliste.md`, `docs/superpowers/specs/2026-10-20-
 | 2 | Backend – Strecke und Schritte beim Anlegen | backend | `route`/`steps` im Request, Prüfregeln, `RouteDistance`, `activity_routes` in einer Transaktion, `distanceM/steps/hasRoute` im DTO, Achievements aus Distanz und Schritten, Kaskade | 1 | ActivityValidationTest +2, RouteDistanceTest +3 (neu), RouteRoutesTest +5 (neu) | Backend 152, App 152 |
 | 3 | Backend – Strecke abrufen, Kilometer und Schritte pro Woche | backend | `GET /api/activities/{id}/route` über `visibleTo`, `RouteDto`; `metersPerWeek`, `stepsPerWeek` in `/stats` | 2 | RouteAccessTest +4 (neu), StatisticsTest +2, StatsRoutesTest +1 | Backend 159, App 152 |
 | 4 | App – Schnittstelle und Zahlenformate | app-logik | neue DTO-Felder, `RouteDto`, `SportApi.route`, Stats-DTOs, `formatKm`, `formatCount`, `stepsLabel`, `FakeSportApi.route` | 1–3 | SportApiTest +3, ActivityFormatTest +2 | Backend 159, App 157 |
-| 5 | App – Aufzeichnung ohne Android und Zwischenspeicher | app-logik | `Track` (Filter, Abschnitte, Pause, Schritte, Distanz, Grenzen), `TrackStore` | 4 | TrackTest +6 (neu), TrackStoreTest +4 (neu) | Backend 159, App 167 |
-| 6 | App – Hintergrunddienst, Benachrichtigung und Verdrahtung | app-dienst | `Recorder.kt`, `AndroidRecorder`, `RecordingService`, Benachrichtigung, Symbol, Manifest, `AppContainer` (Zwischenspeicher, Abmelden, Neustart), `MainActivity`, Tipp öffnet den Timer; `recordingSports` | 5 | RecorderTest +3 (neu) | Backend 159, App 170 |
-| 7 | App – Timer mit Aufzeichnung, Berechtigungen und Hinweisen | app-dienst | `TimerViewModel` steuert Dienst und Zwischenspeicher, `TimerScreen` fragt beim Start nach Berechtigungen und zeigt Vorschau, Live-Werte und Hinweise; `RecordingFormat.kt`; `FakeRecorder` | 6 | TimerViewModelTest +6, RecordingFormatTest +2 (neu) | Backend 159, App 178 |
-| 8 | App – Formular mit Distanz, Schritten und Startpunkt | app-dienst | `RecordViewModel`/`RecordScreen`: feste Werte, vorbelegter Ort, Speichern mit `route`/`steps`, Zwischenspeicher nach Erfolg und bei „Verwerfen“ löschen, Feldfehler | 7 | RecordViewModelTest +6 | Backend 159, App 184 |
-| 9 | App – Strecke in Details und Karten-Fenster | app-anzeige | `RouteMap.kt` (`routeState`, Geometrie, `RouteSection`), Details und Fenster laden die Strecke, Werte in Details und Fenster, `testRoute` | 4 | RouteDataTest +2 (neu), ActivityDetailViewModelTest +3, MapViewModelTest +2, MapDataTest +1 | Backend 159, App 192 |
-| 10 | App – Verlauf, Statistik und Erfolge | app-anzeige | Distanz im Verlauf, „Kilometer pro Woche“ und „Schritte pro Woche“, `ColumnChart` mit Kommazahlen und eigenem Achsenformat, Fortschritt mit Tausenderpunkt | 4 | ActivityFormatTest +1, StatsFormatTest +1, AchievementsFormatTest +1 | Backend 159, App 195 |
-| 11 | Doku und Abschluss | doku | README (Datenschutz, Berechtigungen, Bewusste Grenzen), Testcheckliste mit neuem Abschnitt „9. Strecke und Schritte“, Hauptentwurf als Basisversion, Projektdoku, Übergabe, Gesamtlauf beider Testsuiten | 1–10 | – | Backend 159, App 195 |
+| 5 | App – Aufzeichnung ohne Android und Zwischenspeicher | app-logik | `Track` (Filter, Abschnitte, Pause, Schritte, Distanz, Grenzen), `TrackStore` | 4 | TrackTest +6 (neu), TrackStoreTest +5 (neu) | Backend 159, App 168 |
+| 6 | App – Hintergrunddienst, Benachrichtigung und Verdrahtung | app-dienst | `Recorder.kt`, `AndroidRecorder`, `RecordingService`, Benachrichtigung, Symbol, Manifest, `AppContainer` (Zwischenspeicher, Abmelden, Neustart), `MainActivity`, Tipp öffnet den Timer; `recordingSports` | 5 | RecorderTest +3 (neu) | Backend 159, App 171 |
+| 7 | App – Timer mit Aufzeichnung, Berechtigungen und Hinweisen | app-dienst | `TimerViewModel` steuert Dienst und Zwischenspeicher, `TimerScreen` fragt beim Start nach Berechtigungen und zeigt Vorschau, Live-Werte und Hinweise; `RecordingFormat.kt`; `FakeRecorder` | 6 | TimerViewModelTest +6, RecordingFormatTest +2 (neu) | Backend 159, App 179 |
+| 8 | App – Formular mit Distanz, Schritten und Startpunkt | app-dienst | `RecordViewModel`/`RecordScreen`: feste Werte, vorbelegter Ort, Speichern mit `route`/`steps`, Zwischenspeicher nach Erfolg und bei „Verwerfen“ löschen, Feldfehler | 7 | RecordViewModelTest +6 | Backend 159, App 185 |
+| 9 | App – Strecke in Details und Karten-Fenster | app-anzeige | `RouteMap.kt` (`routeState`, Geometrie, `RouteSection`), Details und Fenster laden die Strecke, Werte in Details und Fenster, `testRoute` | 4 | RouteDataTest +2 (neu), ActivityDetailViewModelTest +3, MapViewModelTest +2, MapDataTest +1 | Backend 159, App 193 |
+| 10 | App – Verlauf, Statistik und Erfolge | app-anzeige | Distanz im Verlauf, „Kilometer pro Woche“ und „Schritte pro Woche“, `ColumnChart` mit Kommazahlen und eigenem Achsenformat, Fortschritt mit Tausenderpunkt | 4 | ActivityFormatTest +1, StatsFormatTest +1, AchievementsFormatTest +1 | Backend 159, App 196 |
+| 11 | Doku und Abschluss | doku | README (Datenschutz, Berechtigungen, Bewusste Grenzen), Testcheckliste mit neuem Abschnitt „9. Strecke und Schritte“, Hauptentwurf als Basisversion, Projektdoku, Übergabe, Gesamtlauf beider Testsuiten | 1–10 | – | Backend 159, App 196 |
 
-Hinweise für Task 11 (Inhalt, nicht Wortlaut): Testcheckliste – Einleitungssatz auf „Abschnitte 1 bis 10“ und „Abschnitt 11 gehört nicht dazu“, alte Abschnitte 9 und 10 werden 10 und 11; Abschnitt 2 startet heute „🏃 Joggen“, das jetzt Berechtigungen abfragt; Abschnitt 4 „📍 Mein Standort“ fragt danach nicht mehr nach der Berechtigung; Abschnitt 5 „darunter zehn Karten“; der Abschnitt mit den leeren Zuständen nennt zusätzlich „Noch keine Strecken.“ und „Noch keine Schritte.“; Vorbereitung um die Route im Emulator und um den vorher draußen aufgezeichneten, öffentlichen Spaziergang von `lisa_k` ergänzen; der neue Abschnitt 9 beginnt mit einem Satz für die Vorführung (im Raum nur kurz der Start mit Benachrichtigung, danach Details, Karten-Fenster, Statistik und Erfolge des vorher aufgezeichneten Spaziergangs). Hauptentwurf – Stretch Goal „GPS-Tracking“ wird „Erweiterung Strecke und Schritte (Plan `plans/2026-12-01-m9-strecke-schritte.md`)“, Meilenstein M9 statt „danach | Stretch Goals“, „Timer ohne Foreground Service“ und „DataStore nur für Token und Timer“ werden ersetzt, `gps_points` fällt weg, Datenmodell (`activity_routes`, `distance_m`, `steps`, Kennzeichen), Achievements, API-Tabelle, Prüfregeln, Berechtigungen mit Zweck, Datenschutz-Tabelle und Hinweis zu öffentlichen Strecken, Paket `recording/`, Bewusste Grenzen. Übergabe – Stand, Erledigt-Zeile M9, Entscheidungen (Hintergrunddienst, Bordmittel, Strecke als JSON, Wertung nur Dauer, Auslieferung Backend zuerst), Tests 159/195, Offene Punkte mit dem Test von Hand.
+Hinweise für Task 11 (Inhalt, nicht Wortlaut): Testcheckliste – Einleitungssatz auf „Abschnitte 1 bis 10“ und „Abschnitt 11 gehört nicht dazu“, alte Abschnitte 9 und 10 werden 10 und 11; Abschnitt 2 startet heute „🏃 Joggen“, das jetzt Berechtigungen abfragt; Abschnitt 4 „📍 Mein Standort“ fragt danach nicht mehr nach der Berechtigung; Abschnitt 5 „darunter zehn Karten“; der Abschnitt mit den leeren Zuständen nennt zusätzlich „Noch keine Strecken.“ und „Noch keine Schritte.“; Vorbereitung um die Route im Emulator und um den vorher draußen aufgezeichneten, öffentlichen Spaziergang von `lisa_k` ergänzen; der neue Abschnitt 9 beginnt mit einem Satz für die Vorführung (im Raum nur kurz der Start mit Benachrichtigung, danach Details, Karten-Fenster, Statistik und Erfolge des vorher aufgezeichneten Spaziergangs). Hauptentwurf – Stretch Goal „GPS-Tracking“ wird „Erweiterung Strecke und Schritte (Plan `plans/2026-12-01-m9-strecke-schritte.md`)“, Meilenstein M9 statt „danach | Stretch Goals“, „Timer ohne Foreground Service“ und „DataStore nur für Token und Timer“ werden ersetzt, `gps_points` fällt weg, Datenmodell (`activity_routes`, `distance_m`, `steps`, Kennzeichen), Achievements, API-Tabelle, Prüfregeln, Berechtigungen mit Zweck, Datenschutz-Tabelle und Hinweis zu öffentlichen Strecken, Paket `recording/`, Bewusste Grenzen. Übergabe – Stand, Erledigt-Zeile M9, Entscheidungen (Hintergrunddienst, Bordmittel, Strecke als JSON, Wertung nur Dauer, Auslieferung Backend zuerst), Tests 159/196, Offene Punkte mit dem Test von Hand.
 
 ## Schnittstellenvertrag
 
@@ -597,7 +597,7 @@ data class Track(
 - `resume()`: `paused = false`; hängt einen leeren Abschnitt an, außer der letzte Abschnitt ist schon leer. `lastStepCounter` bleibt.
 - `pause()`: `paused = true`, `lastStepCounter = null`; ist die Aufzeichnung schon pausiert, `this`.
 - `withLocation`: `this`, wenn `paused`, wenn `accuracyM != null && accuracyM > 25f` oder wenn schon 20.000 Punkte gespeichert sind (Summe über alle Abschnitte). Breite und Länge werden auf 6 Nachkommastellen gerundet (`Math.round(x * 1_000_000.0) / 1_000_000.0`). `this`, wenn der letzte Punkt des letzten Abschnitts weniger als 5,0 m entfernt ist. Sonst kommt `listOf(lat, lon)` ans Ende des letzten Abschnitts; gibt es keinen, entsteht der erste.
-- `withStepCounter`: `this`, wenn `paused`. Ist `lastStepCounter` `null` oder `counter < lastStepCounter`, wird `counter` der neue Ausgangswert und `steps` wird `steps ?: 0`. Sonst `steps = (steps ?: 0) + (counter - lastStepCounter).toInt()` und `lastStepCounter = counter`.
+- `withStepCounter`: `this`, wenn `paused` oder wenn `counter` gleich `lastStepCounter` ist (dann ändert sich nichts, und `TrackStore.update` schreibt nicht). Ist `lastStepCounter` `null` oder `counter < lastStepCounter`, wird `counter` der neue Ausgangswert und `steps` wird `steps ?: 0`. Sonst `steps = (steps ?: 0) + (counter - lastStepCounter).toInt()` und `lastStepCounter = counter`.
 - `route()`: alle Abschnitte mit mindestens 2 Punkten, `null`, wenn keiner bleibt.
 - `distanceM()`: Haversine wie im Backend über alle Abschnitte, nicht verbunden, mit `sqrt(a)` höchstens 1 und `Math.round(sum).coerceAtMost(Int.MAX_VALUE.toLong()).toInt()`.
 - `startPoint()`: `route()?.first()?.first()` (`[Breite, Länge]`).
@@ -606,7 +606,7 @@ data class Track(
 
 ```kotlin
 // data/TrackStore.kt
-class TrackStore(private val file: File) {
+class TrackStore(private val file: File, private val onWriteError: (IOException) -> Unit = {}) {
     val track: StateFlow<Track?>
     @Synchronized fun start(track: Track)                 // ersetzt eine vorhandene Aufzeichnung, schreibt sofort
     @Synchronized fun update(change: (Track) -> Track)    // nur mit Aufzeichnung; liefert change dasselbe Objekt (===), wird nichts geschrieben
@@ -614,9 +614,9 @@ class TrackStore(private val file: File) {
 }
 ```
 - Liest die Datei im Konstruktor. Fehlt sie oder ist sie kaputt (`IOException`, `IllegalArgumentException` einschließlich `SerializationException`): `null`.
-- Schreiben: Zustand setzen, dann `File(file.path + ".tmp")` schreiben und `Files.move(tmp.toPath(), file.toPath(), StandardCopyOption.ATOMIC_MOVE)`. Ein `IOException` dabei fängt `TrackStore` ab, die Aufzeichnung läuft im Speicher weiter (Begründung als Kommentar an dieser Stelle, kein Log).
+- Schreiben: Zustand setzen, dann `File(file.path + ".tmp")` schreiben und `Files.move(tmp.toPath(), file.toPath(), StandardCopyOption.ATOMIC_MOVE)`. Eine `IOException` dabei fängt `TrackStore` ab und gibt sie an `onWriteError` weiter, die Aufzeichnung läuft im Speicher weiter (Begründung als Kommentar an dieser Stelle). `TrackStore` selbst schreibt kein Log, weil es in JVM-Tests läuft; ins Log schreibt den Fehler der `AppContainer` (Abschnitt 6).
 - JSON mit eigenem `Json { ignoreUnknownKeys = true }` und `Track.serializer()`. Kein eigener Dispatcher, wie `PendingPhotos`; Aufrufer sind Hauptthread (Dienst, ViewModels) und der Abmelde-Collector im `AppContainer`.
-- Dateiname im `AppContainer`: `File(context.noBackupFilesDir, "track.json")`. Beispiel des Inhalts (Standardwerte wie `paused = false` fehlen):
+- Dateiname im `AppContainer`: `File(context.noBackupFilesDir, "track.json")`, dazu `onWriteError` mit `Log.w` (Abschnitt 6). Beispiel des Inhalts (Standardwerte wie `paused = false` fehlen):
 ```json
 {"sportLabel":"🏃 Joggen","tracksRoute":true,"countsSteps":true,"segments":[[[48.1642,11.6056],[48.1651,11.6071]],[]],"steps":3120,"lastStepCounter":15230.0}
 ```
@@ -716,7 +716,7 @@ Legt den Kanal an (`NotificationChannelCompat.Builder(RECORDING_CHANNEL, Notific
 
 `AppContainer`:
 ```kotlin
-val trackStore = TrackStore(File(context.noBackupFilesDir, "track.json"))
+val trackStore = TrackStore(File(context.noBackupFilesDir, "track.json"), onWriteError = { Log.w("TouchGrass", "track.json nicht geschrieben", it) })
 val recorder: Recorder = AndroidRecorder(context, trackStore)
 fun restartRecording()
 ```
@@ -975,7 +975,7 @@ val testRoute = RouteDto(
 ```
 `testSports` und `testActivity` bleiben unverändert (Sportarten ohne Kennzeichen, Aktivität ohne Strecke); Tests mit Strecke nehmen `testActivity(…).copy(distanceM = …, steps = …, hasRoute = true)`.
 
-App-Tests mit Zwischenspeicher nutzen `@get:Rule val folder = TemporaryFolder()` (in `RecordViewModelTest` schon vorhanden) und `private val tracks by lazy { TrackStore(File(folder.root, "track.json")) }`. Eine aufgezeichnete Strecke für Tests entsteht mit `tracks.start(Track("🏃 Joggen", tracksRoute = true, countsSteps = true))` und `tracks.update { it.resume().withLocation(48.0, 11.0, 5f).withLocation(48.1, 11.0, 5f).withStepCounter(1000f).withStepCounter(4120f) }`: Strecke `[[[48.0, 11.0], [48.1, 11.0]]]`, `distanceM()` 11119, `steps` 3120, `startPoint()` `[48.0, 11.0]`. In `RecordViewModelTest` (Task 8) endet der Helfer `recordTrack()` zusätzlich mit `.pause()`, wie nach „⏹ Stopp“: Strecke, `distanceM()`, `steps` und `startPoint()` bleiben gleich, dazu sind `paused` = `true` und `lastStepCounter` = `null`.
+App-Tests mit Zwischenspeicher nutzen `@get:Rule val folder = TemporaryFolder()` (in `RecordViewModelTest` schon vorhanden) und `private val tracks by lazy { TrackStore(File(folder.root, "track.json")) }` (ohne `onWriteError`, der Standard `{}` genügt). Eine aufgezeichnete Strecke für Tests entsteht mit `tracks.start(Track("🏃 Joggen", tracksRoute = true, countsSteps = true))` und `tracks.update { it.resume().withLocation(48.0, 11.0, 5f).withLocation(48.1, 11.0, 5f).withStepCounter(1000f).withStepCounter(4120f) }`: Strecke `[[[48.0, 11.0], [48.1, 11.0]]]`, `distanceM()` 11119, `steps` 3120, `startPoint()` `[48.0, 11.0]`. In `RecordViewModelTest` (Task 8) endet der Helfer `recordTrack()` zusätzlich mit `.pause()`, wie nach „⏹ Stopp“: Strecke, `distanceM()`, `steps` und `startPoint()` bleiben gleich, dazu sind `paused` = `true` und `lastStepCounter` = `null`.
 
 Backend: `RouteRoutesTest` und `RouteAccessTest` sind eigene Klassen mit eigenen privaten Helfern (`twoSegments`, `tenKm`; in `RouteRoutesTest` zusätzlich `private fun storedRoutes(): Long = transaction(TestDatabase.database) { ActivityRoutesTable.selectAll().count() }`). `befriend` aus `TestApp.kt` legt Freunde an.
 
@@ -1028,27 +1028,27 @@ Namen wörtlich; in Klammern, was der Test mindestens prüft.
 - `SportApiTest` +3: `createActivity schickt Strecke und Schritte mit` (Body genau `{"sportCode":"RUNNING","startedAt":"2026-10-05T09:30:00+02:00","durationMin":45,"route":[[[48.1642,11.6056],[48.1651,11.6071]]],"steps":3120}`); `route lädt die Abschnitte einer Aktivität` (Pfad `/api/activities/7/route`); `Aktivität, Sportart und Statistik lesen die Felder für Strecke und Schritte`.
 - `ActivityFormatTest` +2: `Kilometer mit Komma und fester Zahl an Nachkommastellen`; `Schritte mit Tausenderpunkt, ein Schritt in der Einzahl` (Beispiele aus Abschnitt 4).
 
-**Task 5** (App 157 → 167)
-- `TrackTest` (neu) +6: `ungenaue Punkte und Punkte unter 5 Metern Abstand fallen weg` (Genauigkeit 25 bleibt, 25,5 fällt weg, ohne Angabe bleibt; ab `[48.0, 11.0]` fällt `[48.00003, 11.0]` (3,3 m) weg, `[48.00006, 11.0]` (6,7 m) bleibt); `in der Pause entstehen weder Punkte noch Schritte, Weiter beginnt einen neuen Abschnitt`; `Schritte zählen ab dem Wert beim Start und beim Weiter` (1000, 1100, Pause, 1500 verworfen, Weiter, 2000, 2050 ergibt 150); `springt der Schrittzähler nach einem Neustart zurück, zählt die App ab dem neuen Wert weiter` (1000, 1200, 50, 80 ergibt 230); `Live-Distanz verbindet keine Abschnitte, gesendet werden nur Abschnitte ab 2 Punkten` (mit `startPoint()`); `höchstens 20000 Punkte, gesendet höchstens 300000 Schritte` (Track mit 20.000 vorbereiteten Punkten direkt im Konstruktor; 20.000 Punkte im Wechsel zwischen Nord- und Südpol ergeben `distanceM()` = `Int.MAX_VALUE`).
-- `TrackStoreTest` (neu) +4: `Aufzeichnung übersteht einen neuen Speicher auf derselben Datei`; `clear löscht Datei und Zustand`; `ohne Aufzeichnung ändert update nichts`; `kaputte Datei ergibt keine Aufzeichnung`.
+**Task 5** (App 157 → 168)
+- `TrackTest` (neu) +6: `ungenaue Punkte und Punkte unter 5 Metern Abstand fallen weg` (Genauigkeit 25 bleibt, 25,5 fällt weg, ohne Angabe bleibt; ab `[48.0, 11.0]` fällt `[48.00003, 11.0]` (3,3 m) weg, `[48.00006, 11.0]` (6,7 m) bleibt); `in der Pause entstehen weder Punkte noch Schritte, Weiter beginnt einen neuen Abschnitt` (der erste Punkt nach „Weiter“ bleibt, auch 1,1 m neben dem letzten des vorigen Abschnitts); `Schritte zählen ab dem Wert beim Start und beim Weiter` (1000, 1100, Pause, 1500 verworfen, Weiter, 2000, 2050 ergibt 150; derselbe Zählerstand noch einmal liefert dasselbe Objekt); `springt der Schrittzähler nach einem Neustart zurück, zählt die App ab dem neuen Wert weiter` (1000, 1200, 50, 80 ergibt 230); `Live-Distanz verbindet keine Abschnitte, gesendet werden nur Abschnitte ab 2 Punkten` (mit `startPoint()`); `höchstens 20000 Punkte, gesendet höchstens 300000 Schritte` (Track mit 20.000 vorbereiteten Punkten direkt im Konstruktor; 20.000 Punkte im Wechsel zwischen Nord- und Südpol ergeben `distanceM()` = `Int.MAX_VALUE`).
+- `TrackStoreTest` (neu) +5: `Aufzeichnung übersteht einen neuen Speicher auf derselben Datei`; `clear löscht Datei und Zustand`; `ohne Aufzeichnung ändert update nichts`; `kaputte Datei ergibt keine Aufzeichnung`; `ein Schreibfehler beendet die Aufzeichnung nicht` (Datei in einem Ordner, den es nicht gibt: `start` wirft nicht, `track` ist die Aufzeichnung, `onWriteError` bekommt genau eine `IOException`).
 
-**Task 6** (App 167 → 170)
+**Task 6** (App 168 → 171)
 - `RecorderTest` (neu, Paket `de.touchgrass.recording`) +3: `aufgezeichnet wird nur, was Sportart, Berechtigung und Sensor erlauben`; `der Dienst bekommt die Typen Standort und Gesundheit passend zu den Teilen` (8, 256, 264, 0); `beim Start fragt die App nur nach dem Nötigen` (RUNNING mit Sensor: API 33 alle vier, API 29 ohne Benachrichtigungen, API 26 nur Standort; RUNNING ohne Sensor API 33: Standort und Benachrichtigungen; CYCLING API 33: Standort und Benachrichtigungen; YOGA und `null`: leer).
 
-**Task 7** (App 170 → 178)
+**Task 7** (App 171 → 179)
 - `TimerViewModelTest` +6 (alle Aufrufe mit `tracks`, `recorder`, Sportarten aus `recordingSports`): `Start mit Strecke und Schritten legt den Zwischenspeicher an und startet den Dienst` (`Track("🏃 Joggen", tracksRoute = true, countsSteps = true)`, `recorder.started` = Timer, `parts` beides, keine Hinweise); `Sportart ohne Aufzeichnung startet keinen Dienst und löscht einen alten Zwischenspeicher` (YOGA); `fehlender genauer Standort und fehlender Schrittzähler erscheinen als Hinweise` (`NO_FINE_LOCATION`, `NO_STEP_COUNTER`; nach `refreshAccess()` mit genauem Standort `parts` nur Strecke und nur noch `NO_STEP_COUNTER`); `Pause beendet den Dienst und vergisst den Zählerstand, Weiter startet ihn neu`; `Stopp beendet den Dienst`; `Distanz und Schritte kommen live aus dem Zwischenspeicher` (11119 und 3120).
 - `RecordingFormatTest` (neu) +2: `vor dem Start steht, was die Sportart aufzeichnet`; `Hinweise nennen, was fehlt` (jede Bedingung aus Abschnitt 7, Reihenfolge, kein Benachrichtigungs-Hinweis ohne aufgezeichneten Teil).
 
-**Task 8** (App 178 → 184)
+**Task 8** (App 179 → 185)
 - `RecordViewModelTest` +6: `vom Timer kommen Distanz, Schritte und der Startpunkt als Ort` (11119, 3120, `GeoPoint(48.0, 11.0)`); `Speichern schickt Strecke und Schritte und löscht danach den Zwischenspeicher` (`route` und `steps` im Request, danach `tracks.track.value == null` und keine Datei); `scheitert das Speichern, bleibt der Zwischenspeicher für den nächsten Versuch`; `Verwerfen löscht den Zwischenspeicher`; `Nachtragen schickt nie Strecke oder Schritte` (`fromTimer = false`, Zwischenspeicher bleibt unverändert); `nach dem Beenden der App kommen Distanz und Schritte wieder, der Ort bleibt wie gesichert`.
 
-**Task 9** (App 184 → 192)
+**Task 9** (App 185 → 193)
 - `RouteDataTest` (neu, Paket `de.touchgrass.ui.map`) +2: `Abschnitte werden zu Linien aus Länge und Breite` (`testRoute`; ein Abschnitt mit 1 Punkt ergibt keine Linie); `Ausschnitt, Start und Ziel umfassen die ganze Strecke` (`BoundingBox(west = 11.0, south = 48.0, east = 11.02, north = 48.11)`, `GeoPoint(48.0, 11.0)`, `GeoPoint(48.11, 11.02)`, ohne Punkte `null`).
 - `ActivityDetailViewModelTest` +3: `Aktivität mit Strecke lädt die Strecke`; `scheitert das Laden der Strecke, erscheint der Hinweis` (`UiState.Error("Strecke konnte nicht geladen werden.")`, Aktivität bleibt `Content`); `ohne Strecke wird nichts geladen` (`route == null`, kein Aufruf von `route`).
 - `MapViewModelTest` +2: `Karten-Fenster lädt die Strecke der angetippten Aktivität` (`SheetRoute(7, UiState.Content(testRoute))`); `scheitert das Laden im Karten-Fenster, erscheint der Hinweis`.
 - `MapDataTest` +1: `Fenster nennt Minuten, Kilometer, Schritte und kcal` („45 Minuten · 2,43 km · 3.120 Schritte · ~480 kcal“ und ohne Strecke „45 Minuten · ~480 kcal“).
 
-**Task 10** (App 192 → 195)
+**Task 10** (App 193 → 196)
 - `ActivityFormatTest` +1: `Verlauf nennt die Distanz mit einer Nachkommastelle, ohne Schritte` („45 min · 2,4 km · ~480 kcal · 75 Punkte“).
 - `StatsFormatTest` +1: `Kilometer pro Woche mit einer Nachkommastelle` (2.4, 2.5, 0.0, 12.3; Achsenschritt 0,1 bei höchstens 0,4 km, 0,5 bei 1,5 km).
 - `AchievementsFormatTest` +1: `Fortschritt mit Tausenderpunkt` („3.120 / 10.000“; „7 / 10“ bleibt).
@@ -3123,8 +3123,8 @@ Expected: `git status --short` gibt nichts aus. Ein Hinweis von Git zu Zeilenend
 **Interfaces:**
 - Consumes: Plugin kotlinx.serialization und `kotlinx-serialization-json` 1.9.0 (beide schon in der App), `MutableStateFlow` aus kotlinx.coroutines; aus den Global Constraints die Grenzen (`25f`, `5.0`, `20_000`, `300_000`) und die Haversine-Formel mit `6_371_000.0`, `sqrt(a)` höchstens 1 und der Summe gekappt bei `Int.MAX_VALUE`, dieselbe wie `RouteDistance` im Backend (Task 2). Aus Task 4 nutzt diese Aufgabe nichts, sie baut nur auf ihrem Stand auf.
 - Produces:
-  - `data/Track.kt`: `@Serializable data class Track(val sportLabel: String, val tracksRoute: Boolean, val countsSteps: Boolean, val segments: List<List<List<Double>>> = emptyList(), val steps: Int? = null, val lastStepCounter: Float? = null, val paused: Boolean = false)` mit `fun resume(): Track`, `fun pause(): Track`, `fun withLocation(latitude: Double, longitude: Double, accuracyM: Float?): Track`, `fun withStepCounter(counter: Float): Track`, `fun route(): List<List<List<Double>>>?`, `fun distanceM(): Int`, `fun startPoint(): List<Double>?`, `fun stepsToSend(): Int?`. Verhalten wie im Schnittstellenvertrag, Abschnitt 5. Ändert sich nichts (Pause, ungenauer oder zu naher Punkt, volle Strecke, zweites `pause()`), liefern die Funktionen `this`.
-  - `data/TrackStore.kt`: `class TrackStore(private val file: File)` mit `val track: StateFlow<Track?>`, `@Synchronized fun start(track: Track)` (ersetzt eine vorhandene Aufzeichnung, schreibt sofort), `@Synchronized fun update(change: (Track) -> Track)` (nur mit Aufzeichnung; liefert `change` dasselbe Objekt, wird nichts geschrieben), `@Synchronized fun clear()` (löscht `track.json` und `track.json.tmp`, `track` wird `null`). Liest die Datei im Konstruktor; fehlt sie oder ist sie kaputt, ist `track` `null`.
+  - `data/Track.kt`: `@Serializable data class Track(val sportLabel: String, val tracksRoute: Boolean, val countsSteps: Boolean, val segments: List<List<List<Double>>> = emptyList(), val steps: Int? = null, val lastStepCounter: Float? = null, val paused: Boolean = false)` mit `fun resume(): Track`, `fun pause(): Track`, `fun withLocation(latitude: Double, longitude: Double, accuracyM: Float?): Track`, `fun withStepCounter(counter: Float): Track`, `fun route(): List<List<List<Double>>>?`, `fun distanceM(): Int`, `fun startPoint(): List<Double>?`, `fun stepsToSend(): Int?`. Verhalten wie im Schnittstellenvertrag, Abschnitt 5. Ändert sich nichts (Pause, ungenauer oder zu naher Punkt, volle Strecke, zweites `pause()`, derselbe Zählerstand wie zuletzt), liefern die Funktionen `this`.
+  - `data/TrackStore.kt`: `class TrackStore(private val file: File, private val onWriteError: (IOException) -> Unit = {})` mit `val track: StateFlow<Track?>`, `@Synchronized fun start(track: Track)` (ersetzt eine vorhandene Aufzeichnung, schreibt sofort), `@Synchronized fun update(change: (Track) -> Track)` (nur mit Aufzeichnung; liefert `change` dasselbe Objekt, wird nichts geschrieben), `@Synchronized fun clear()` (löscht `track.json` und `track.json.tmp`, `track` wird `null`). Liest die Datei im Konstruktor; fehlt sie oder ist sie kaputt, ist `track` `null`. Ein Schreibfehler (`IOException`) beendet die Aufzeichnung nicht: `track` hat trotzdem den neuen Stand, den Fehler bekommt `onWriteError`.
   - Testaufbau für Task 7 und 8 (hier nachgerechnet): `tracks.start(Track("🏃 Joggen", tracksRoute = true, countsSteps = true))` und `tracks.update { it.resume().withLocation(48.0, 11.0, 5f).withLocation(48.1, 11.0, 5f).withStepCounter(1000f).withStepCounter(4120f) }` ergeben `route()` = `[[[48.0, 11.0], [48.1, 11.0]]]`, `distanceM()` = 11119, `steps` = 3120 und `startPoint()` = `[48.0, 11.0]`.
 
 Festlegungen dieser Aufgabe (der Kopf lässt sie offen): Die privaten Namen in `Track.kt` heißen `MAX_ACCURACY_M`, `MIN_DISTANCE_M`, `MAX_POINTS`, `MAX_STEPS`, `EARTH_RADIUS_M`, `roundedDegrees` und `metersBetween`. `resume()` liefert immer eine neue Kopie, `update(Track::resume)` schreibt beim Start des Dienstes also einmal; das ist gewollt. `TrackStore` legt keinen Ordner an (`noBackupFilesDir` gibt es immer), und eine kaputte Datei bleibt liegen, bis `start` sie überschreibt oder `clear` sie löscht. Kommentare gibt es an genau drei Stellen: Rundung, Neustart des Schrittzählers, Schreibfehler.
@@ -3185,6 +3185,10 @@ class TrackTest {
         )
         assertEquals(100, resumed.steps)
         assertEquals(3, resumed.resume().resume().segments.size)
+        assertEquals(
+            listOf(listOf(listOf(48.0, 11.0), listOf(48.01, 11.0)), listOf(listOf(48.01001, 11.0))),
+            paused.resume().withLocation(48.01001, 11.0, 5f).segments,
+        )
     }
 
     @Test
@@ -3204,6 +3208,7 @@ class TrackTest {
         assertEquals(0, started.withStepCounter(1000f).stepsToSend())
         assertEquals(150, track.steps)
         assertEquals(150, track.stepsToSend())
+        assertSame(track, track.withStepCounter(2050f))
     }
 
     @Test
@@ -3259,8 +3264,8 @@ class TrackTest {
 ```
 Zu den Werten (Haversine mit 6.371.000 m):
 - Test 1: 0,00003° Breite sind 3,3 m, 0,00006° sind 6,7 m. Der Punkt mit 25,5 m Ungenauigkeit läge weit genug weg und fällt nur wegen der Genauigkeit weg, der mit genau 25 m bleibt. Der letzte Punkt hat keine Angabe zur Genauigkeit, bleibt und wird auf 6 Nachkommastellen gerundet (48,1234564 → 48,123456, 11,9876546 → 11,987655).
-- Test 2: In der Pause liefern `withLocation`, `withStepCounter` und ein zweites `pause()` dasselbe Objekt, `pause()` vergisst den Zählerstand. Zweimal `resume()` hängt nur einen leeren Abschnitt an.
-- Test 3: Bis zum ersten Wert des Zählers gibt es keine Schritte (`null`), mit dem ersten Wert 0. 1000 → 1100 sind 100, der Wert 1500 in der Pause zählt nicht, nach „Weiter“ ist 2000 der Ausgangswert, 2050 bringt 50 dazu.
+- Test 2: In der Pause liefern `withLocation`, `withStepCounter` und ein zweites `pause()` dasselbe Objekt, `pause()` vergisst den Zählerstand. Zweimal `resume()` hängt nur einen leeren Abschnitt an. Der erste Punkt eines neuen Abschnitts bleibt immer: Nach `pause()` und `resume()` beginnt `[48.01001, 11.0]` den neuen Abschnitt, obwohl er nur 1,1 m neben dem letzten Punkt des vorigen liegt.
+- Test 3: Bis zum ersten Wert des Zählers gibt es keine Schritte (`null`), mit dem ersten Wert 0. 1000 → 1100 sind 100, der Wert 1500 in der Pause zählt nicht, nach „Weiter“ ist 2000 der Ausgangswert, 2050 bringt 50 dazu. Derselbe Zählerstand noch einmal ändert nichts: `withStepCounter` liefert dasselbe Objekt, und `TrackStore.update` schreibt nicht.
 - Test 4: Nach einem Neustart des Handys fällt der Zähler von 1200 auf 50 und wird neuer Ausgangswert (200 + 30). Beendet Android nur den Dienst, startet er ohne Pause neu (`resume()` ohne `pause()`): Der letzte Zählerstand gilt weiter, die Schritte der Lücke zählen mit (200 + 300).
 - Test 5: 0,01° Breite sind 1.112 m, zwei Abschnitte 2.224 m wie `twoSegments` im Backend; verbunden wären es über 23 km. Der erste Abschnitt mit einem Punkt und der leere letzte fehlen in `route()`, Startpunkt ist deshalb `[48.0, 11.0]`. Ohne vorheriges `resume()` legt `withLocation` den ersten Abschnitt an.
 - Test 6: Die vorbereiteten Punkte liegen 11 m auseinander, der neue Punkt wäre also weit genug weg. Bei 20.000 Punkten bleibt die Aufzeichnung dasselbe Objekt, bei 19.999 kommt der Punkt noch dazu. 20.000 Punkte im Wechsel zwischen Nord- und Südpol sind 19.999 halbe Erdumfänge, 400.281.720.834 m; `distanceM()` kappt das wie das Backend bei `Int.MAX_VALUE`, ohne Kappung käme 849.762.306 heraus.
@@ -3276,6 +3281,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import java.io.File
+import java.io.IOException
 
 class TrackStoreTest {
     @get:Rule
@@ -3346,9 +3352,20 @@ class TrackStoreTest {
         assertEquals(listOf(null, null, null), broken)
         assertEquals(running, TrackStore(file).track.value)
     }
+
+    @Test
+    fun `ein Schreibfehler beendet die Aufzeichnung nicht`() {
+        val errors = mutableListOf<IOException>()
+        val store = TrackStore(File(folder.root, "fehlt/track.json"), onWriteError = { errors += it })
+
+        store.start(running)
+
+        assertEquals(running, store.track.value)
+        assertEquals(1, errors.size)
+    }
 }
 ```
-Ein neuer `TrackStore` auf derselben Datei steht für das Beenden der App. Der Inhalt der Datei ist wörtlich das Beispiel aus dem Schnittstellenvertrag (Abschnitt 5): Standardwerte wie `paused = false` fehlen, das Emoji steht unverändert im UTF-8-Text, nach dem Schreiben bleibt keine `track.json.tmp` liegen. Der zweite Teil von `ohne Aufzeichnung ändert update nichts` prüft die Regel „dasselbe Objekt, nichts schreiben“: Ein Punkt in der Pause ändert nichts, die vorher gelöschte Datei bleibt weg. Kaputt sind eine leere Datei, abgebrochenes JSON und JSON ohne Pflichtfelder; danach ersetzt `start` die kaputte Datei.
+Ein neuer `TrackStore` auf derselben Datei steht für das Beenden der App. Der Inhalt der Datei ist wörtlich das Beispiel aus dem Schnittstellenvertrag (Abschnitt 5): Standardwerte wie `paused = false` fehlen, das Emoji steht unverändert im UTF-8-Text, nach dem Schreiben bleibt keine `track.json.tmp` liegen. Der zweite Teil von `ohne Aufzeichnung ändert update nichts` prüft die Regel „dasselbe Objekt, nichts schreiben“: Ein Punkt in der Pause ändert nichts, die vorher gelöschte Datei bleibt weg. Kaputt sind eine leere Datei, abgebrochenes JSON und JSON ohne Pflichtfelder; danach ersetzt `start` die kaputte Datei. Im letzten Test liegt die Datei in einem Ordner, den es nicht gibt: Schon `track.json.tmp` lässt sich nicht schreiben (`FileNotFoundException`, eine `IOException`). `start` wirft trotzdem nicht, die Aufzeichnung steht im Speicher, und `onWriteError` bekommt genau diesen einen Fehler. Dass die Datei beim Lesen im Konstruktor fehlt, ist kein Schreibfehler und kommt dort nicht an.
 
 - [ ] **Step 2: Tests ausführen, sie müssen scheitern**
 
@@ -3401,7 +3418,7 @@ data class Track(
     fun withStepCounter(counter: Float): Track {
         val last = lastStepCounter
         return when {
-            paused -> this
+            paused || counter == last -> this
             // Nach einem Neustart des Handys beginnt der Schrittzähler wieder bei 0.
             last == null || counter < last -> copy(steps = steps ?: 0, lastStepCounter = counter)
             else -> copy(steps = (steps ?: 0) + (counter - last).toInt(), lastStepCounter = counter)
@@ -3428,7 +3445,7 @@ private fun metersBetween(from: List<Double>, to: List<Double>): Double {
     return 2 * EARTH_RADIUS_M * asin(sqrt(a).coerceAtMost(1.0))
 }
 ```
-Ein neuer Punkt kommt immer ans Ende des letzten Abschnitts; gibt es noch keinen, entsteht der erste. Der Mindestabstand gilt zum letzten Punkt dieses Abschnitts, der erste Punkt eines neuen (leeren) Abschnitts bleibt deshalb immer. Abschnitte mit einem Punkt tragen zur Distanz nichts bei, `distanceM()` ist damit genau die Distanz von `route()`, die das Backend aus denselben gerundeten Punkten rechnet. `sqrt(a)` höchstens 1 und die Kappung bei `Int.MAX_VALUE` stehen wie in `RouteDistance` (Task 2), damit App und Backend dieselbe Formel rechnen; die Begründung steht dort als Kommentar, bei echten Aufzeichnungen ändern beide nichts.
+Ein neuer Punkt kommt immer ans Ende des letzten Abschnitts; gibt es noch keinen, entsteht der erste. Der Mindestabstand gilt zum letzten Punkt dieses Abschnitts, der erste Punkt eines neuen (leeren) Abschnitts bleibt deshalb immer. Meldet der Schrittzähler denselben Stand wie zuletzt, liefert `withStepCounter` `this`, damit `TrackStore.update` nicht ohne Änderung schreibt. Abschnitte mit einem Punkt tragen zur Distanz nichts bei, `distanceM()` ist damit genau die Distanz von `route()`, die das Backend aus denselben gerundeten Punkten rechnet. `sqrt(a)` höchstens 1 und die Kappung bei `Int.MAX_VALUE` stehen wie in `RouteDistance` (Task 2), damit App und Backend dieselbe Formel rechnen; die Begründung steht dort als Kommentar, bei echten Aufzeichnungen ändern beide nichts.
 
 - [ ] **Step 4: Zwischenspeicher**
 
@@ -3445,7 +3462,7 @@ import java.io.IOException
 import java.nio.file.Files
 import java.nio.file.StandardCopyOption
 
-class TrackStore(private val file: File) {
+class TrackStore(private val file: File, private val onWriteError: (IOException) -> Unit = {}) {
     private val json = Json { ignoreUnknownKeys = true }
     private val tmp = File(file.path + ".tmp")
     private val _track = MutableStateFlow(read())
@@ -3485,30 +3502,31 @@ class TrackStore(private val file: File) {
             tmp.writeText(json.encodeToString(Track.serializer(), track))
             Files.move(tmp.toPath(), file.toPath(), StandardCopyOption.ATOMIC_MOVE)
         } catch (e: IOException) {
-            // Ein Schreibfehler, etwa bei vollem Speicher, beendet die Aufzeichnung nicht. Sie läuft im Speicher weiter, nur wenn Android die App vor dem nächsten gelungenen Schreiben beendet, fehlen die neuen Werte.
+            // Ein Schreibfehler, etwa bei vollem Speicher, beendet die Aufzeichnung nicht; sie läuft im Speicher weiter, den Fehler bekommt onWriteError. Nur wenn Android die App vor dem nächsten gelungenen Schreiben beendet, fehlen die neuen Werte.
+            onWriteError(e)
         }
     }
 }
 ```
-`json`, `tmp` und `_track` stehen in dieser Reihenfolge, weil `read()` im Konstruktor `json` braucht. Eine fehlende Datei meldet `readText` als `FileNotFoundException` (eine `IOException`), kaputtes JSON meldet kotlinx.serialization als `SerializationException` (eine `IllegalArgumentException`). `ATOMIC_MOVE` ersetzt eine vorhandene `track.json` unter Android (`rename`) wie unter Windows im Test (`MoveFileEx` mit Ersetzen), es liegt also nie eine halb geschriebene Datei da. Einen eigenen Dispatcher gibt es nicht, wie bei `PendingPhotos`: Aufrufer sind der Hauptthread (Dienst, ViewModels) und der Abmelde-Collector im `AppContainer`, alle drei Funktionen sind `@Synchronized`. Den Dateinamen `File(context.noBackupFilesDir, "track.json")` setzt erst Task 6 im `AppContainer`.
+`json`, `tmp` und `_track` stehen in dieser Reihenfolge, weil `read()` im Konstruktor `json` braucht. Eine fehlende Datei meldet `readText` als `FileNotFoundException` (eine `IOException`), kaputtes JSON meldet kotlinx.serialization als `SerializationException` (eine `IllegalArgumentException`). `ATOMIC_MOVE` ersetzt eine vorhandene `track.json` unter Android (`rename`) wie unter Windows im Test (`MoveFileEx` mit Ersetzen), es liegt also nie eine halb geschriebene Datei da. Einen eigenen Dispatcher gibt es nicht, wie bei `PendingPhotos`: Aufrufer sind der Hauptthread (Dienst, ViewModels) und der Abmelde-Collector im `AppContainer`, alle drei Funktionen sind `@Synchronized`. Den Dateinamen `File(context.noBackupFilesDir, "track.json")` und `onWriteError` setzt erst Task 6 im `AppContainer`, dort geht ein Schreibfehler mit `Log.w` ins Log. `TrackStore` selbst schreibt kein Log, weil es in JVM-Tests läuft (Global Constraints); ohne Rückruf, etwa in den Tests von Task 7 und 8, bleibt es beim Standard `{}`.
 
 Nicht in dieser Aufgabe prüfbar und deshalb in der Testcheckliste aus Task 11 (Abschnitt „9. Strecke und Schritte“): ob die Datei unter `noBackupFilesDir` liegt und ob eine Aufzeichnung ein echtes Beenden der App durch Android übersteht. Die Regeln dahinter decken `TrackTest` und `TrackStoreTest` ab.
 
 - [ ] **Step 5: Tests ausführen**
 
 Run (Wurzelordner): `.\gradlew.bat --no-daemon -q :app:testDebugUnitTest --tests 'de.touchgrass.data.TrackTest' --tests 'de.touchgrass.data.TrackStoreTest'`
-Expected: keine Ausgabe. `TEST-de.touchgrass.data.TrackTest.xml` meldet `tests="6" skipped="0" failures="0" errors="0"`, `TEST-de.touchgrass.data.TrackStoreTest.xml` meldet `tests="4" skipped="0" failures="0" errors="0"`.
+Expected: keine Ausgabe. `TEST-de.touchgrass.data.TrackTest.xml` meldet `tests="6" skipped="0" failures="0" errors="0"`, `TEST-de.touchgrass.data.TrackStoreTest.xml` meldet `tests="5" skipped="0" failures="0" errors="0"`.
 
 - [ ] **Step 6: Alle App-Tests**
 
 Run (Wurzelordner): `.\gradlew.bat --no-daemon -q :app:testDebugUnitTest`
-Expected: keine Ausgabe, 167 Tests grün (157 nach Task 4, dazu 6 in `TrackTest` und 4 in `TrackStoreTest`), in keiner `TEST-*.xml` stehen `failures` oder `errors` über 0.
+Expected: keine Ausgabe, 168 Tests grün (157 nach Task 4, dazu 6 in `TrackTest` und 5 in `TrackStoreTest`), in keiner `TEST-*.xml` stehen `failures` oder `errors` über 0.
 
 - [ ] **Step 7: Projekttagebuch**
 
 In `docs/projektdoku/projekttagebuch.md` diesen Punkt als letzte Zeile ans Ende des Abschnitts des Arbeitstags setzen. Nennt dessen Überschrift M9 noch nicht, `, M9 Strecke und Schritte` anhängen; gibt es für den Arbeitstag noch keinen Abschnitt, zuerst am Dateiende nach einer Leerzeile `## [Datum des Arbeitstags] – M9 Strecke und Schritte` anlegen (Datum als `TT.MM.JJJJ`):
 ```markdown
-- **M9 Strecke und Schritte, App – Aufzeichnung und Zwischenspeicher:** Die Regeln der Aufzeichnung stecken in der Klasse `Track`, ohne Android und mit Tests: Punkte mit mehr als 25 m Ungenauigkeit oder weniger als 5 m Abstand zum letzten fallen weg, jede Pause beginnt einen neuen Abschnitt, Schritte zählen ab dem Wert des Schrittzählers beim Start und bei „Weiter“, auch nach einem Neustart des Handys. Gespeichert werden höchstens 20.000 Punkte, gesendet höchstens 300.000 Schritte, die Distanz rechnet die App wie das Backend. `TrackStore` schreibt die Aufzeichnung laufend als JSON in die Datei `track.json`, über eine Zwischendatei, damit nie eine halb geschriebene Datei liegen bleibt; eine kaputte Datei gilt als keine Aufzeichnung. App 167 Tests.
+- **M9 Strecke und Schritte, App – Aufzeichnung und Zwischenspeicher:** Die Regeln der Aufzeichnung stecken in der Klasse `Track`, ohne Android und mit Tests: Punkte mit mehr als 25 m Ungenauigkeit oder weniger als 5 m Abstand zum letzten fallen weg, jede Pause beginnt einen neuen Abschnitt, Schritte zählen ab dem Wert des Schrittzählers beim Start und bei „Weiter“, auch nach einem Neustart des Handys. Gespeichert werden höchstens 20.000 Punkte, gesendet höchstens 300.000 Schritte, die Distanz rechnet die App wie das Backend. `TrackStore` schreibt die Aufzeichnung laufend als JSON in die Datei `track.json`, über eine Zwischendatei, damit nie eine halb geschriebene Datei liegen bleibt; eine kaputte Datei gilt als keine Aufzeichnung, und ein Schreibfehler beendet die Aufzeichnung nicht, er geht an einen Rückruf. App 168 Tests.
 ```
 
 - [ ] **Step 8: Commit**
@@ -3538,12 +3556,12 @@ Expected: `git status --short` gibt nichts aus. Ein Hinweis von Git zu Zeilenend
 - Test: `app/src/test/java/de/touchgrass/recording/RecorderTest.kt` (neu)
 - Modify: `docs/projektdoku/projekttagebuch.md`
 
-**Tests:** `RecorderTest` +3 (neu). App 167 → 170, Backend bleibt bei 159.
+**Tests:** `RecorderTest` +3 (neu). App 168 → 171, Backend bleibt bei 159.
 
 **Interfaces:**
 - Consumes:
   - aus Task 4: `SportDto(code: String, name: String, emoji: String, met: Double, tracksRoute: Boolean = false, countsSteps: Boolean = false)`.
-  - aus Task 5: `Track(sportLabel: String, tracksRoute: Boolean, countsSteps: Boolean, segments: List<List<List<Double>>> = emptyList(), steps: Int? = null, lastStepCounter: Float? = null, paused: Boolean = false)` mit `fun resume(): Track`, `fun withLocation(latitude: Double, longitude: Double, accuracyM: Float?): Track`, `fun withStepCounter(counter: Float): Track`; `class TrackStore(file: File)` mit `val track: StateFlow<Track?>`, `fun update(change: (Track) -> Track)` (ohne Aufzeichnung ohne Wirkung) und `fun clear()`.
+  - aus Task 5: `Track(sportLabel: String, tracksRoute: Boolean, countsSteps: Boolean, segments: List<List<List<Double>>> = emptyList(), steps: Int? = null, lastStepCounter: Float? = null, paused: Boolean = false)` mit `fun resume(): Track`, `fun withLocation(latitude: Double, longitude: Double, accuracyM: Float?): Track`, `fun withStepCounter(counter: Float): Track`; `class TrackStore(file: File, onWriteError: (IOException) -> Unit = {})` mit `val track: StateFlow<Track?>`, `fun update(change: (Track) -> Track)` (ohne Aufzeichnung ohne Wirkung) und `fun clear()`.
   - vorhanden: `TimerState` (`startedAt: Instant`, `pausedTotal: Duration`, `isPaused`), `TimerStore.state: Flow<TimerState?>`, `AuthSession.state: StateFlow<AuthState>`, `TouchGrassApp.container`, die Routen `RecordGraph` und `TimerRoute` in `ui/Navigation.kt`.
 - Produces (Paket `de.touchgrass.recording`, wie Abschnitt 6 des Schnittstellenvertrags):
   - `data class RecordingAccess(val fineLocation: Boolean = false, val activityRecognition: Boolean = false, val notifications: Boolean = false, val stepCounter: Boolean = false)`
@@ -4025,7 +4043,7 @@ class AppContainer(context: Context, baseUrl: String) {
 
     val timerStore: TimerStore = DataStoreTimerStore(context.timerDataStore)
 
-    val trackStore = TrackStore(File(context.noBackupFilesDir, "track.json"))
+    val trackStore = TrackStore(File(context.noBackupFilesDir, "track.json"), onWriteError = { Log.w("TouchGrass", "track.json nicht geschrieben", it) })
 
     val recorder: Recorder = AndroidRecorder(context, trackStore)
 
@@ -4077,7 +4095,7 @@ class AppContainer(context: Context, baseUrl: String) {
     }
 }
 ```
-Neu sind nur `trackStore`, `recorder`, die zwei Zeilen am Anfang des Abmelde-Collectors, die dritte Kommentarzeile dort, der Import `first` und `restartRecording`. Alle Wege zum Abmelden (von Hand, „Konto löschen“, 401) führen zu `AuthState.LoggedOut`. `stopService` für einen Dienst, der nicht läuft, ist ohne Wirkung, ebenso `trackStore.clear()` ohne Datei; deshalb schadet der Collector auch beim Start ohne Anmeldung nicht. Eintreffende Punkte nach dem Löschen verwirft `TrackStore.update`, weil es keine Aufzeichnung mehr gibt.
+Neu sind nur `trackStore` (sein `onWriteError` schreibt einen Schreibfehler von `track.json` mit `Log.w` ins Log), `recorder`, die zwei Zeilen am Anfang des Abmelde-Collectors, die dritte Kommentarzeile dort, der Import `first` und `restartRecording`. Alle Wege zum Abmelden (von Hand, „Konto löschen“, 401) führen zu `AuthState.LoggedOut`. `stopService` für einen Dienst, der nicht läuft, ist ohne Wirkung, ebenso `trackStore.clear()` ohne Datei; deshalb schadet der Collector auch beim Start ohne Anmeldung nicht. Eintreffende Punkte nach dem Löschen verwirft `TrackStore.update`, weil es keine Aufzeichnung mehr gibt.
 
 - [ ] **Step 11: `MainActivity` – Tipp auf die Benachrichtigung und Neustart beim Öffnen**
 
@@ -4205,7 +4223,7 @@ Expected: keine Ausgabe, auch keine Bibliothek bringt diese Berechtigungen mit.
 - [ ] **Step 15: Alle App-Tests**
 
 Run (Wurzelordner): `.\gradlew.bat --no-daemon -q :app:testDebugUnitTest`
-Expected: keine Ausgabe, 170 Tests grün (Summe der Attribute `tests` aller `app\build\test-results\testDebugUnitTest\TEST-*.xml`), in keiner Datei `failures` oder `errors` über 0.
+Expected: keine Ausgabe, 171 Tests grün (Summe der Attribute `tests` aller `app\build\test-results\testDebugUnitTest\TEST-*.xml`), in keiner Datei `failures` oder `errors` über 0.
 
 - [ ] **Step 16: Prüfung von Hand (Team, kein Teil des automatischen Ablaufs)**
 
@@ -4215,7 +4233,7 @@ App am Emulator oder Handy starten (Android Studio ▶ Run), abmelden und wieder
 
 In `docs/projektdoku/projekttagebuch.md` diesen Punkt als letzte Zeile ans Ende des Abschnitts des Arbeitstags (`## TT.MM.JJJJ – …`) setzen. Nennt die Überschrift dieses Abschnitts M9 noch nicht, `, M9 Strecke und Schritte` an sie anhängen. Gibt es für den Arbeitstag noch keinen Abschnitt, zuerst am Dateiende nach einer Leerzeile `## [Datum des Arbeitstags] – M9 Strecke und Schritte` anlegen (Datum als `TT.MM.JJJJ`) und den Punkt darunter setzen:
 ```markdown
-- **M9 Strecke und Schritte, App – Hintergrunddienst:** Neuer Foreground Service `RecordingService` vom Typ `location|health`. Er liest den Standort alle 5 Sekunden über den `LocationManager` von Android und die Schritte über den Schrittzähler des Handys und schreibt beides in den Zwischenspeicher. Seine Benachrichtigung „TouchGrass zeichnet auf“ zeigt die Sportart und die laufende Zeit, ein Tipp darauf öffnet den Timer. Beendet Android den Dienst, startet die App ihn beim nächsten Öffnen neu, solange der Timer läuft. Abmelden beendet die Aufzeichnung und löscht ihren Zwischenspeicher, der Timer bleibt. Neu im Manifest sind die Berechtigungen für den Dienst, „Körperliche Aktivität“ und Benachrichtigungen, nicht aber Standort im Hintergrund. Noch startet nichts den Dienst, das kommt mit dem Timer. App 170 Tests.
+- **M9 Strecke und Schritte, App – Hintergrunddienst:** Neuer Foreground Service `RecordingService` vom Typ `location|health`. Er liest den Standort alle 5 Sekunden über den `LocationManager` von Android und die Schritte über den Schrittzähler des Handys und schreibt beides in den Zwischenspeicher. Seine Benachrichtigung „TouchGrass zeichnet auf“ zeigt die Sportart und die laufende Zeit, ein Tipp darauf öffnet den Timer. Beendet Android den Dienst, startet die App ihn beim nächsten Öffnen neu, solange der Timer läuft. Abmelden beendet die Aufzeichnung und löscht ihren Zwischenspeicher, der Timer bleibt. Neu im Manifest sind die Berechtigungen für den Dienst, „Körperliche Aktivität“ und Benachrichtigungen, nicht aber Standort im Hintergrund. Noch startet nichts den Dienst, das kommt mit dem Timer. App 171 Tests.
 ```
 
 - [ ] **Step 18: Commit**
@@ -4238,7 +4256,7 @@ git commit -m "App: Hintergrunddienst für Strecke und Schritte mit Benachrichti
 - Test: `app/src/test/java/de/touchgrass/ui/record/TimerViewModelTest.kt` (komplett), `app/src/test/java/de/touchgrass/ui/record/RecordingFormatTest.kt` (neu)
 - Modify: `docs/projektdoku/projekttagebuch.md`
 
-**Tests:** `TimerViewModelTest` +6 (5 → 11, die fünf bestehenden Aufrufe angepasst), `RecordingFormatTest` +2 (neu). App 170 → 178.
+**Tests:** `TimerViewModelTest` +6 (5 → 11, die fünf bestehenden Aufrufe angepasst), `RecordingFormatTest` +2 (neu). App 171 → 179.
 
 **Interfaces:**
 - Consumes:
@@ -4886,7 +4904,7 @@ Expected: keine Ausgabe. Die letzte Zeile von `app\build\reports\lint-results-de
 - [ ] **Step 9: Alle App-Tests**
 
 Run (Wurzelordner): `.\gradlew.bat --no-daemon -q :app:testDebugUnitTest`
-Expected: keine Ausgabe, 178 Tests grün, in keiner `TEST-*.xml` `failures` oder `errors` über 0.
+Expected: keine Ausgabe, 179 Tests grün, in keiner `TEST-*.xml` `failures` oder `errors` über 0.
 
 - [ ] **Step 10: Prüfung von Hand (Team, kein Teil des automatischen Ablaufs)**
 
@@ -4910,7 +4928,7 @@ Voraussetzung: Emulator mit Android 14 oder neuer (Standard-Image, ohne Schrittz
 
 In `docs/projektdoku/projekttagebuch.md` diesen Punkt als letzte Zeile ans Ende des Abschnitts des Arbeitstags (`## TT.MM.JJJJ – …`) setzen. Nennt die Überschrift dieses Abschnitts M9 noch nicht, `, M9 Strecke und Schritte` an sie anhängen. Gibt es für den Arbeitstag noch keinen Abschnitt, zuerst am Dateiende nach einer Leerzeile `## [Datum des Arbeitstags] – M9 Strecke und Schritte` anlegen (Datum als `TT.MM.JJJJ`) und den Punkt darunter setzen:
 ```markdown
-- **M9 Strecke und Schritte, App – Timer:** Nach Wahl der Sportart steht unter ihr, was aufgezeichnet wird. Beim „▶ Start“ fragt die App nur nach dem, was die Sportart braucht: genauer Standort, „Körperliche Aktivität“ und Benachrichtigungen. Der Timer startet in jedem Fall; fehlt eine Berechtigung oder der Schrittzähler, steht unter der Zeit ein Hinweis. Kommt man aus den Einstellungen zurück, prüft der Timer die Berechtigungen neu. Während der Aufzeichnung zeigt der Timer Distanz und Schritte live aus dem Zwischenspeicher. „Pause“ und „Stopp“ beenden den Hintergrunddienst, „Weiter“ startet ihn neu, und es beginnt ein neuer Abschnitt. App 178 Tests.
+- **M9 Strecke und Schritte, App – Timer:** Nach Wahl der Sportart steht unter ihr, was aufgezeichnet wird. Beim „▶ Start“ fragt die App nur nach dem, was die Sportart braucht: genauer Standort, „Körperliche Aktivität“ und Benachrichtigungen. Der Timer startet in jedem Fall; fehlt eine Berechtigung oder der Schrittzähler, steht unter der Zeit ein Hinweis. Kommt man aus den Einstellungen zurück, prüft der Timer die Berechtigungen neu. Während der Aufzeichnung zeigt der Timer Distanz und Schritte live aus dem Zwischenspeicher. „Pause“ und „Stopp“ beenden den Hintergrunddienst, „Weiter“ startet ihn neu, und es beginnt ein neuer Abschnitt. App 179 Tests.
 ```
 
 - [ ] **Step 12: Commit**
@@ -4931,12 +4949,12 @@ git commit -m "App: Timer zeichnet Strecke und Schritte auf, mit Berechtigungen 
 - Test: `app/src/test/java/de/touchgrass/ui/record/RecordViewModelTest.kt` (ergänzen)
 - Modify: `docs/projektdoku/projekttagebuch.md`
 
-**Tests:** `RecordViewModelTest` +6 (26 → 32, die 27 bestehenden Aufrufe mechanisch angepasst). App 178 → 184.
+**Tests:** `RecordViewModelTest` +6 (26 → 32, die 27 bestehenden Aufrufe mechanisch angepasst). App 179 → 185.
 
 **Interfaces:**
 - Consumes:
   - aus Task 4: `CreateActivityRequest(…, route: List<List<List<Double>>>? = null, steps: Int? = null)`, `fun formatKm(meters: Int, decimals: Int): String`, `fun formatCount(value: Int): String` (Paket `de.touchgrass.ui.activities`).
-  - aus Task 5: `Track` mit `fun route(): List<List<List<Double>>>?`, `fun distanceM(): Int`, `fun startPoint(): List<Double>?`, `fun stepsToSend(): Int?`, `resume()`, `pause()`, `withLocation(…)`, `withStepCounter(…)`; `TrackStore(file: File)` mit `track`, `start`, `update`, `clear`.
+  - aus Task 5: `Track` mit `fun route(): List<List<List<Double>>>?`, `fun distanceM(): Int`, `fun startPoint(): List<Double>?`, `fun stepsToSend(): Int?`, `resume()`, `pause()`, `withLocation(…)`, `withStepCounter(…)`; `TrackStore(file: File, onWriteError: (IOException) -> Unit = {})` mit `track`, `start`, `update`, `clear`.
   - aus Task 6: `container.trackStore`.
   - aus Task 7: `TimerViewModel.stop()` beendet den Dienst und pausiert die Aufzeichnung, bevor das Formular aufgeht; der Zwischenspeicher ändert sich danach nicht mehr.
 - Produces:
@@ -5488,7 +5506,7 @@ Expected: keine Ausgabe. Die letzte Zeile von `app\build\reports\lint-results-de
 - [ ] **Step 8: Alle App-Tests**
 
 Run (Wurzelordner): `.\gradlew.bat --no-daemon -q :app:testDebugUnitTest`
-Expected: keine Ausgabe, 184 Tests grün, in keiner `TEST-*.xml` `failures` oder `errors` über 0.
+Expected: keine Ausgabe, 185 Tests grün, in keiner `TEST-*.xml` `failures` oder `errors` über 0.
 
 - [ ] **Step 9: Prüfung von Hand (Team, kein Teil des automatischen Ablaufs)**
 
@@ -5503,7 +5521,7 @@ Voraussetzung: Emulator mit Android 14 oder neuer (Standard-Image, ohne Schrittz
 
 In `docs/projektdoku/projekttagebuch.md` diesen Punkt als letzte Zeile ans Ende des Abschnitts des Arbeitstags (`## TT.MM.JJJJ – …`) setzen. Nennt die Überschrift dieses Abschnitts M9 noch nicht, `, M9 Strecke und Schritte` an sie anhängen. Gibt es für den Arbeitstag noch keinen Abschnitt, zuerst am Dateiende nach einer Leerzeile `## [Datum des Arbeitstags] – M9 Strecke und Schritte` anlegen (Datum als `TT.MM.JJJJ`) und den Punkt darunter setzen:
 ```markdown
-- **M9 Strecke und Schritte, App – Formular:** Nach „Stopp“ zeigt das Formular Distanz und Schritte als feste Werte, der Ort ist mit dem Startpunkt der Strecke vorbelegt, und die Karte des Formulars startet dort. „Speichern“ schickt Strecke und Schritte mit und löscht danach den Zwischenspeicher; scheitert es, bleibt alles für den nächsten Versuch. „Verwerfen“ löscht die Aufzeichnung mit dem Timer, nachgetragene Aktivitäten schicken nie Strecke oder Schritte. Feldfehler des Servers zu Strecke und Schritten stehen direkt unter den Werten. App 184 Tests.
+- **M9 Strecke und Schritte, App – Formular:** Nach „Stopp“ zeigt das Formular Distanz und Schritte als feste Werte, der Ort ist mit dem Startpunkt der Strecke vorbelegt, und die Karte des Formulars startet dort. „Speichern“ schickt Strecke und Schritte mit und löscht danach den Zwischenspeicher; scheitert es, bleibt alles für den nächsten Versuch. „Verwerfen“ löscht die Aufzeichnung mit dem Timer, nachgetragene Aktivitäten schicken nie Strecke oder Schritte. Feldfehler des Servers zu Strecke und Schritten stehen direkt unter den Werten. App 185 Tests.
 ```
 
 - [ ] **Step 11: Commit**
@@ -5530,7 +5548,7 @@ git commit -m "App: Formular schickt Strecke und Schritte mit, Startpunkt als Or
 **Interfaces:**
 - Consumes: aus Task 4 `@Serializable data class RouteDto(val segments: List<List<List<Double>>>)` (`de.touchgrass.data.dto`), `ActivityDto.distanceM: Int? = null`, `ActivityDto.steps: Int? = null`, `ActivityDto.hasRoute: Boolean = false`, in `SportApi` `@GET("activities/{id}/route") suspend fun route(@Path("id") id: Long): RouteDto`, im `FakeSportApi` `override suspend fun route(id: Long): RouteDto = notExpected("route")` samt Import `de.touchgrass.data.dto.RouteDto` in `Fakes.kt`, `fun formatKm(meters: Int, decimals: Int): String` und `fun stepsLabel(steps: Int): String` in `de.touchgrass.ui.activities`. Vorhanden seit M8: `apiCall`, `ApiException`, `UiState`, `GeoPoint`, `fun GeoPoint.toPosition(): Position`, `MAP_STYLE_URL`, `ActivityPhoto(activity: ActivityDto, modifier: Modifier = Modifier)`, `MainDispatcherRule`, `httpError`, `testActivity`.
 - Produces: in `ui/map/RouteMap.kt` `const val ROUTE_FAILED = "Strecke konnte nicht geladen werden."`, `suspend fun SportApi.routeState(id: Long): UiState<RouteDto>`, `fun RouteDto.lines(): FeatureCollection<LineString, JsonObject?>`, `fun RouteDto.boundingBox(): BoundingBox?`, `fun RouteDto.startPoint(): GeoPoint?`, `fun RouteDto.endPoint(): GeoPoint?`, `@Composable fun RouteSection(route: UiState<RouteDto>?)`; `ActivityDetailUiState.route: UiState<RouteDto>? = null` (letztes Feld); in `MapViewModel.kt` `data class SheetRoute(val activityId: Long, val route: UiState<RouteDto>)`, in `MapViewModel` `val route: StateFlow<SheetRoute?>` und `fun loadRoute(activityId: Long)`; in `Markers.kt` `fun ActivityDto.sheetFacts(): String`; in `Fakes.kt` `val testRoute: RouteDto`. `MapScreen` und `ActivityDetailScreen` zeigen die Strecke mit `RouteSection`. `Navigation.kt` bleibt unverändert, beide ViewModels behalten ihre Konstruktoren.
-- Neue Tests: `RouteDataTest` +2 (neu), `ActivityDetailViewModelTest` +3 (13 → 16), `MapViewModelTest` +2 (2 → 4), `MapDataTest` +1 (5 → 6). App 184 → 192, Backend bleibt bei 159.
+- Neue Tests: `RouteDataTest` +2 (neu), `ActivityDetailViewModelTest` +3 (13 → 16), `MapViewModelTest` +2 (2 → 4), `MapDataTest` +1 (5 → 6). App 185 → 193, Backend bleibt bei 159.
 
 Die Aufgabe baut auf dem Stand nach Task 8 auf. Karte, Details und Karten-Fenster laufen in keinem JVM-Test; die Logik dahinter (`lines`, `boundingBox`, `startPoint`, `endPoint`, `routeState`, `sheetFacts`, beide ViewModels) liegt in testbaren Funktionen, das Aussehen prüft Step 12 von Hand.
 
@@ -6350,7 +6368,7 @@ Bis das Ergebnis zur angetippten Aktivität da ist, zeigt das Fenster die graue 
 - [ ] **Step 10: Alle Tests ausführen**
 
 Run (Wurzelordner): `.\gradlew.bat --no-daemon -q :app:testDebugUnitTest`
-Expected: keine Ausgabe, 192 Tests (184 nach Task 8, dazu 2 in `RouteDataTest`, 3 in `ActivityDetailViewModelTest`, 2 in `MapViewModelTest`, 1 in `MapDataTest`). In keiner `TEST-*.xml` unter `app\build\test-results\testDebugUnitTest\` stehen `failures` oder `errors` über 0.
+Expected: keine Ausgabe, 193 Tests (185 nach Task 8, dazu 2 in `RouteDataTest`, 3 in `ActivityDetailViewModelTest`, 2 in `MapViewModelTest`, 1 in `MapDataTest`). In keiner `TEST-*.xml` unter `app\build\test-results\testDebugUnitTest\` stehen `failures` oder `errors` über 0.
 
 - [ ] **Step 11: Build und Lint**
 
@@ -6371,7 +6389,7 @@ Karte, Details und Fenster laufen in keinem JVM-Test. Abschnitt „9. Strecke un
 
 In `docs/projektdoku/projekttagebuch.md` diesen Punkt als letzte Zeile unter den Abschnitt des Arbeitstags (`## TT.MM.JJJJ – …`) setzen. Nennt die Überschrift M9 noch nicht, `, M9 Strecke und Schritte` anhängen. Gibt es für den Arbeitstag noch keinen Abschnitt, zuerst am Dateiende nach einer Leerzeile `## [Datum des Arbeitstags] – M9 Strecke und Schritte` anlegen (Datum als `TT.MM.JJJJ`) und den Punkt darunter setzen:
 ```markdown
-- **M9 Strecke und Schritte, App – Strecke in Details und Karten-Fenster:** Details und das Fenster eines angetippten Markers laden die Strecke nach, wenn die Aktivität eine hat, und zeigen sie unter dem Foto auf einer starren Karte im Rahmen 4:3: Linie in der Hauptfarbe, Start als weißer und Ziel als farbiger Punkt, der Ausschnitt umfasst die ganze Strecke. Beim Laden steht dort eine graue Fläche, scheitert es, „Strecke konnte nicht geladen werden.“ Die Details nennen Distanz und Schritte unter den Minuten, das Fenster etwa „45 Minuten · 2,43 km · 3.120 Schritte · ~480 kcal“. App 192 Tests.
+- **M9 Strecke und Schritte, App – Strecke in Details und Karten-Fenster:** Details und das Fenster eines angetippten Markers laden die Strecke nach, wenn die Aktivität eine hat, und zeigen sie unter dem Foto auf einer starren Karte im Rahmen 4:3: Linie in der Hauptfarbe, Start als weißer und Ziel als farbiger Punkt, der Ausschnitt umfasst die ganze Strecke. Beim Laden steht dort eine graue Fläche, scheitert es, „Strecke konnte nicht geladen werden.“ Die Details nennen Distanz und Schritte unter den Minuten, das Fenster etwa „45 Minuten · 2,43 km · 3.120 Schritte · ~480 kcal“. App 193 Tests.
 ```
 
 - [ ] **Step 14: Commit**
@@ -6396,7 +6414,7 @@ git commit -m "App: Strecke in Details und Karten-Fenster" -m "Co-Authored-By: C
 **Interfaces:**
 - Consumes: aus Task 4 `fun formatKm(meters: Int, decimals: Int): String` und `fun formatCount(value: Int): String` (`de.touchgrass.ui.activities`, `ActivityFormat.kt`), `ActivityDto.distanceM: Int? = null`, `@Serializable data class WeekMetersDto(val weekStart: String, val meters: Int)`, `@Serializable data class WeekStepsDto(val weekStart: String, val steps: Int)`, `StatsDto.metersPerWeek: List<WeekMetersDto> = emptyList()`, `StatsDto.stepsPerWeek: List<WeekStepsDto> = emptyList()`. Vorhanden: `fun axisStep(max: Int): Double`, `fun weekLabel(weekStart: String): String`, `testActivity`, `testAchievement`.
 - Produces: `fun ActivityDto.summary(): String` mit Distanz; `fun kmPerWeek(weeks: List<WeekMetersDto>): List<Double>` und `fun axisStep(values: List<Number>, decimals: Int): Double` in `StatsFormat.kt`; `@Composable fun ColumnChart(values: List<Number>, labels: List<String>, modifier: Modifier = Modifier, valueFormatter: CartesianValueFormatter = CartesianValueFormatter.decimal(), decimals: Int = 0)`; in `StatsScreen.kt` `@Composable private fun ChartSection(title: String, values: List<Number>, labels: List<String>, empty: String = "Noch keine Daten. Trag eine Aktivität ein, dann erscheint hier ein Diagramm.", valueFormatter: CartesianValueFormatter = CartesianValueFormatter.decimal(), decimals: Int = 0)` und die Diagramme „Kilometer pro Woche“ und „Schritte pro Woche“; `fun AchievementDto.progressLabel(): String` mit Tausenderpunkt.
-- Neue Tests: `ActivityFormatTest` +1 (6 → 7), `StatsFormatTest` +1 (4 → 5), `AchievementsFormatTest` +1 (6 → 7). App 192 → 195, Backend bleibt bei 159.
+- Neue Tests: `ActivityFormatTest` +1 (6 → 7), `StatsFormatTest` +1 (4 → 5), `AchievementsFormatTest` +1 (6 → 7). App 193 → 196, Backend bleibt bei 159.
 
 Die Aufgabe baut auf dem Stand nach Task 9 auf. `CartesianValueFormatter` steht nur in `ColumnChart.kt` und `StatsScreen.kt`, die kein JVM-Test lädt (sein Companion legt einen `android.util.LruCache` an); `StatsFormat.kt` bleibt ohne Vico. Die zehn Achievement-Karten kommen ohne Änderung an der App, weil die App alle Achievements anzeigt, die das Backend liefert.
 
@@ -6697,7 +6715,7 @@ Die Achse für Kilometer zeigt „2,0“, die für Schritte „15.000“. **Fest
 - [ ] **Step 9: Alle Tests ausführen**
 
 Run (Wurzelordner): `.\gradlew.bat --no-daemon -q :app:testDebugUnitTest`
-Expected: keine Ausgabe, 195 Tests (192 nach Task 9, dazu je 1 in `ActivityFormatTest`, `StatsFormatTest` und `AchievementsFormatTest`). In keiner `TEST-*.xml` unter `app\build\test-results\testDebugUnitTest\` stehen `failures` oder `errors` über 0.
+Expected: keine Ausgabe, 196 Tests (193 nach Task 9, dazu je 1 in `ActivityFormatTest`, `StatsFormatTest` und `AchievementsFormatTest`). In keiner `TEST-*.xml` unter `app\build\test-results\testDebugUnitTest\` stehen `failures` oder `errors` über 0.
 
 - [ ] **Step 10: Build und Lint**
 
@@ -6715,7 +6733,7 @@ Diagramme und Listen laufen in keinem JVM-Test. Abschnitt „9. Strecke und Schr
 
 In `docs/projektdoku/projekttagebuch.md` diesen Punkt als letzte Zeile unter den Abschnitt des Arbeitstags (`## TT.MM.JJJJ – …`) setzen. Nennt die Überschrift M9 noch nicht, `, M9 Strecke und Schritte` anhängen. Gibt es für den Arbeitstag noch keinen Abschnitt, zuerst am Dateiende nach einer Leerzeile `## [Datum des Arbeitstags] – M9 Strecke und Schritte` anlegen (Datum als `TT.MM.JJJJ`) und den Punkt darunter setzen:
 ```markdown
-- **M9 Strecke und Schritte, App – Verlauf, Statistik und Erfolge:** Der Verlauf nennt die Distanz mit einer Nachkommastelle, etwa „45 min · 2,4 km · ~480 kcal · 75 Punkte“, Schritte nicht. Die Statistik zeigt unter den bisherigen Diagrammen „Kilometer pro Woche“ und „Schritte pro Woche“ mit Achsen wie „2,0“ und „15.000“; ohne Daten steht dort „Noch keine Strecken.“ bzw. „Noch keine Schritte.“ Der Fortschritt der Achievements zeigt Zahlen ab 1000 mit Tausenderpunkt, etwa „3.120 / 10.000“. App 195 Tests.
+- **M9 Strecke und Schritte, App – Verlauf, Statistik und Erfolge:** Der Verlauf nennt die Distanz mit einer Nachkommastelle, etwa „45 min · 2,4 km · ~480 kcal · 75 Punkte“, Schritte nicht. Die Statistik zeigt unter den bisherigen Diagrammen „Kilometer pro Woche“ und „Schritte pro Woche“ mit Achsen wie „2,0“ und „15.000“; ohne Daten steht dort „Noch keine Strecken.“ bzw. „Noch keine Schritte.“ Der Fortschritt der Achievements zeigt Zahlen ab 1000 mit Tausenderpunkt, etwa „3.120 / 10.000“. App 196 Tests.
 ```
 
 - [ ] **Step 13: Commit**
@@ -6735,7 +6753,7 @@ git commit -m "App: Distanz im Verlauf, Kilometer und Schritte pro Woche, Fortsc
 - Modify: `docs/testcheckliste.md` (Einleitung, Vorbereitung, Abschnitte 2, 4 und 5, neuer Abschnitt „9. Strecke und Schritte“, Umnummerierung, leere Zustände)
 - Modify: `docs/superpowers/specs/2026-10-20-touchgrass-design.md` (Basisversion mit Strecke und Schritten)
 - Modify: `docs/projektdoku/dokumentation.md`, `docs/uebergabe.md`, `docs/projektdoku/projekttagebuch.md`
-- Test: keine neuen Tests, Gesamtlauf beider Testsuiten (Backend 159, App 195)
+- Test: keine neuen Tests, Gesamtlauf beider Testsuiten (Backend 159, App 196)
 
 **Interfaces:**
 - Consumes: Task 1 bis 10 sind umgesetzt und committet, dieser Plan liegt committet unter `docs/superpowers/plans/2026-12-01-m9-strecke-schritte.md`. In die Testzahlen gehen ihre Testklassen ein, im Backend `de.touchgrass.SportRoutesTest`, `de.touchgrass.logic.AchievementRulesTest`, `de.touchgrass.activities.ActivityValidationTest`, `de.touchgrass.logic.RouteDistanceTest`, `de.touchgrass.RouteRoutesTest`, `de.touchgrass.RouteAccessTest`, `de.touchgrass.logic.StatisticsTest` und `de.touchgrass.StatsRoutesTest`, in der App `de.touchgrass.data.SportApiTest`, `de.touchgrass.ui.activities.ActivityFormatTest`, `de.touchgrass.data.TrackTest`, `de.touchgrass.data.TrackStoreTest`, `de.touchgrass.recording.RecorderTest`, `de.touchgrass.ui.record.TimerViewModelTest`, `de.touchgrass.ui.record.RecordingFormatTest`, `de.touchgrass.ui.record.RecordViewModelTest`, `de.touchgrass.ui.map.RouteDataTest`, `de.touchgrass.ui.activities.ActivityDetailViewModelTest`, `de.touchgrass.ui.map.MapViewModelTest`, `de.touchgrass.ui.map.MapDataTest`, `de.touchgrass.ui.stats.StatsFormatTest` und `de.touchgrass.ui.achievements.AchievementsFormatTest`. Namen (`TrackStore`, `Recorder`, `RecordingService`, `track.json`, `activity_routes`, `distance_m`, `steps`, `tracks_route`, `counts_steps`, `TOTAL_DISTANCE_KM`, `TOTAL_STEPS`, `tracksRoute`, `countsSteps`, `route`, `distanceM`, `hasRoute`, `GET /api/activities/{id}/route`), Grenzen, Fehlermeldungen und UI-Texte wörtlich wie im Schnittstellenvertrag dieses Plans.
@@ -7960,7 +7978,7 @@ durch:
 durch:
 ```markdown
 - **Fehler bei Fotos suchen:** Warum ein Foto nicht lesbar war oder das Leeren des Bildzwischenspeichers scheiterte, schreibt die App mit dem Tag `TouchGrass` ins Log von Android, in Android Studio im Fenster Logcat.
-- **Fehler bei der Aufzeichnung suchen:** Kann Android den Hintergrunddienst nicht starten, schreibt die App das ebenfalls mit dem Tag `TouchGrass` ins Log. Die laufende Aufzeichnung liegt im Device Explorer von Android Studio unter `/data/data/de.touchgrass/no_backup/track.json`.
+- **Fehler bei der Aufzeichnung suchen:** Kann Android den Hintergrunddienst nicht starten oder die App `track.json` nicht schreiben, steht das ebenfalls mit dem Tag `TouchGrass` im Log. Die laufende Aufzeichnung liegt im Device Explorer von Android Studio unter `/data/data/de.touchgrass/no_backup/track.json`.
 ```
 
 - [ ] **Step 7: Beide Testsuiten komplett ausführen**
@@ -8001,7 +8019,7 @@ $results | Group-Object { $_.Key.Substring(0, 1) } | ForEach-Object {
     '{0}-Summe {1}, fehlgeschlagen {2}, letzter Lauf {3}' -f $_.Name, $_.Count, @($_.Group | Where-Object Failed).Count, ($_.Group.Time | Sort-Object)[-1]
 }
 ```
-Expected: eine Tabelle mit `A-Daten` 43, `A-Regeln` 56, `A-VM` 96, `B-API` 93, `B-Konfig` 15, `B-Pruef` 16 und `B-Rechen` 35. Darunter `B-Summe 159, fehlgeschlagen 0, letzter Lauf …` und `A-Summe 195, fehlgeschlagen 0, letzter Lauf …`, beide mit dem heutigen Datum (Uhrzeit in UTC). Die Zahlen folgen aus der Testliste des Schnittstellenvertrags: Backend API-Tests 82 + 11 (`SportRoutesTest` 1, `RouteRoutesTest` 5, `RouteAccessTest` 4, `StatsRoutesTest` 1), Rechenregeln 29 + 6 (`AchievementRulesTest` 1, `RouteDistanceTest` 3, `StatisticsTest` 2), Prüfregeln 14 + 2 (`ActivityValidationTest`); App ViewModels 79 + 17 (`TimerViewModelTest` 6, `RecordViewModelTest` 6, `ActivityDetailViewModelTest` 3, `MapViewModelTest` 2), Datenschicht 36 + 7 (`SportApiTest` 3, `TrackStoreTest` 4), Rechen- und Anzeigeregeln 37 + 19 (`ActivityFormatTest` 3, `TrackTest` 6, `RecorderTest` 3, `RecordingFormatTest` 2, `RouteDataTest` 2, `MapDataTest` 1, `StatsFormatTest` 1, `AchievementsFormatTest` 1). Weicht eine Zahl ab, erst den Grund klären; eingetragen werden in Step 9 immer die abgelesenen Zahlen. Ist `fehlgeschlagen` irgendwo größer als 0, hier anhalten und den Fehler beheben.
+Expected: eine Tabelle mit `A-Daten` 44, `A-Regeln` 56, `A-VM` 96, `B-API` 93, `B-Konfig` 15, `B-Pruef` 16 und `B-Rechen` 35. Darunter `B-Summe 159, fehlgeschlagen 0, letzter Lauf …` und `A-Summe 196, fehlgeschlagen 0, letzter Lauf …`, beide mit dem heutigen Datum (Uhrzeit in UTC). Die Zahlen folgen aus der Testliste des Schnittstellenvertrags: Backend API-Tests 82 + 11 (`SportRoutesTest` 1, `RouteRoutesTest` 5, `RouteAccessTest` 4, `StatsRoutesTest` 1), Rechenregeln 29 + 6 (`AchievementRulesTest` 1, `RouteDistanceTest` 3, `StatisticsTest` 2), Prüfregeln 14 + 2 (`ActivityValidationTest`); App ViewModels 79 + 17 (`TimerViewModelTest` 6, `RecordViewModelTest` 6, `ActivityDetailViewModelTest` 3, `MapViewModelTest` 2), Datenschicht 36 + 8 (`SportApiTest` 3, `TrackStoreTest` 5), Rechen- und Anzeigeregeln 37 + 19 (`ActivityFormatTest` 3, `TrackTest` 6, `RecorderTest` 3, `RecordingFormatTest` 2, `RouteDataTest` 2, `MapDataTest` 1, `StatsFormatTest` 1, `AchievementsFormatTest` 1). Weicht eine Zahl ab, erst den Grund klären; eingetragen werden in Step 9 immer die abgelesenen Zahlen. Ist `fehlgeschlagen` irgendwo größer als 0, hier anhalten und den Fehler beheben.
 
 - [ ] **Step 9: Testzahlen eintragen**
 
