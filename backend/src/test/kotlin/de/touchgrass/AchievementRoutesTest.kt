@@ -42,11 +42,14 @@ class AchievementRoutesTest {
 
         val list = client.get("/api/achievements") { bearerAuth(token) }.body<List<AchievementDto>>()
 
-        assertEquals(listOf("FIRST_ACTIVITY", "STREAK_7", "RUNNER_10", "MINUTES_500", "KCAL_1000", "MARATHON"), list.map { it.code })
-        assertEquals(listOf(1, 3, 3, 60, 561, 60), list.map { it.progress })
-        assertEquals(listOf(1, 7, 10, 500, 1000, 2520), list.map { it.threshold })
+        assertEquals(
+            listOf("FIRST_ACTIVITY", "STREAK_7", "DISTANCE_10", "RUNNER_10", "DISTANCE_100", "MINUTES_500", "KCAL_1000", "MARATHON", "STEPS_10000", "STEPS_100000"),
+            list.map { it.code },
+        )
+        assertEquals(listOf(1, 3, 0, 3, 0, 60, 561, 60, 0, 0), list.map { it.progress })
+        assertEquals(listOf(1, 7, 10, 10, 100, 500, 1000, 2520, 10000, 100000), list.map { it.threshold })
         assertNotNull(list.first().unlockedAt)
-        assertEquals(listOf(null, null, null, null, null), list.drop(1).map { it.unlockedAt })
+        assertEquals(List(9) { null }, list.drop(1).map { it.unlockedAt })
     }
 
     @Test
@@ -90,8 +93,8 @@ class AchievementRoutesTest {
 
         val list = client.get("/api/achievements") { bearerAuth(token) }.body<List<AchievementDto>>()
 
-        assertEquals(6, list.size)
+        assertEquals(10, list.size)
         assertNull(list.firstOrNull { it.unlockedAt != null })
-        assertEquals(List(6) { 0 }, list.map { it.progress })
+        assertEquals(List(10) { 0 }, list.map { it.progress })
     }
 }
