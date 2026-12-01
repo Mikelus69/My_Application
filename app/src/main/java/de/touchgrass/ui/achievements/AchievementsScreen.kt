@@ -6,6 +6,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Tab
@@ -19,7 +21,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import de.touchgrass.ui.UiState
 import de.touchgrass.ui.components.LoadingIndicator
@@ -39,7 +43,7 @@ fun AchievementsScreen(viewModel: AchievementsViewModel) {
     Column(Modifier.fillMaxSize()) {
         PrimaryTabRow(selectedTabIndex = tab.ordinal) {
             AchievementsTab.entries.forEach { entry ->
-                Tab(selected = tab == entry, onClick = { tab = entry }, text = { Text(entry.label) })
+                Tab(selected = tab == entry, onClick = { tab = entry }, text = { TabLabel(entry.label) })
             }
         }
         when (tab) {
@@ -48,6 +52,18 @@ fun AchievementsScreen(viewModel: AchievementsViewModel) {
             AchievementsTab.LEADERBOARD -> LeaderboardTab(state, viewModel::onPeriodChange, viewModel::onMetricChange, viewModel::onScopeChange, viewModel::refresh)
         }
     }
+}
+
+// Drei gleich breite Reiter lassen „Achievements“ auf schmalen Handys oder bei großer Schrift zu wenig Platz.
+// Statt das Wort zeichenweise umzubrechen, wird die Schrift kleiner.
+@Composable
+private fun TabLabel(label: String) {
+    Text(
+        label,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+        autoSize = TextAutoSize.StepBased(minFontSize = 10.sp, maxFontSize = LocalTextStyle.current.fontSize),
+    )
 }
 
 @Composable
