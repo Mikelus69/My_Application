@@ -39,7 +39,9 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
 import de.touchgrass.data.dto.Visibility
+import de.touchgrass.ui.activities.formatCount
 import de.touchgrass.ui.activities.formatDate
+import de.touchgrass.ui.activities.formatKm
 import de.touchgrass.ui.activities.formatTime
 import de.touchgrass.ui.activities.label
 import de.touchgrass.ui.components.FormField
@@ -88,6 +90,10 @@ fun RecordScreen(viewModel: RecordViewModel, onBack: () -> Unit) {
         state.fieldErrors["startedAt"]?.let { Text(it, color = MaterialTheme.colorScheme.error) }
 
         FormField(state.duration, viewModel::onDurationChange, "Dauer in Minuten", state.fieldErrors["durationMin"], KeyboardType.Number)
+        state.distanceM?.let { Text("📍 Strecke: ${formatKm(it, 2)}") }
+        state.fieldErrors["route"]?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+        state.steps?.let { Text("👟 Schritte: ${formatCount(it)}") }
+        state.fieldErrors["steps"]?.let { Text(it, color = MaterialTheme.colorScheme.error) }
         LocationPicker(
             location = state.location,
             error = state.fieldErrors["latitude"] ?: state.fieldErrors["longitude"],

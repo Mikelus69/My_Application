@@ -133,6 +133,7 @@ fun TouchGrassNavigation(container: AppContainer, openTimer: Boolean = false, on
                                 fromTimer,
                                 container.photoPreparer,
                                 container.pendingPhotos,
+                                container.trackStore,
                                 createSavedStateHandle(),
                             )
                         },

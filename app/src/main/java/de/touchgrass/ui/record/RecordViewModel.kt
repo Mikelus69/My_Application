@@ -8,6 +8,7 @@ import de.touchgrass.data.PendingPhotos
 import de.touchgrass.data.SportApi
 import de.touchgrass.data.TimerState
 import de.touchgrass.data.TimerStore
+import de.touchgrass.data.TrackStore
 import de.touchgrass.data.apiCall
 import de.touchgrass.data.dto.AchievementDto
 import de.touchgrass.data.dto.CreateActivityRequest
@@ -66,6 +67,8 @@ data class RecordUiState(
     val savedMessage: String? = null,
     val newAchievements: List<AchievementDto> = emptyList(),
     val discarded: Boolean = false,
+    val distanceM: Int? = null,
+    val steps: Int? = null,
 )
 
 class RecordViewModel(
@@ -74,6 +77,7 @@ class RecordViewModel(
     fromTimer: Boolean,
     private val photos: PhotoPreparer,
     private val pending: PendingPhotos,
+    private val tracks: TrackStore,
     private val savedState: SavedStateHandle,
     private val clock: Clock = Clock.systemDefaultZone(),
 ) : ViewModel() {
@@ -82,10 +86,18 @@ class RecordViewModel(
 
     init {
         val saved = savedForm()
+        val track = if (fromTimer) tracks.track.value else null
         if (saved != null) {
             _state.value = saved
         } else if (fromTimer) {
+            // Sofort und nicht erst nach dem Lesen des Timers: Die Karte des Formulars nimmt ihren Ausschnitt nur beim ersten Zeichnen aus dem Ort.
+            track?.startPoint()?.let { start -> _state.update { it.copy(location = GeoPoint(start[0], start[1])) } }
             viewModelScope.launch { timerStore.state.first()?.let(::fillFromTimer) }
+        }
+        if (track != null) {
+            val distanceM = track.route()?.let { track.distanceM() }
+            val steps = track.stepsToSend()
+            _state.update { it.copy(distanceM = distanceM, steps = steps) }
         }
         loadSports()
         viewModelScope.launch { _state.collect { keepForm(it) } }
@@ -142,6 +154,7 @@ class RecordViewModel(
         val sportCode = current.sportCode ?: return showFieldError("sportCode", "Bitte eine Sportart wählen.")
         val duration = current.duration.trim().toIntOrNull()
             ?: return showFieldError("durationMin", "Bitte die Dauer in ganzen Minuten angeben.")
+        val track = if (current.fromTimer) tracks.track.value else null
         val request = CreateActivityRequest(
             sportCode = sportCode,
             startedAt = ZonedDateTime.of(current.date, current.time, clock.zone)
@@ -152,12 +165,17 @@ class RecordViewModel(
             longitude = current.location?.longitude,
             description = current.description.trim().ifEmpty { null },
             visibility = current.visibility,
+            route = track?.route(),
+            steps = track?.stepsToSend(),
         )
         _state.update { it.copy(saving = true, fieldErrors = emptyMap(), error = null, savedMessage = null) }
         viewModelScope.launch {
             try {
                 val response = apiCall { api.createActivity(request) }
-                if (current.fromTimer) timerStore.clear()
+                if (current.fromTimer) {
+                    tracks.clear()
+                    timerStore.clear()
+                }
                 val photoUploaded = current.photoPath == null || tryUploadPhoto(response.activity.id, File(current.photoPath))
                 val points = response.pointsBreakdown
                 _state.value = emptyForm().copy(
@@ -180,6 +198,7 @@ class RecordViewModel(
 
     fun discard() {
         _state.value.photoPath?.let { File(it).delete() }
+        tracks.clear()
         viewModelScope.launch {
             timerStore.clear()
             _state.update { it.copy(photoPath = null, discarded = true) }
