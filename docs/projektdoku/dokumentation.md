@@ -299,7 +299,7 @@ Der Leitfaden der Schule nennt für die Projektarbeit die Phasen nach DIN 69901,
 | Definition | Hauptentwurf vom 20.10.2026 mit MVP, Erweiterungen, Abgrenzung, Architektur, Datenmodell und Schnittstelle; eigene Entwürfe für Freunde (02.11.2026) und Fotos (18.11.2026) |
 | Planung | je Meilenstein ein Umsetzungsplan, für die Fotos dazu einer zur Nachbesserung, insgesamt 10 Pläne mit 68 Aufgaben |
 | Steuerung | Umsetzung Aufgabe für Aufgabe, Kontrolle durch automatisierte Tests und eine Testcheckliste, Anpassung der Meilensteine (siehe 4.2) |
-| Abschluss | Abnahmetest mit zwei Handys am 04.11.2026, Projektdokumentation seit 18.11.2026; vorgesehen: Abgabe von App, Dokumentation und Präsentation |
+| Abschluss | Abnahmetest mit zwei Handys am 04.11.2026, Projektdokumentation seit 18.11.2026, Test der Fotos am 01.12.2026; vorgesehen: Abgabe von App, Dokumentation und Präsentation |
 
 Tab. 5: Phasen nach DIN 69901 im Projekt TouchGrass (Eigendarstellung)
 
@@ -329,6 +329,7 @@ gantt
     section Abnahme und Dokumentation
     Abnahmetest                  :milestone, 2026-11-04, 0d
     Beginn Projektdokumentation  :milestone, 2026-11-18, 0d
+    Test der Fotos               :milestone, 2026-12-01, 0d
 ```
 
 Abb. 3: Zeitlicher Ablauf des Projekts (Eigendarstellung)
@@ -514,9 +515,9 @@ Tab. 8: Tests nach Art, Stand 30.11.2026 (Eigendarstellung)
 
 Zusammen sind es 140 automatisierte Tests im Backend und 152 in der App. Laut den Testberichten des Build-Werkzeugs Gradle endeten die letzten Läufe beider Teile am 30.11.2026 ohne Fehlschlag.
 
-Am 04.11.2026 testete das Team die Funktionen der App mit zwei Handys und zwei Konten, laut Projekttagebuch (Anhang A) ohne Fehler. Am selben Tag prüfte es die Zeitgrenzen um Mitternacht, bei der Zeitumstellung und beim Jahreswechsel. Dazu ergänzte es zwei Tests für die Umstellung auf Sommerzeit im März 2027 und die Neujahrsnacht 2026/27, die Umstellung auf Winterzeit im Oktober 2026 war schon getestet.
+Am 04.11.2026 testete das Team die Funktionen der App mit zwei Handys und zwei Konten, laut Projekttagebuch (Anhang A) ohne Fehler. Am selben Tag prüfte es die Zeitgrenzen um Mitternacht, bei der Zeitumstellung und beim Jahreswechsel. Dazu ergänzte es zwei Tests für die Umstellung auf Sommerzeit im März 2027 und die Neujahrsnacht 2026/27, die Umstellung auf Winterzeit im Oktober 2026 war schon getestet. Am 01.12.2026 ging das Team den Abschnitt „8. Fotos“ der Testcheckliste durch, ebenfalls mit zwei Handys und ohne Fehler.
 
-[offen: Protokoll des Tests vom 04.11.2026 mit den einzelnen Prüfpunkten. Die Prüflisten am Ende der Umsetzungspläne sind nicht abgehakt, frühere Tests von Hand sind nicht protokolliert.]
+[offen: Protokolle der Tests vom 04.11.2026 und 01.12.2026 mit den einzelnen Prüfpunkten. Die Prüflisten am Ende der Umsetzungspläne sind nicht abgehakt, frühere Tests von Hand sind nicht protokolliert.]
 
 ### 5.5 Inbetriebnahme
 
@@ -566,7 +567,7 @@ Nach den Vorgaben des Teams schrieb Claude Code die Entwürfe und Umsetzungsplä
 
 Die Entscheidungen traf das Team. Bei offenen Fragen legte Claude Code Varianten mit Vor- und Nachteilen vor, und das Team wählte aus. Beispiele sind die Stellen und das Suchverhalten der Sportart-Auswahl, das Farbschema aus drei berechneten Varianten, Anzahl, Größe und Anzeigeorte der Fotos sowie die Form dieser Dokumentation. Das Team richtete zudem die Dienste bei Render und Neon ein, hinterlegte dort die Zugangsdaten und trug neue Sportarten in die Datenbank ein. Neue Funktionen testete es auf zwei Handys mit zwei Konten und meldete gefundene Fehler zurück. Die Pushes zu GitHub führte das Team selbst aus.
 
-Geprüft wurden die Ergebnisse auf drei Wegen. Die Umsetzungspläne sehen vor jedem Commit einer Aufgabe einen Lauf der automatisierten Tests vor (Tab. 8). Von Hand testete das Team die Funktionen mit zwei Handys, zuletzt bei der Abnahme am 04.11.2026. Die Aussagen dieser Dokumentation wurden mit Commits, Plänen und Entwürfen abgeglichen. Auf diese Weise fielen Fehler der KI vor der Auslieferung auf, zum Beispiel Tests, die nach der Migration V7 noch die alte Anzahl der Sportarten erwarteten.
+Geprüft wurden die Ergebnisse auf drei Wegen. Die Umsetzungspläne sehen vor jedem Commit einer Aufgabe einen Lauf der automatisierten Tests vor (Tab. 8). Von Hand testete das Team die Funktionen mit zwei Handys, zuletzt am 01.12.2026 die Foto-Funktion. Die Aussagen dieser Dokumentation wurden mit Commits, Plänen und Entwürfen abgeglichen. Auf diese Weise fielen Fehler der KI vor der Auslieferung auf, zum Beispiel Tests, die nach der Migration V7 noch die alte Anzahl der Sportarten erwarteten.
 
 Wie der Einsatz von KI formal anzugeben ist, klärt das Team mit der Betreuungslehrkraft.
 
@@ -574,7 +575,7 @@ Wie der Einsatz von KI formal anzugeben ist, klärt das Team mit der Betreuungsl
 
 ### 7.1 Fazit
 
-Die Problemstellung verlangte eine App, mit der man sportliche Tätigkeiten einträgt, den Kalorienverbrauch schätzt und sich mit Freunden und Familie vergleicht. TouchGrass erfüllt diese Anforderungen. Aktivitäten lassen sich per Timer oder von Hand eintragen, der Verbrauch wird über MET-Werte geschätzt, und ein eigenes Leaderboard vergleicht Freunde untereinander. Das Backend läuft in der Cloud, und die App bestand am 04.11.2026 den Test mit zwei Handys. Die Foto-Funktion ist umgesetzt und automatisiert getestet, ihr Test mit zwei Handys steht noch aus.
+Die Problemstellung verlangte eine App, mit der man sportliche Tätigkeiten einträgt, den Kalorienverbrauch schätzt und sich mit Freunden und Familie vergleicht. TouchGrass erfüllt diese Anforderungen. Aktivitäten lassen sich per Timer oder von Hand eintragen, der Verbrauch wird über MET-Werte geschätzt, und ein eigenes Leaderboard vergleicht Freunde untereinander. Das Backend läuft in der Cloud. Den Test mit zwei Handys bestand die App am 04.11.2026, die Foto-Funktion am 01.12.2026.
 
 ### 7.2 Kritische Reflexion
 
@@ -588,7 +589,7 @@ Drittens setzen die kostenlosen Tarife Grenzen. Der Server wechselt nach 15 Minu
 
 Für eine kleine Gruppe wie eine Familie oder einen Freundeskreis kann die App in der vorliegenden Form verteilt werden. Vor einem Einsatz mit mehr Nutzern empfiehlt das Team drei Änderungen. Ein bezahlter Server-Tarif vermeidet den Ruhezustand des Servers. Eine Prüfung der Eingaben auf Plausibilität verhindert, dass unrealistische Zeiten das Leaderboard verfälschen. Außerdem sollten sich Anmeldetokens vorzeitig sperren lassen. Mit der Foto-Funktion kommt als vierte Empfehlung eine Prüfung öffentlich sichtbarer Bilder hinzu.
 
-Als Nächstes testet das Team die Foto-Funktion von Hand mit zwei Handys und bereitet die Präsentation vor. Danach ist das GPS-Tracking vorgesehen, für das noch ein eigener Entwurf nötig ist. Für diese Schritte sollte das Team Termine bis zur Abgabe festlegen.
+Als Nächstes bereitet das Team die Präsentation vor. Danach ist das GPS-Tracking vorgesehen, für das noch ein eigener Entwurf nötig ist. Für diese Schritte sollte das Team Termine bis zur Abgabe festlegen.
 
 ## Literaturverzeichnis
 

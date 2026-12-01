@@ -410,7 +410,7 @@ Bottom-Bar: 🗺️ Karte · ➕ Aktivität · 🏆 Erfolge · 👤 Profil
 ### 🗺️ Karte
 
 - Eigene Marker in Akzentfarbe, die von Freunden in einer zweiten Farbe, alle anderen in Grau.
-- Tippen öffnet ein Bottom Sheet mit Sportart, Dauer, kcal, Datum, Beschreibung und Benutzername, bei Freunden mit „👥 Freund“. Hat die Aktivität ein Foto, zeigt das Bottom Sheet es in voller Breite.
+- Tippen öffnet ein Bottom Sheet mit Sportart, Dauer, kcal, Datum, Beschreibung und Benutzername, bei Freunden mit „👥 Freund“. Hat die Aktivität ein Foto, zeigt das Bottom Sheet es unbeschnitten in einem Rahmen 4:3 über die volle Breite.
 - Die Karte startet über der letzten eigenen Aktivität, sonst über Deutschland.
 - Der Knopf „📍 Mein Standort“ fragt erst beim Antippen nach der Standortberechtigung.
 
@@ -458,7 +458,7 @@ Kopf mit Benutzername und den Zahlen dieser Woche, darunter vier Einträge:
 
 - **Freunde:** Anfragen senden, annehmen und ablehnen, Freundschaften beenden. Bei offenen Anfragen steht ihre Zahl unter dem Eintrag.
 - **Statistik:** die Zahlen der laufenden Woche als Text, dazu drei Säulendiagramme mit Vico (Minuten pro Woche, Aktivitäten je Sportart, kcal pro Monat)
-- **Verlauf:** Liste mit Filtern (Sportart-Auswahl mit „Alle Sportarten“, Zeitraum), Aktivitäten mit Foto haben links ein kleines quadratisches Vorschaubild. Tippen öffnet die Details mit dem Foto in voller Breite. Dort gibt es „Foto hinzufügen“, mit Foto „Foto ändern“ und „Foto entfernen“ (Rückfrage „Foto entfernen?“ mit „Entfernen“ und „Abbrechen“), außerdem Löschen mit Rückfrage. Wartet noch ein Foto auf das Hochladen, steht dort zusätzlich „Foto erneut hochladen“. Das wartende Foto zeigen die Details nicht an. Ein neues Foto ersetzt es, „Foto entfernen“ betrifft nur das Foto auf dem Server. Löschen der Aktivität auf demselben Handy löscht auch das wartende Foto, wenn man in den Details die Antwort des Servers abwartet.
+- **Verlauf:** Liste mit Filtern (Sportart-Auswahl mit „Alle Sportarten“, Zeitraum), Aktivitäten mit Foto haben links ein kleines quadratisches Vorschaubild. Tippen öffnet die Details mit dem Foto, unbeschnitten in einem Rahmen 4:3 über die volle Breite. Dort gibt es „Foto hinzufügen“, mit Foto „Foto ändern“ und „Foto entfernen“ (Rückfrage „Foto entfernen?“ mit „Entfernen“ und „Abbrechen“), außerdem Löschen mit Rückfrage. Wartet noch ein Foto auf das Hochladen, steht dort zusätzlich „Foto erneut hochladen“. Das wartende Foto zeigen die Details nicht an. Ein neues Foto ersetzt es, „Foto entfernen“ betrifft nur das Foto auf dem Server. Löschen der Aktivität auf demselben Handy löscht auch das wartende Foto, wenn man in den Details die Antwort des Servers abwartet.
 - **Einstellungen:** Gewicht, Wochenziel, Passwort ändern, Logout, Konto löschen (mit Rückfrage)
 
 ### Fotos

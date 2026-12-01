@@ -18,9 +18,8 @@ Abzugeben sind die laufende App, eine Projektdokumentation und eine Präsentatio
 
 ## Stand in Kürze
 
-- **Fertig und auf zwei Handys getestet:** das MVP aus Konten, Aktivitäten, Timer und Karte, Erfolgen, Statistik und Betrieb in der Cloud, dazu die Erweiterung Freunde.
-- **Danach dazugekommen:** Sportart-Auswahl mit Live-Suche, 25 Sportarten, Health-Check mit laufendem Commit, Tests der Wochengrenzen, App-Farben aus dem Logo.
-- **Gebaut, noch nicht auf den Handys getestet:** Fotos zu Aktivitäten (M8).
+- **Fertig und auf zwei Handys getestet:** das MVP aus Konten, Aktivitäten, Timer und Karte, Erfolgen, Statistik und Betrieb in der Cloud, dazu die Erweiterungen Freunde und Fotos.
+- **Zwischen Freunden und Fotos dazugekommen:** Sportart-Auswahl mit Live-Suche, 25 Sportarten, Health-Check mit laufendem Commit, Tests der Wochengrenzen, App-Farben aus dem Logo.
 - **Begonnen:** die Projektdokumentation für die Berufsschule.
 - **Tests:** 140 im Backend und 152 in der App, alle grün.
 
@@ -72,19 +71,13 @@ Die Pläne liegen unter `docs/superpowers/plans/`, die Entwürfe unter `docs/sup
 | Fotos: in der Datenbank statt im Ordner, höchstens 512 Pixel und 200 KB, ein Foto pro Aktivität. | Render löscht Dateien bei jedem Neustart. Neon hat 1 GB, das reicht für über 5.000 Fotos. |
 | Fotos lädt Coil über den OkHttp-Client der App mit eigener Warteschlange, die Adresse endet auf `?v=` mit der `photoVersion`. | Das Login geht mit. Der Client hängt das Token an jede Anfrage und meldet bei jedem 401 ab, deshalb lädt Coil nur Adressen des eigenen Servers. Coil prüft gespeicherte Bilder nie neu, deshalb bekommt jedes neue Foto eine neue Adresse. Abmelden leert den Bildzwischenspeicher. |
 | Ein Foto, das nach dem Anlegen der Aktivität nicht hochgeladen werden konnte, wartet auf „Foto erneut hochladen“: nach Netz- und Serverfehlern und nach einem abgebrochenen Hochladen, nicht nach einer Ablehnung durch den Server. Abmelden löscht es. | Ein Foto aus der Kamera liegt sonst nirgends. Lehnt der Server ein Foto ab, hilft ein neuer Versuch nicht. |
+| Fotos behalten ihr Seitenverhältnis. Details, Karte und Formular zeigen das ganze Foto im Rahmen 4:3, nur das Vorschaubild im Verlauf ist quadratisch beschnitten. | Vom Foto geht nichts verloren. Am 01.12. bestätigt, nachdem ein Foto im Format von etwa 16:9 im Test nicht quadratisch wurde. |
+| Unter Android 8.0 und 8.1 liest die App Fotos über `BitmapFactory` und dreht sie selbst nach der EXIF-Angabe. Diesen Weg hat niemand auf einem Gerät geprüft. | Diese rund neun Jahre alten Versionen hält das Team für kaum noch verbreitet, ein eigener Test lohnt den Aufwand nicht (Entscheidung vom 01.12.). |
 | Arbeitsweise: Entwurf, Plan, Umsetzung mit Tests zuerst, ein Commit pro Aufgabe, alles direkt auf `master`. Gepusht wird von Hand. | Kleine, nachvollziehbare Schritte. Jeder Push mit Änderungen unter `backend/` löst einen Deploy aus, das soll bewusst geschehen. |
 
 ## Offene Punkte
 
 - **Projektdokumentation:** Markdown unter `docs/projektdoku/`. Kapitel 1 bis 7 sind geschrieben, gegen die Quellen geprüft und auf rund 5.000 Wörter gekürzt; Projekttagebuch und Vorgaben der Berufsschule Lauingen liegen daneben. Offen sind die Platzhalter in eckigen Klammern (Lehrkraft, Termine, Screenshots, Kosten, Arbeitsstunden, Gründe für einige Technikentscheidungen, Testprotokoll), die Klärung mit der Lehrkraft, wie der KI-Einsatz anzugeben ist, und die Übertragung nach Word und PDF mit den Diagrammen als Bilder.
-- **Fotos:** gebaut und automatisch getestet. App und Backend sind bis `6eac7cd` gepusht, Render führt das Backend mit Fotos aus. Die Commits danach ändern nichts unter `backend/`, deshalb nennt `/api/health` auch nach dem nächsten Push weiter `095ff45`. Nach dem Push den Abschnitt „8. Fotos“ der Testcheckliste mit zwei Handys durchgehen. Danach einmal von Hand prüfen und im Projekttagebuch festhalten, was weder Tests noch Testcheckliste abdecken:
-  - Bricht das Hochladen in den Details ab, weil man bei schlafendem Server „← Zurück“ tippt oder die App im Hintergrund mit `adb shell am kill de.touchgrass` beendet, lädt danach „Foto erneut hochladen“ das Foto hoch.
-  - Nach „Abmelden“ und Wegwischen aus den letzten Apps startet die App ohne Absturz mit „Anmelden“.
-  - Ein wartendes Foto liegt im Device Explorer von Android Studio unter `/data/data/de.touchgrass/no_backup/photos/pending/{id}.jpg`, nach dem Abmelden fehlen `no_backup/photos` und `cache/camera`.
-  - Bei `kaputt.jpg` zeigt Logcat unter dem Tag `TouchGrass` „Foto nicht lesbar“ mit Ursache.
-  - Kamerafotos mit HDR oder Ultra HDR (ab Android 14) und Fotos in Display-P3 werden angenommen und haben auf beiden Handys normale Farben.
-  - „Foto erneut hochladen“, „Foto ändern“ und „Foto entfernen“ sind auf dem schmalsten Handy ohne abgeschnittenen Text lesbar.
-  - Unter Android 8 (API 26) steht ein Hochformat-Foto aus der Galerie aufrecht.
 - **Farben:** gebaut und gepusht, auf dem Handy noch nicht angesehen.
 - **Wochenziel-Bonus:** Wird die Aktivität gelöscht, die den Bonus bekommen hat, ist der Bonus dieser Woche meist weg. Noch offen, ob das so bleiben soll.
 - **GPS-Tracking:** drittes Stretch Goal nach Freunden und Fotos, braucht einen eigenen Entwurf.
@@ -92,10 +85,9 @@ Die Pläne liegen unter `docs/superpowers/plans/`, die Entwürfe unter `docs/sup
 
 ## Nächste Schritte
 
-1. Die Commits seit dem 30.11. pushen (nur Doku, Tests und ein Kommentar, Render baut dafür nicht neu), beide Handys aktualisieren, den Abschnitt „8. Fotos“ der Testcheckliste und die Prüfungen von Hand unter „Offene Punkte“ durchgehen.
-2. Platzhalter der Projektdokumentation füllen, mit der Lehrkraft den KI-Einsatz klären und die Doku nach Word und PDF übertragen.
-3. Präsentation vorbereiten.
-4. Danach GPS-Tracking entwerfen.
+1. Platzhalter der Projektdokumentation füllen, mit der Lehrkraft den KI-Einsatz klären und die Doku nach Word und PDF übertragen.
+2. Präsentation vorbereiten.
+3. Danach GPS-Tracking entwerfen.
 
 ## Relevante Dateien
 
