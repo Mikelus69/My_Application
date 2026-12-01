@@ -47,3 +47,6 @@ data class CreateActivityResponse(
     val pointsBreakdown: PointsBreakdown,
     val newAchievements: List<AchievementDto>,
 )
+
+@Serializable
+data class RouteDto(val segments: List<List<List<Double>>>)

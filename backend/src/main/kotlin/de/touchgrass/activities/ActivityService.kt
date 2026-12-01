@@ -96,6 +96,10 @@ class ActivityService(
         activities.findVisiblePhoto(id, userId, friendships.friendIds(userId))
             ?: throw ApiException(HttpStatusCode.NotFound, "NOT_FOUND", "Foto nicht gefunden.")
 
+    fun route(userId: Long, id: Long): RouteDto =
+        activities.findVisibleRoute(id, userId, friendships.friendIds(userId))?.let(::RouteDto)
+            ?: throw ApiException(HttpStatusCode.NotFound, "NOT_FOUND", "Strecke nicht gefunden.")
+
     fun delete(userId: Long, id: Long) {
         ownActivity(userId, id)
         activities.delete(id)

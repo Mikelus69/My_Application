@@ -190,7 +190,15 @@ class ActivityRepository(private val database: Database) {
             ?.let { it[ActivityPhotosTable.image] }
     }
 
-    // Die einzige Stelle, die festlegt, wer welche Aktivität sieht. Karte, Details und Fotos nutzen diese Bedingung.
+    fun findVisibleRoute(id: Long, viewerId: Long, friendIds: Set<Long>): List<List<List<Double>>>? = transaction(database) {
+        ActivitiesTable.join(ActivityRoutesTable, JoinType.INNER, ActivitiesTable.id, ActivityRoutesTable.activityId)
+            .select(ActivityRoutesTable.segments)
+            .where { (ActivitiesTable.id eq id) and visibleTo(viewerId, friendIds) }
+            .singleOrNull()
+            ?.let { routeJson.decodeFromString<List<List<List<Double>>>>(it[ActivityRoutesTable.segments]) }
+    }
+
+    // Die einzige Stelle, die festlegt, wer welche Aktivität sieht. Karte, Details, Fotos und Strecken nutzen diese Bedingung.
     private fun visibleTo(viewerId: Long, friendIds: Set<Long>): Op<Boolean> =
         (ActivitiesTable.userId eq viewerId) or
             (ActivitiesTable.visibility eq Visibility.PUBLIC) or

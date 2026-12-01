@@ -9,6 +9,12 @@ data class WeekSummaryDto(val activities: Int, val minutes: Int, val kcal: Int)
 data class WeekMinutesDto(val weekStart: String, val minutes: Int)
 
 @Serializable
+data class WeekMetersDto(val weekStart: String, val meters: Int)
+
+@Serializable
+data class WeekStepsDto(val weekStart: String, val steps: Int)
+
+@Serializable
 data class SportCountDto(val sportCode: String, val count: Int)
 
 @Serializable
@@ -20,4 +26,6 @@ data class StatsDto(
     val minutesPerWeek: List<WeekMinutesDto>,
     val activitiesPerSport: List<SportCountDto>,
     val kcalPerMonth: List<MonthKcalDto>,
+    val metersPerWeek: List<WeekMetersDto>,
+    val stepsPerWeek: List<WeekStepsDto>,
 )

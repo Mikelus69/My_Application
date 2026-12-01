@@ -57,6 +57,9 @@ fun Route.activityRoutes(service: ActivityService) {
                     call.respond(HttpStatusCode.NoContent)
                 }
             }
+            get("/{id}/route") {
+                call.respond(service.route(call.userId(), call.activityId("Strecke nicht gefunden.")))
+            }
         }
         get("/map/activities") {
             call.respond(service.map(call.userId()))
