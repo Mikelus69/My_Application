@@ -50,6 +50,8 @@ fun activity(
     visibility: Visibility = Visibility.PRIVATE,
     latitude: Double? = null,
     longitude: Double? = null,
+    route: List<List<List<Double>>>? = null,
+    steps: Int? = null,
 ) = CreateActivityRequest(
     sportCode = sportCode,
     startedAt = startedAt,
@@ -57,6 +59,8 @@ fun activity(
     latitude = latitude,
     longitude = longitude,
     visibility = visibility,
+    route = route,
+    steps = steps,
 )
 
 suspend fun HttpClient.createActivity(token: String, request: CreateActivityRequest = activity()): CreateActivityResponse =

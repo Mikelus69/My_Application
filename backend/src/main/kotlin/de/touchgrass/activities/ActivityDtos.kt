@@ -16,6 +16,8 @@ data class CreateActivityRequest(
     val longitude: Double? = null,
     val description: String? = null,
     val visibility: Visibility = Visibility.PRIVATE,
+    val route: List<List<List<Double>>>? = null,
+    val steps: Int? = null,
 )
 
 @Serializable
@@ -34,6 +36,9 @@ data class ActivityDto(
     val description: String? = null,
     val visibility: Visibility,
     val photoVersion: Long? = null,
+    val distanceM: Int? = null,
+    val steps: Int? = null,
+    val hasRoute: Boolean = false,
 )
 
 @Serializable

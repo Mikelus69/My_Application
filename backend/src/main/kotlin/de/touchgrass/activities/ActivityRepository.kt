@@ -2,6 +2,7 @@ package de.touchgrass.activities
 
 import de.touchgrass.logic.TimeRange
 import de.touchgrass.users.UsersTable
+import kotlinx.serialization.json.Json
 import org.jetbrains.exposed.v1.core.JoinType
 import org.jetbrains.exposed.v1.core.Op
 import org.jetbrains.exposed.v1.core.ResultRow
@@ -20,6 +21,7 @@ import org.jetbrains.exposed.v1.core.or
 import org.jetbrains.exposed.v1.javatime.timestampWithTimeZone
 import org.jetbrains.exposed.v1.jdbc.Database
 import org.jetbrains.exposed.v1.jdbc.deleteWhere
+import org.jetbrains.exposed.v1.jdbc.insert
 import org.jetbrains.exposed.v1.jdbc.insertAndGetId
 import org.jetbrains.exposed.v1.jdbc.select
 import org.jetbrains.exposed.v1.jdbc.selectAll
@@ -42,11 +44,19 @@ object ActivitiesTable : LongIdTable("activities") {
     val description = varchar("description", 500).nullable()
     val visibility = enumerationByName<Visibility>("visibility", 10).default(Visibility.PRIVATE)
     val photoVersion = long("photo_version").nullable()
+    val distanceM = integer("distance_m").nullable()
+    val steps = integer("steps").nullable()
 }
 
 object ActivityPhotosTable : Table("activity_photos") {
     val activityId = long("activity_id")
     val image = binary("image")
+    override val primaryKey = PrimaryKey(activityId)
+}
+
+object ActivityRoutesTable : Table("activity_routes") {
+    val activityId = long("activity_id")
+    val segments = text("segments")
     override val primaryKey = PrimaryKey(activityId)
 }
 
@@ -62,6 +72,9 @@ data class NewActivity(
     val longitude: Double?,
     val description: String?,
     val visibility: Visibility,
+    val distanceM: Int?,
+    val steps: Int?,
+    val route: List<List<List<Double>>>?,
 )
 
 data class ActivityRecord(
@@ -79,14 +92,17 @@ data class ActivityRecord(
     val description: String?,
     val visibility: Visibility,
     val photoVersion: Long?,
+    val distanceM: Int?,
+    val steps: Int?,
 )
 
 class ActivityRepository(private val database: Database) {
     private val withUser = ActivitiesTable.join(UsersTable, JoinType.INNER, ActivitiesTable.userId, UsersTable.id)
     private val photoVersions = Sequence("photo_versions")
+    private val routeJson = Json
 
     fun insert(activity: NewActivity): Long = transaction(database) {
-        ActivitiesTable.insertAndGetId {
+        val newId = ActivitiesTable.insertAndGetId {
             it[userId] = activity.userId
             it[sportCode] = activity.sportCode
             it[startedAt] = activity.startedAt
@@ -98,7 +114,16 @@ class ActivityRepository(private val database: Database) {
             it[longitude] = activity.longitude
             it[description] = activity.description
             it[visibility] = activity.visibility
+            it[distanceM] = activity.distanceM
+            it[steps] = activity.steps
         }.value
+        activity.route?.let { route ->
+            ActivityRoutesTable.insert {
+                it[ActivityRoutesTable.activityId] = newId
+                it[ActivityRoutesTable.segments] = routeJson.encodeToString(route)
+            }
+        }
+        newId
     }
 
     fun findById(id: Long): ActivityRecord? = transaction(database) {
@@ -186,5 +211,7 @@ class ActivityRepository(private val database: Database) {
         description = this[ActivitiesTable.description],
         visibility = this[ActivitiesTable.visibility],
         photoVersion = this[ActivitiesTable.photoVersion],
+        distanceM = this[ActivitiesTable.distanceM],
+        steps = this[ActivitiesTable.steps],
     )
 }

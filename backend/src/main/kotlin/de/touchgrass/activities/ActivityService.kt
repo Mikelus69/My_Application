@@ -5,6 +5,7 @@ import de.touchgrass.friends.FriendshipRepository
 import de.touchgrass.logic.BerlinTime
 import de.touchgrass.logic.Calories
 import de.touchgrass.logic.Points
+import de.touchgrass.logic.RouteDistance
 import de.touchgrass.logic.WeekTotals
 import de.touchgrass.logic.WeeklyGoal
 import de.touchgrass.plugins.ApiException
@@ -31,6 +32,10 @@ class ActivityService(
         ActivityValidation.location(request.latitude, request.longitude)
         val description = request.description?.trim()?.takeIf { it.isNotEmpty() }
         ActivityValidation.description(description)
+        // Ob die Sportart Strecke oder Schritte aufzeichnet, entscheidet die App beim Start. So bleibt eine spätere Änderung der Zuordnung für ältere Apps unschädlich.
+        ActivityValidation.route(request.route)
+        ActivityValidation.steps(request.steps)
+        val distanceM = request.route?.let(RouteDistance::meters)
 
         val kcal = Calories.estimate(sport.met, user.weightKg, request.durationMin)
         val week = activities.inRange(userId, BerlinTime.weekOf(startedAt))
@@ -57,6 +62,9 @@ class ActivityService(
                 longitude = request.longitude,
                 description = description,
                 visibility = request.visibility,
+                distanceM = distanceM,
+                steps = request.steps,
+                route = request.route,
             )
         )
         return CreateActivityResponse(activities.findById(id)!!.toDto(viewerId = userId), breakdown, achievements.unlockNew(userId))
@@ -129,5 +137,8 @@ class ActivityService(
         description = description,
         visibility = visibility,
         photoVersion = photoVersion,
+        distanceM = distanceM,
+        steps = steps,
+        hasRoute = distanceM != null,
     )
 }
