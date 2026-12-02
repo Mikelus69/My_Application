@@ -50,6 +50,8 @@ API-Prüfung gegen minSdk 26 und die festgelegten Versionen:
 | `Intent.getFlags()`, `Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY` (`0x00100000`, Teil von `@Intent.Flags`) | API 1; laut Javadoc setzt das System das Flag, wenn die Activity aus „Zuletzt verwendet“ startet | `MainActivity.onCreate` |
 | `DisposableEffect(key1) { onDispose { … } }` | Compose Runtime 1.11.2, wie schon in `RouteMap.kt` | `ActivityMap` in `MapScreen.kt` |
 
+- **Nachtrag, Task 5:** Nach der Zusammenführung mit Michaels parallelem Laden (`f3f2a36`, App 205 Tests) fand die Prüfung der Anpassung von Task 11 einen weiteren Wettlauf: In der Pause öffnet „⏹ Stopp“ das Formular erst nach dem Speichern des pausierten Timers, ein Tipp auf „▶ Weiter“ in diesem Augenblick startete die Aufzeichnung neu. Task 5 behebt das in `TimerViewModel`, ohne neue Testmethode (App bleibt bei 205).
+
 ## Ausführungshinweise
 
 - Vor Gradle: `$env:JAVA_HOME = 'C:\Program Files\Android\Android Studio\jbr'`. Backend-Befehle im Ordner `backend`, App-Befehle im Wurzelordner.
@@ -84,11 +86,27 @@ API-Prüfung gegen minSdk 26 und die festgelegten Versionen:
 
 **Interfaces:**
 - Consumes: aus `TestApp.kt` `fun ApplicationTestBuilder.startApp(clock: Clock = Clock.systemUTC()): HttpClient`, `suspend fun HttpClient.register(username: String, …): AuthResponse`, `suspend fun HttpClient.createActivity(token: String, request: CreateActivityRequest = activity()): CreateActivityResponse`, `fun activity(sportCode: String = "RUNNING", startedAt: String = "2026-10-05T09:30:00+02:00", durationMin: Int = 48, …, route: List<List<List<Double>>>? = null, steps: Int? = null)`; in `RouteRoutesTest` `twoSegments` (2.224 m) und `tenKm` (11.119 m); `CreateActivityResponse.newAchievements`, `AchievementDto.code` und `progress`; `ActivityValidation.route(segments)` und in `ActivityValidationTest` `failure { … }`, `point`, `invalid`.
-- Produces: keine Code-Schnittstellen. `Strecke und Schritte schalten Achievements frei` legt zwei Aktivitäten mehr an, erwartet 20 statt 15 km Fortschritt und prüft danach eine auf `Int.MAX_VALUE` Meter gekappte Strecke. `Strecke höchstens 20000 Punkte, Abschnitte ab 2 Punkten, gültige Koordinaten` prüft zusätzlich −90,5 und −180,5. `docs/api.md` beschreibt die Antwort auf einen Body in falscher JSON-Form. Backend bleibt bei 159 (`RouteRoutesTest` 5, `ActivityValidationTest` 7).
+- Produces: keine Code-Schnittstellen. `Strecke und Schritte schalten Achievements frei` liest den Fortschritt wie bisher nach drei Aktivitäten (15 km, 13.120 Schritte), legt dann zwei Aktivitäten mehr an, liest ihn noch einmal (20 km) und prüft danach eine auf `Int.MAX_VALUE` Meter gekappte Strecke. Gelesen wird über die neue private Hilfsfunktion `HttpClient.achievementProgress(token)` in `RouteRoutesTest`. `Strecke höchstens 20000 Punkte, Abschnitte ab 2 Punkten, gültige Koordinaten` prüft zusätzlich −90,5 und −180,5. `docs/api.md` beschreibt die Antwort auf einen Body in falscher JSON-Form. Backend bleibt bei 159 (`RouteRoutesTest` 5, `ActivityValidationTest` 7).
 
 Ids: B11 (m9-d), L4-1 (m9-b), L4-4, L1-3.
 
 - [ ] **Step 1: Distanz-Achievements – erst summieren, dann abrunden, ohne Überlauf**
+
+In `backend/src/test/kotlin/de/touchgrass/RouteRoutesTest.kt` ersetze:
+
+Alt:
+```kotlin
+    private suspend fun HttpClient.postActivity(token: String, request: CreateActivityRequest): HttpResponse =
+        post("/api/activities") { bearerAuth(token); jsonBody(request) }
+```
+Neu:
+```kotlin
+    private suspend fun HttpClient.postActivity(token: String, request: CreateActivityRequest): HttpResponse =
+        post("/api/activities") { bearerAuth(token); jsonBody(request) }
+
+    private suspend fun HttpClient.achievementProgress(token: String): Map<String, Int> =
+        get("/api/achievements") { bearerAuth(token) }.body<List<AchievementDto>>().associate { it.code to it.progress }
+```
 
 In `backend/src/test/kotlin/de/touchgrass/RouteRoutesTest.kt` ersetze:
 
@@ -105,22 +123,32 @@ Alt:
 Neu:
 ```kotlin
         client.createActivity(token, activity(sportCode = "YOGA", route = twoSegments))
+        val progress = client.achievementProgress(token)
         repeat(2) { client.createActivity(token, activity(route = twoSegments)) }
-        val progress = client.get("/api/achievements") { bearerAuth(token) }.body<List<AchievementDto>>().associate { it.code to it.progress }
+        val laterProgress = client.achievementProgress(token)
         val poles = listOf(List(109) { if (it % 2 == 0) listOf(0.0, 0.0) else listOf(0.0, 180.0) })
         val capped = client.createActivity(token, activity(route = poles))
 
         assertEquals(listOf("FIRST_ACTIVITY", "DISTANCE_10", "STEPS_10000"), first.newAchievements.map { it.code })
-        assertEquals(20, progress["DISTANCE_100"])
+        assertEquals(15, progress["DISTANCE_100"])
         assertEquals(13_120, progress["STEPS_100000"])
+        assertEquals(20, laterProgress["DISTANCE_100"])
         assertEquals(listOf("DISTANCE_100"), capped.newAchievements.map { it.code })
     }
 ```
 Zu den Zahlen:
-- Die zwei neuen Aktivitäten haben eine Strecke, aber keine Schritte. Zusammen sind es 11.119 + 4 × 2.224 = 20.015 m, also 20 km. Würde jede Aktivität einzeln abgerundet, wären es 11 + 4 × 2 = 19.
+- Nach den drei bisherigen Aktivitäten (`tenKm` mit 10.000 Schritten, `twoSegments` mit 3.120 Schritten, Yoga mit `twoSegments` ohne Schritte) sind es 11.119 + 2 × 2.224 = 15.567 m, abgerundet 15 km, kaufmännisch gerundet wären es 16. `STEPS_100000` steht bei 10.000 + 3.120 = 13.120.
+- Die zwei neuen Aktivitäten haben eine Strecke, aber keine Schritte. Zusammen sind es dann 11.119 + 4 × 2.224 = 20.015 m, also 20 km. Würde jede Aktivität einzeln abgerundet, wären es 11 + 4 × 2 = 19. Kaufmännisch gerundet wären es ebenfalls 20, deshalb bleibt die Prüfung auf 15 nach drei Aktivitäten.
 - Die 109 Punkte von `poles` wechseln zwischen [0, 0] und [0, 180]; jeder der 108 Schritte ist ein halber Erdumfang (rund 20.015 km). `RouteDistance` kappt die Distanz auf `Int.MAX_VALUE` = 2.147.483.647 m, wie in `RouteDistanceTest`. Zusammen mit den 20.015 m läuft eine Meter-Summe als `Int` über und wird negativ, dann käme `DISTANCE_100` nicht.
-- `capped` entsteht erst nach dem Lesen von `progress`, sonst stünde dort die Schwelle 100. Außer `DISTANCE_100` schaltet `capped` nichts frei: `KCAL_1000` ist schon frei (448 kcal je Lauf), für `RUNNER_10` fehlen Läufe, für `MINUTES_500` Minuten (6 × 48), und alle Aktivitäten liegen am selben Tag.
-- `STEPS_100000` bleibt bei 13.120.
+- `capped` entsteht erst nach beiden Lesevorgängen, sonst stünde dort die Schwelle 100. Außer `DISTANCE_100` schaltet `capped` nichts frei: `KCAL_1000` ist schon frei (448 kcal je Lauf), für `RUNNER_10` fehlen Läufe, für `MINUTES_500` Minuten (6 × 48), und alle Aktivitäten liegen am selben Tag.
+- Die Hilfsfunktion `achievementProgress` liest `GET /api/achievements` wie die Hilfsfunktionen in `FriendRoutesTest`, `PhotoRoutesTest` und `RouteAccessTest`, damit die lange Lesezeile nicht doppelt im Test steht.
+
+**Nachtrag nach der Umsetzung:** Der Code oben ist der umgesetzte Stand (`1a520d7`). Die erste Fassung dieses Steps las den Fortschritt nur einmal, nach fünf Aktivitäten, und erwartete dort 20 statt 15. Weil 20.015 m abgerundet und kaufmännisch gerundet beide 20 km ergeben, wäre ein Runden statt Abrunden dann grün geblieben; die Prüfung auf 15 bei 15.567 m war weggefallen. Nach der Prüfung von Task 1 entschied der Controller, den Fortschritt zweimal zu lesen. Belegt sind dazu drei Gegenproben in `AchievementService.statsFor` (Zeile `distanceKm = …`), jede einzeln mit `RouteRoutesTest`, rot war jeweils nur `Strecke und Schritte schalten Achievements frei`, danach `git checkout --` auf `AchievementService.kt`:
+- (a) kaufmännisch runden, `distanceKm = ((all.sumOf { (it.distanceM ?: 0).toLong() } + 500) / 1000).coerceAtMost(Int.MAX_VALUE.toLong()).toInt(),`: `expected: <15> but was: <16>` an der Prüfung von `progress`,
+- (b) je Aktivität abrunden (Fehler 1 in Step 3): `expected: <20> but was: <19>` an der Prüfung von `laterProgress`, die Prüfung auf 15 hält (11 + 2 + 2),
+- (c) Summe als `Int` (Fehler 3 in Step 5): `expected: <[DISTANCE_100]> but was: <[]>` an der Prüfung von `capped`, 15, 13.120 und 20 halten.
+
+Die übrigen vier Tests der Klasse blieben in allen drei Läufen grün. Step 4 und Step 5 gelten unverändert, ihre Fehler sind (b) und (c).
 
 - [ ] **Step 2: Koordinaten unterhalb der Grenzen**
 
@@ -1157,4 +1185,135 @@ In `docs/projektdoku/projekttagebuch.md` diesen Punkt als letzte Zeile ans Ende 
 ```bash
 git add app/src/main/java/de/touchgrass/ui/map/MapViewModel.kt app/src/main/java/de/touchgrass/ui/map/MapScreen.kt app/src/test/java/de/touchgrass/ui/map/MapViewModelTest.kt docs/projektdoku/projekttagebuch.md
 git commit -m "App: Karten-Fenster vergisst die Strecke beim Schließen" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+```
+
+---
+
+### Task 5: App – Weiter direkt nach Stopp startet nichts
+
+Nachtrag nach der Zusammenführung `f3f2a36` (siehe Kopf). In der Pause stehen „▶ Weiter“ und „⏹ Stopp“ nebeneinander. `stop()` beendet den Dienst und pausiert den Zwischenspeicher sofort, öffnet das Formular aber erst, nachdem der pausierte Timer gespeichert ist. Tippt man in dieser Zeit „▶ Weiter“, hebt `resume()` die Pause auf und startet den Dienst: Das Formular geht trotzdem auf, die Aufzeichnung läuft daneben weiter, und die Benachrichtigung bleibt auch nach „Speichern“ oder „Verwerfen“. **Entscheidung des Controllers:** `TimerViewModel` merkt sich ab `stop()` bis `onFormOpened()`, dass gestoppt wird; `resume()` tut in dieser Zeit nichts. Kommt man mit „← Zurück“ aus dem Formular, geht „▶ Weiter“ wie bisher. Die Begründung steht als einziger Kommentar am neuen Feld.
+
+**Files:**
+- Modify: `app/src/main/java/de/touchgrass/ui/record/TimerViewModel.kt`
+- Modify: `app/src/test/java/de/touchgrass/ui/record/TimerViewModelTest.kt`
+- Modify: `docs/projektdoku/projekttagebuch.md`
+
+Testzahl: unverändert, App 205 (nach der Zusammenführung), TimerViewModelTest 11.
+
+- [ ] **Step 1: Prüfung im Test zum Stoppen ergänzen**
+
+In `app/src/test/java/de/touchgrass/ui/record/TimerViewModelTest.kt`, im Test `Stopp beendet den Dienst`, ersetze:
+
+Alt:
+```kotlin
+        assertTrue(File(folder.root, "track.json").exists())
+        assertEquals(now, store.current.value?.pausedSince)
+        assertTrue(viewModel.state.value.openForm)
+    }
+```
+Neu:
+```kotlin
+        assertTrue(File(folder.root, "track.json").exists())
+        assertEquals(now, store.current.value?.pausedSince)
+        assertTrue(viewModel.state.value.openForm)
+
+        viewModel.resume()
+        assertEquals(1, recorder.started.size)
+        assertEquals(true, tracks.track.value?.paused)
+        assertEquals(now, store.current.value?.pausedSince)
+
+        viewModel.onFormOpened()
+        viewModel.resume()
+        assertEquals(2, recorder.started.size)
+        assertEquals(false, tracks.track.value?.paused)
+    }
+```
+Bis `onFormOpened()` bleibt „▶ Weiter“ ohne Wirkung: kein zweiter Start des Dienstes, der Zwischenspeicher bleibt pausiert, der Timer bleibt beim Stopp stehen. Danach (zurück aus dem Formular) setzt „▶ Weiter“ fort.
+
+- [ ] **Step 2: Test ausführen, er muss scheitern**
+
+Run (Wurzelordner): `.\gradlew.bat --no-daemon -q :app:testDebugUnitTest --tests 'de.touchgrass.ui.record.TimerViewModelTest'`
+Expected: FAIL, 11 Tests, 1 failure in `Stopp beendet den Dienst` bei `assertEquals(1, recorder.started.size)`: expected:<1> but was:<2>.
+
+- [ ] **Step 3: Weiter während des Stoppens wirkungslos machen**
+
+In `app/src/main/java/de/touchgrass/ui/record/TimerViewModel.kt` ersetze:
+
+Alt:
+```kotlin
+    val state: StateFlow<TimerUiState> = _state.asStateFlow()
+```
+Neu:
+```kotlin
+    val state: StateFlow<TimerUiState> = _state.asStateFlow()
+
+    // „⏹ Stopp“ öffnet das Formular erst, wenn der pausierte Timer gespeichert ist. Bis dahin steht in der Pause noch „▶ Weiter“ da, und ein Tipp darauf würde die Aufzeichnung neben dem Formular neu starten.
+    private var stopping = false
+```
+
+Alt:
+```kotlin
+    fun resume() {
+        val timer = _state.value.timer?.resume(clock.instant()) ?: return
+```
+Neu:
+```kotlin
+    fun resume() {
+        if (stopping) return
+        val timer = _state.value.timer?.resume(clock.instant()) ?: return
+```
+
+Alt:
+```kotlin
+    fun stop() {
+        val timer = _state.value.timer ?: return
+        recorder.stop()
+```
+Neu:
+```kotlin
+    fun stop() {
+        val timer = _state.value.timer ?: return
+        stopping = true
+        recorder.stop()
+```
+
+Alt:
+```kotlin
+    fun onFormOpened() = _state.update { it.copy(openForm = false) }
+```
+Neu:
+```kotlin
+    fun onFormOpened() {
+        stopping = false
+        _state.update { it.copy(openForm = false) }
+    }
+```
+
+- [ ] **Step 4: Test ausführen**
+
+Run: `.\gradlew.bat --no-daemon -q :app:testDebugUnitTest --tests 'de.touchgrass.ui.record.TimerViewModelTest'`
+Expected: keine Ausgabe, TimerViewModelTest 11 Tests, 0 failures.
+
+- [ ] **Step 5: Alle App-Tests**
+
+Run: `.\gradlew.bat --no-daemon -q :app:testDebugUnitTest`
+Expected: keine Ausgabe, 205 Tests, 0 failures, 0 errors.
+
+- [ ] **Step 6: Build und Lint**
+
+Run: `.\gradlew.bat --no-daemon -q assembleDebug :app:lintDebug`
+Expected: Build erfolgreich, Lint gibt nur „Wrote HTML report …“ aus; letzte Zeile von `app\build\reports\lint-results-debug.txt`: 0 errors, 30 warnings, keine neue Warnung.
+
+- [ ] **Step 7: Projekttagebuch**
+
+In `docs/projektdoku/projekttagebuch.md` als letzte Zeile ans Ende des Abschnitts des Arbeitstags (heute „## 02.12.2026 – M9 Strecke und Schritte“, Regel aus den Ausführungshinweisen, CRLF):
+```markdown
+- **Nachbesserung M9, Weiter direkt nach Stopp:** In der Pause stehen „▶ Weiter“ und „⏹ Stopp“ nebeneinander, und das Formular öffnet sich erst, wenn der pausierte Timer gespeichert ist. Ein Tipp auf „▶ Weiter“ in diesem Augenblick startete die Aufzeichnung neu; sie lief dann neben dem Formular weiter, und die Benachrichtigung blieb auch nach dem Speichern. Jetzt bleibt „▶ Weiter“ ohne Wirkung, bis das Formular offen ist. Der Test zum Stoppen prüft das mit. App 205 Tests.
+```
+
+- [ ] **Step 8: Commit**
+
+```bash
+git add app/src/main/java/de/touchgrass/ui/record/TimerViewModel.kt app/src/test/java/de/touchgrass/ui/record/TimerViewModelTest.kt docs/projektdoku/projekttagebuch.md
+git commit -m "App: Weiter direkt nach Stopp startet keine Aufzeichnung" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 ```
