@@ -48,6 +48,9 @@ class TimerViewModel(
     private val _state = MutableStateFlow(TimerUiState(access = recorder.access()))
     val state: StateFlow<TimerUiState> = _state.asStateFlow()
 
+    // „⏹ Stopp“ öffnet das Formular erst, wenn der pausierte Timer gespeichert ist. Bis dahin steht in der Pause noch „▶ Weiter“ da, und ein Tipp darauf würde die Aufzeichnung neben dem Formular neu starten.
+    private var stopping = false
+
     init {
         loadSports()
         viewModelScope.launch {
@@ -106,6 +109,7 @@ class TimerViewModel(
     }
 
     fun resume() {
+        if (stopping) return
         val timer = _state.value.timer?.resume(clock.instant()) ?: return
         _state.update { it.copy(access = recorder.access()) }
         tracks.update(Track::resume)
@@ -117,6 +121,7 @@ class TimerViewModel(
 
     fun stop() {
         val timer = _state.value.timer ?: return
+        stopping = true
         recorder.stop()
         tracks.update(Track::pause)
         viewModelScope.launch {
@@ -125,7 +130,10 @@ class TimerViewModel(
         }
     }
 
-    fun onFormOpened() = _state.update { it.copy(openForm = false) }
+    fun onFormOpened() {
+        stopping = false
+        _state.update { it.copy(openForm = false) }
+    }
 
     private fun save(timer: TimerState) {
         viewModelScope.launch { timerStore.save(timer) }

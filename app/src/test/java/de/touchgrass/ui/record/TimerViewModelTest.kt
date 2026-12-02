@@ -229,6 +229,16 @@ class TimerViewModelTest {
         assertTrue(File(folder.root, "track.json").exists())
         assertEquals(now, store.current.value?.pausedSince)
         assertTrue(viewModel.state.value.openForm)
+
+        viewModel.resume()
+        assertEquals(1, recorder.started.size)
+        assertEquals(true, tracks.track.value?.paused)
+        assertEquals(now, store.current.value?.pausedSince)
+
+        viewModel.onFormOpened()
+        viewModel.resume()
+        assertEquals(2, recorder.started.size)
+        assertEquals(false, tracks.track.value?.paused)
     }
 
     @Test
