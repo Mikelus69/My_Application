@@ -20,9 +20,9 @@ Abzugeben sind die laufende App, eine Projektdokumentation und eine Präsentatio
 ## Stand in Kürze
 
 - **Fertig und auf zwei Handys getestet:** das MVP aus Konten, Aktivitäten, Timer und Karte, Erfolgen, Statistik und Betrieb in der Cloud, dazu die Erweiterungen Freunde und Fotos.
-- **Gebaut, noch nicht auf den Handys getestet:** Strecke und Schritte (M9), zusammengeführt mit Michaels Änderung vom 01.12.: Screens laden ihre Daten gleichzeitig, die Sportarten einmal pro Start.
+- **Gebaut, erst kurz auf einem Handy getestet:** Strecke und Schritte (M9), zusammengeführt mit Michaels Änderung vom 01.12.: Screens laden ihre Daten gleichzeitig, die Sportarten einmal pro Start.
 - **Zwischen Freunden und Fotos dazugekommen:** Sportart-Auswahl mit Live-Suche, 25 Sportarten, Health-Check mit laufendem Commit, Tests der Wochengrenzen, App-Farben aus dem Logo.
-- **Begonnen:** die Projektdokumentation für die Berufsschule.
+- **Begonnen:** die Projektdokumentation für die Berufsschule und die Präsentation, deren Konzept steht.
 - **Tests:** 159 im Backend und 205 in der App, alle grün.
 
 ## Erledigt
@@ -104,12 +104,13 @@ Die Pläne liegen unter `docs/superpowers/plans/`, die Entwürfe unter `docs/sup
   - Einstellungen des Handys → Apps → TouchGrass → Benachrichtigungen: Der Kanal heißt „Aufzeichnung“, die Benachrichtigung kommt ohne Ton.
   - Hat eines der Handys keinen Schrittzähler, zeigt der Timer bei „🚶 Gehen“ „Dieses Handy hat keinen Schrittzähler.“, und die App fragt nicht nach „Körperliche Aktivität“.
   - Android 10 bis 13: Falls ein solches Handy da ist, „🚶 Gehen“ nur mit „Körperliche Aktivität“ und ohne genauen Standort starten. Die Benachrichtigung erscheint, und die Schritte zählen.
-- **Präsentation:** noch nicht begonnen.
+- **Präsentation:** Das Konzept steht in `docs/projektdoku/praesentation.md`: 20 Minuten, das Team stellt TouchGrass einer Familie oder einem Freundeskreis vor, die Redezeit ist etwa hälftig, die Vorführung läuft live mit zwei Handys, und ein eigener Teil stellt den Einsatz von KI dar. Offen sind die Punkte unter „Vor der Präsentation zu klären“, darunter Michaels Anteil in Doku 4.4, das Format der Folien, die Folien selbst, die Generalprobe und das Video für Plan B.
+- **Branches von Michael:** Auf GitHub liegen zwei Branches vom 24.11. mit je einem Commit, die nicht in `master` sind: `Mic-JoinedTransaction` und `Mic-TabTransition`. Ob sie noch zusammengeführt werden, entscheidet das Team.
 
 ## Nächste Schritte
 
 1. Beide Handys mit der neuen App aktualisieren (das Backend mit M9 läuft seit dem Push vom 02.12.) und den Abschnitt „9. Strecke und Schritte“ der Testcheckliste sowie die Prüfungen von Hand unter „Offene Punkte“ durchgehen.
-2. Präsentation vorbereiten, lieber früh als spät.
+2. Präsentation: das Konzept `docs/projektdoku/praesentation.md` prüfen, das Format der Folien festlegen und die Folien bauen.
 3. Projektdokumentation bis zur Abgabe ausbauen (laut Teams voraussichtlich am 22.01.2027): Platzhalter füllen, mit der Lehrkraft den KI-Einsatz klären, nach Word und PDF übertragen.
 
 ## Relevante Dateien
@@ -128,6 +129,7 @@ Die Pläne liegen unter `docs/superpowers/plans/`, die Entwürfe unter `docs/sup
 | `docs/projektdoku/dokumentation.md` | Projektdokumentation für die Berufsschule, gegliedert nach dem Leitfaden |
 | `docs/projektdoku/vorgaben.md` | Vorgaben der Schule: Termine, Umfang, Aufbau, Zitate, Formatierung, Sprache, Bewertung |
 | `docs/projektdoku/projekttagebuch.md` | Projekttagebuch für die Berufsschul-Doku, ein Eintrag pro Arbeitstag |
+| `docs/projektdoku/praesentation.md` | Konzept der Präsentation: Ablauf, Vorführung, Vorbereitung und Plan B |
 | `README.md` | Starten, Cloud, App auf andere Handys bringen, Datenschutz, Berechtigungen, Bewusste Grenzen |
 | `backend/src/main/kotlin/de/touchgrass/` | Backend: `Application.kt`, `routes/`, je Bereich ein Paket, Rechenregeln in `logic/` |
 | `backend/src/main/resources/db/migration/` | Flyway-Migrationen V1 bis V9 |
