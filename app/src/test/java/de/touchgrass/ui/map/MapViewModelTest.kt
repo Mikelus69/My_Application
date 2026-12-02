@@ -12,6 +12,7 @@ import de.touchgrass.testing.testSports
 import de.touchgrass.ui.UiState
 import kotlinx.coroutines.CompletableDeferred
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Rule
 import org.junit.Test
 import java.io.IOException
@@ -48,8 +49,8 @@ class MapViewModelTest {
     }
 
     @Test
-    fun `Karten-Fenster lädt die Strecke der angetippten Aktivität`() {
-        val loading = mapOf(7L to CompletableDeferred<RouteDto>(), 8L to CompletableDeferred<RouteDto>())
+    fun `Karten-Fenster lädt die Strecke der angetippten Aktivität und vergisst sie beim Schließen`() {
+        val loading = mapOf(7L to CompletableDeferred<RouteDto>(), 8L to CompletableDeferred<RouteDto>(), 9L to CompletableDeferred<RouteDto>())
         val api = object : FakeSportApi() {
             override suspend fun route(id: Long): RouteDto = loading.getValue(id).await()
         }
@@ -60,9 +61,17 @@ class MapViewModelTest {
         val whileLoading = viewModel.route.value
         loading.getValue(7).complete(testRoute)
         loading.getValue(8).complete(RouteDto(emptyList()))
+        val loaded = viewModel.route.value
+        viewModel.clearRoute()
+        val closed = viewModel.route.value
+        viewModel.loadRoute(9)
+        viewModel.clearRoute()
+        loading.getValue(9).complete(testRoute)
 
         assertEquals(SheetRoute(7, UiState.Loading), whileLoading)
-        assertEquals(SheetRoute(7, UiState.Content(testRoute)), viewModel.route.value)
+        assertEquals(SheetRoute(7, UiState.Content(testRoute)), loaded)
+        assertNull(closed)
+        assertNull(viewModel.route.value)
     }
 
     @Test

@@ -43,6 +43,10 @@ class MapViewModel(private val api: SportApi) : ViewModel() {
             if (_route.value?.activityId == activityId) _route.value = SheetRoute(activityId, result)
         }
     }
+
+    fun clearRoute() {
+        _route.value = null
+    }
 }
 
 /** Die Liste kommt neueste zuerst, also steht die letzte eigene Aktivität vorne. */

@@ -15,6 +15,7 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -52,14 +53,14 @@ fun MapScreen(viewModel: MapViewModel) {
             Text(s.message, color = MaterialTheme.colorScheme.error)
             TextButton(onClick = viewModel::refresh) { Text("Erneut versuchen") }
         }
-        is UiState.Content -> ActivityMap(s.data, route, viewModel::loadRoute)
+        is UiState.Content -> ActivityMap(s.data, route, viewModel::loadRoute, viewModel::clearRoute)
     }
 }
 
 private const val NO_MARKERS_HINT = "Noch keine Aktivitäten mit Ort. Wähl beim Speichern einen Ort, dann erscheint hier ein Marker."
 
 @Composable
-private fun ActivityMap(content: MapContent, route: SheetRoute?, onLoadRoute: (Long) -> Unit) {
+private fun ActivityMap(content: MapContent, route: SheetRoute?, onLoadRoute: (Long) -> Unit, onClearRoute: () -> Unit) {
     val cameraState = rememberCameraState(firstPosition = startPosition(content.activities))
     var selected by remember { mutableStateOf<ActivityDto?>(null) }
     var showMyLocation by remember { mutableStateOf(false) }
@@ -101,6 +102,10 @@ private fun ActivityMap(content: MapContent, route: SheetRoute?, onLoadRoute: (L
     }
 
     selected?.let { activity ->
+        // Das Fenster darf nie mit der Strecke einer früheren Öffnung beginnen, sonst entsteht eine MapView, die im nächsten Bild
+        // wieder verschwindet, bevor MapLibre sie freigeben kann. onDispose statt onDismiss, weil das Fenster auch durch den Tipp
+        // auf die Benachrichtigung oder einen Neuaufbau der Activity verschwindet.
+        DisposableEffect(activity.id) { onDispose { onClearRoute() } }
         LaunchedEffect(activity.id) { if (activity.hasRoute) onLoadRoute(activity.id) }
         val sheetRoute = if (activity.hasRoute) route?.takeIf { it.activityId == activity.id }?.route ?: UiState.Loading else null
         ActivitySheet(activity, content.sports, sheetRoute, onDismiss = { selected = null })
