@@ -220,7 +220,7 @@ Die 25 Sportarten in `sport_types` tragen je einen MET-Wert (siehe 2.3). Die Tab
 | Serie | Tage in Folge mit Aktivität bis heute; fehlt heute eine Aktivität, zählt die Serie bis gestern; dazu die längste Serie |
 | Achievements | freigeschaltet, sobald ein Wert (Anzahl, Minuten, kcal, Anzahl je Sportart, längste Serie, Kilometer, Schritte) den Schwellenwert erreicht; bleiben auch nach dem Löschen der auslösenden Aktivität erhalten |
 | Leaderboard | Summe der Punkte oder Minuten in Woche oder Monat, wahlweise nur unter Freunden; gleicher Wert, gleicher Rang (1, 2, 2, 4); die besten 50 und der eigene Rang |
-| Distanz | Summe der Abstände aufeinanderfolgender Punkte auf der Erdkugel ohne die Lücken in Pausen, auf Meter gerundet |
+| Distanz | Summe der Abstände aufeinanderfolgender Punkte auf der Erdkugel ohne die Lücken in Pausen und Unterbrechungen der Aufzeichnung, auf Meter gerundet |
 | Statistik | Zahlen der laufenden Woche, Minuten, Kilometer und Schritte pro Woche über acht Wochen, Aktivitäten je Sportart, kcal pro Monat über sechs Monate |
 
 Tab. 3: Rechenregeln des Backends (Eigendarstellung)
@@ -240,7 +240,7 @@ Beispiel: 45 Minuten Joggen (MET 8,0) ergeben bei 80 kg Körpergewicht 480 kcal,
 | Gewicht | kcal-Schätzung | nur die Person selbst |
 | Aktivitäten mit Ort | Kernfunktion | die Person selbst, bei „Freunde“ ihre Freunde, bei „Öffentlich“ angemeldete Personen |
 | Fotos zu Aktivitäten | Anzeige in Details, Verlauf und Karte | wer die Aktivität sehen darf |
-| Strecken und Schritte | Anzeige in Details, Karte und Statistik, die Distanz auch im Verlauf | wer die Aktivität sehen darf |
+| Strecken und Schritte | Anzeige in Details, Karte und Statistik, die Distanz auch im Verlauf, dazu Achievements | wer die Aktivität sehen darf |
 | Zwischenspeicher der Aufzeichnung | Punkte und Schritte bis zum Speichern | nur die App auf dem Handy |
 | Freundschaften und Anfragen | Freunde-Funktion | die beiden Beteiligten |
 

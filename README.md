@@ -135,7 +135,7 @@ Die Daten hängen eng zusammen: Aktivitäten gehören zu einer Person und einer 
 | Berechtigung | Wozu | Wann fragt die App |
 |---|---|---|
 | Internet (`INTERNET`) | Backend und Kartenbilder | nie, Android erteilt sie bei der Installation |
-| Netzwerk- und WLAN-Status (`ACCESS_NETWORK_STATE`, `ACCESS_WIFI_STATE`) | bringt die Kartenbibliothek MapLibre mit, sie prüft damit, ob eine Verbindung besteht | nie, Android erteilt sie bei der Installation |
+| Netzwerk- und WLAN-Status (`ACCESS_NETWORK_STATE`, `ACCESS_WIFI_STATE`) | bringt die Kartenbibliothek MapLibre mit; über den Netzwerkstatus prüfen MapLibre (Kartenbilder) und Coil (Fotos), ob eine Verbindung besteht, den WLAN-Status nutzt kein Code der App | nie, Android erteilt sie bei der Installation |
 | Standort, genau oder ungefähr (`ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`) | Ort einer Aktivität, eigener Standort auf der Karte, Strecke (nur mit genauem Standort) | beim Antippen von „📍 Mein Standort“ oder „📍 Aktueller Standort“ und beim Start einer Sportart mit Strecke |
 | Körperliche Aktivität (`ACTIVITY_RECOGNITION`) | Schritte zählen | ab Android 10 beim Start einer Sportart mit Schritten, nur wenn das Handy einen Schrittzähler hat |
 | Benachrichtigungen (`POST_NOTIFICATIONS`) | Benachrichtigung „TouchGrass zeichnet auf“ während der Aufzeichnung | ab Android 13 beim Start einer Sportart mit Strecke oder Schritten |

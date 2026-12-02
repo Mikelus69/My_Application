@@ -192,7 +192,7 @@ activity_photos
 
 activity_routes
 ├─ activity_id  PK, FK → activities ON DELETE CASCADE
-└─ segments     TEXT  (JSON [[[lat, lon], …], …], ein Abschnitt je Stück zwischen Pausen)
+└─ segments     TEXT  (JSON [[[lat, lon], …], …], ein neuer Abschnitt nach jeder Pause und nach jedem Neustart der Aufzeichnung)
 ```
 
 ### Startdaten
@@ -374,7 +374,7 @@ Basis-Pfad `/api`, JSON. Außer `/auth/*` brauchen alle Aufrufe `Authorization: 
 
 Jede Aktivität enthält `photoVersion`, solange sie ein Foto hat. Das Foto geht als Body mit `Content-Type: image/jpeg`. Das Backend prüft zuerst die Größe anhand von `Content-Length` und beim Lesen, dann die JPEG-Kennung am Anfang und am Ende, und liest Breite und Höhe nur aus dem Kopf des JPEGs, ohne das Bild zu entpacken. `GET` antwortet mit `Cache-Control: private, max-age=31536000, immutable`, `v` dient nur dem Zwischenspeicher der App. Ein Foto, das man nicht sehen darf, ergibt 404, nie 401.
 
-`route` ist eine Liste von Abschnitten, jeder Abschnitt eine Liste von Punkten `[Breite, Länge]`. Abschnitte entstehen durch Pausen und werden nicht verbunden. Verletzt eine Strecke oder die Zahl der Schritte die Prüfregeln, antwortet das Backend mit 400 `VALIDATION_ERROR` und `field` `route` bzw. `steps`; hat der Body nicht die erwartete JSON-Form, etwa `NaN` als Koordinate oder Schritte mit Nachkommastellen, wie bei allen Feldern mit 400 „Ungültige Anfrage.“ ohne `field`. Jede Aktivität enthält `hasRoute`, mit Strecke dazu `distanceM`, mit Schritten `steps`. Die Punkte liefert nur `GET /activities/{id}/route`, die App ruft es nur in den Details und im Fenster der Karte auf. Gibt es die Aktivität nicht, darf man sie nicht sehen, hat sie keine Strecke oder ist die Id keine Zahl, antwortet das Backend mit 404 „Strecke nicht gefunden.“, nie mit 401. `GET /stats` liefert dazu Meter und Schritte pro Woche für dieselben 8 Wochen wie die Minuten.
+`route` ist eine Liste von Abschnitten, jeder Abschnitt eine Liste von Punkten `[Breite, Länge]`. Abschnitte entstehen durch Pausen und durch einen Neustart der Aufzeichnung, nachdem Android sie beendet hat, und werden nicht verbunden. Verletzt eine Strecke oder die Zahl der Schritte die Prüfregeln, antwortet das Backend mit 400 `VALIDATION_ERROR` und `field` `route` bzw. `steps`; hat der Body nicht die erwartete JSON-Form, etwa `NaN` als Koordinate oder Schritte mit Nachkommastellen, wie bei allen Feldern mit 400 „Ungültige Anfrage.“ ohne `field`. Jede Aktivität enthält `hasRoute`, mit Strecke dazu `distanceM`, mit Schritten `steps`. Die Punkte liefert nur `GET /activities/{id}/route`, die App ruft es nur in den Details und im Fenster der Karte auf. Gibt es die Aktivität nicht, darf man sie nicht sehen, hat sie keine Strecke oder ist die Id keine Zahl, antwortet das Backend mit 404 „Strecke nicht gefunden.“, nie mit 401. `GET /stats` liefert dazu Meter und Schritte pro Woche für dieselben 8 Wochen wie die Minuten.
 
 ### Erfolge und Auswertung
 
@@ -549,7 +549,7 @@ de.touchgrass
 | Berechtigung | Zweck | Anfrage |
 |---|---|---|
 | `INTERNET` | Backend und Kartenbilder | bei der Installation |
-| `ACCESS_NETWORK_STATE`, `ACCESS_WIFI_STATE` | von MapLibre, Verbindungsstatus für die Kartenbilder | bei der Installation |
+| `ACCESS_NETWORK_STATE`, `ACCESS_WIFI_STATE` | von MapLibre; den Netzwerkstatus nutzen MapLibre für die Kartenbilder und Coil für die Fotos, den WLAN-Status nutzt kein Code | bei der Installation |
 | `ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION` | Ort einer Aktivität, eigener Standort auf der Karte, Strecke (nur mit genauem Standort) | zur Laufzeit in einer Anfrage, erst beim Antippen von „📍 Mein Standort“ oder „📍 Aktueller Standort“ oder beim Start einer Sportart mit Strecke |
 | `ACTIVITY_RECOGNITION` („Körperliche Aktivität“) | Schrittzähler | zur Laufzeit ab Android 10, beim Start einer Sportart mit Schritten und nur, wenn das Handy einen Schrittzähler hat |
 | `POST_NOTIFICATIONS` | Benachrichtigung „TouchGrass zeichnet auf“ | zur Laufzeit ab Android 13, beim Start einer Sportart mit Strecke oder Schritten |
