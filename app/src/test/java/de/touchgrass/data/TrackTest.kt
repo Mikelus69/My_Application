@@ -13,8 +13,8 @@ class TrackTest {
     @Test
     fun `ungenaue Punkte und Punkte unter 5 Metern Abstand fallen weg`() {
         val track = walking.resume()
-            .withLocation(48.0, 11.0, 25f)
-            .withLocation(48.1, 11.0, 25.5f)
+            .withLocation(48.0, 11.0, 10f)
+            .withLocation(48.1, 11.0, 10.5f)
             .withLocation(48.00003, 11.0, 5f)
             .withLocation(48.00006, 11.0, 5f)
             .withLocation(48.0001, 11.0, 5f)

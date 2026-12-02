@@ -7,7 +7,7 @@ import kotlin.math.pow
 import kotlin.math.sin
 import kotlin.math.sqrt
 
-private const val MAX_ACCURACY_M = 25f
+private const val MAX_ACCURACY_M = 10f
 private const val MIN_DISTANCE_M = 5.0
 private const val MAX_POINTS = 20_000
 private const val MAX_STEPS = 300_000
