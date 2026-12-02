@@ -34,6 +34,7 @@ import de.touchgrass.data.dto.WeekSummaryDto
 import de.touchgrass.recording.Recorder
 import de.touchgrass.recording.RecordingAccess
 import de.touchgrass.ui.photo.PhotoPreparer
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -110,6 +111,22 @@ class FakeRecorder(
     override fun access(): RecordingAccess = granted
     override fun start(timer: TimerState) { started += timer }
     override fun stop() { stops++ }
+}
+
+/** Hält die Antworten der Fake-API zurück, bis der Test [open] aufruft, und merkt sich, welche Aufrufe schon laufen. */
+class Gate {
+    val started = mutableSetOf<String>()
+    private val opened = CompletableDeferred<Unit>()
+
+    suspend fun <T> pass(call: String, answer: T): T {
+        started += call
+        opened.await()
+        return answer
+    }
+
+    fun open() {
+        opened.complete(Unit)
+    }
 }
 
 @OptIn(ExperimentalCoroutinesApi::class)

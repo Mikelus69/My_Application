@@ -4,6 +4,7 @@ import de.touchgrass.data.dto.ActivityDto
 import de.touchgrass.data.dto.RouteDto
 import de.touchgrass.data.dto.SportDto
 import de.touchgrass.testing.FakeSportApi
+import de.touchgrass.testing.Gate
 import de.touchgrass.testing.MainDispatcherRule
 import de.touchgrass.testing.httpError
 import de.touchgrass.testing.testActivity
@@ -11,6 +12,7 @@ import de.touchgrass.testing.testRoute
 import de.touchgrass.testing.testSports
 import de.touchgrass.ui.UiState
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Rule
@@ -37,7 +39,22 @@ class MapViewModelTest {
     }
 
     @Test
-    fun `nicht erreichbarer Server wird angezeigt`() {
+    fun `Aktivitäten und Sportarten werden gleichzeitig geladen`() {
+        val gate = Gate()
+        val viewModel = MapViewModel(object : FakeSportApi() {
+            override suspend fun mapActivities() = gate.pass("mapActivities", emptyList<ActivityDto>())
+            override suspend fun sports() = gate.pass("sports", testSports)
+        })
+
+        viewModel.refresh()
+        assertEquals(setOf("mapActivities", "sports"), gate.started)
+
+        gate.open()
+        assertEquals(UiState.Content(MapContent(emptyList(), testSports)), viewModel.state.value)
+    }
+
+    @Test
+    fun `nicht erreichbarer Server wird angezeigt`() = runTest {
         val api = object : FakeSportApi() {
             override suspend fun mapActivities(): List<ActivityDto> = throw IOException("kein Netz")
         }

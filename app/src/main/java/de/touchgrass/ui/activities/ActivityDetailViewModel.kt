@@ -13,6 +13,8 @@ import de.touchgrass.ui.UiState
 import de.touchgrass.ui.map.routeState
 import de.touchgrass.ui.photo.PhotoException
 import de.touchgrass.ui.photo.PhotoPreparer
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -46,8 +48,11 @@ class ActivityDetailViewModel(
         _state.update { it.copy(activity = UiState.Loading) }
         viewModelScope.launch {
             try {
-                val sports = apiCall { api.sports() }
-                val activity = apiCall { api.activity(id) }
+                val (sports, activity) = coroutineScope {
+                    val sports = async { apiCall { api.sports() } }
+                    val activity = async { apiCall { api.activity(id) } }
+                    sports.await() to activity.await()
+                }
                 _state.update {
                     it.copy(
                         sports = sports,

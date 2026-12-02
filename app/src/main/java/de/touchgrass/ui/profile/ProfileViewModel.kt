@@ -8,6 +8,8 @@ import de.touchgrass.data.apiCall
 import de.touchgrass.data.dto.UserDto
 import de.touchgrass.data.dto.WeekSummaryDto
 import de.touchgrass.ui.UiState
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -22,7 +24,13 @@ class ProfileViewModel(private val api: SportApi) : ViewModel() {
     fun refresh() {
         viewModelScope.launch {
             _state.value = try {
-                UiState.Content(ProfileData(apiCall { api.me() }, apiCall { api.stats() }.thisWeek, apiCall { api.friends() }.incoming.size))
+                // In coroutineScope bricht eine gescheiterte Anfrage die anderen ab, und der Fehler landet im catch, statt die App zu beenden.
+                coroutineScope {
+                    val user = async { apiCall { api.me() } }
+                    val stats = async { apiCall { api.stats() } }
+                    val friends = async { apiCall { api.friends() } }
+                    UiState.Content(ProfileData(user.await(), stats.await().thisWeek, friends.await().incoming.size))
+                }
             } catch (e: ApiException) {
                 UiState.Error(e.message)
             }
