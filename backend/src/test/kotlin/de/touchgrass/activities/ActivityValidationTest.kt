@@ -72,6 +72,8 @@ class ActivityValidationTest {
         assertEquals("route", failingField { ActivityValidation.route(listOf(emptyList())) })
         assertEquals(invalid, failure { ActivityValidation.route(listOf(listOf(point, listOf(91.0, 11.6)))) })
         assertEquals(invalid, failure { ActivityValidation.route(listOf(listOf(point, listOf(48.16, 181.0)))) })
+        assertEquals(invalid, failure { ActivityValidation.route(listOf(listOf(point, listOf(-90.5, 11.6)))) })
+        assertEquals(invalid, failure { ActivityValidation.route(listOf(listOf(point, listOf(48.16, -180.5)))) })
         assertEquals(invalid, failure { ActivityValidation.route(listOf(listOf(point, listOf(48.16, 11.6, 520.0)))) })
         assertEquals(invalid, failure { ActivityValidation.route(listOf(listOf(point, listOf(48.16)))) })
     }

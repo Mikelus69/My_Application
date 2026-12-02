@@ -33,6 +33,8 @@ Alle Fehler haben dieselbe Form. `field` gibt es nur bei Eingabefehlern.
 
 Eine `401` bedeutet außer beim Login immer: Token fehlt oder ist ungültig. Die App meldet sich dann ab. Deshalb liefern auch ein Foto und eine Strecke, die man nicht sehen darf, `404` und nie `401`. Alle anderen Fehleingaben sind `400`, nur ein zu großes Foto ist `413`.
 
+Hat der Body nicht die erwartete JSON-Form, etwa ein unbekanntes Feld, `null` in einem Pflichtfeld, Buchstaben oder `true` statt einer Zahl, `NaN`, eine Kommazahl oder eine Zahl über 2.147.483.647 statt einer ganzen Zahl, antwortet der Server mit `400 VALIDATION_ERROR` „Ungültige Anfrage.“ ohne `field`.
+
 ## Objekte
 
 **User**
@@ -209,7 +211,7 @@ Fehler: `400 VALIDATION_ERROR` mit `field`:
 | `route` ist `[]` | 400 | `VALIDATION_ERROR` | `route` | Die Strecke braucht mindestens einen Abschnitt. |
 | mehr als 20.000 Punkte über alle Abschnitte | 400 | `VALIDATION_ERROR` | `route` | Die Strecke darf höchstens 20.000 Punkte haben. |
 | ein Abschnitt mit weniger als 2 Punkten | 400 | `VALIDATION_ERROR` | `route` | Jeder Abschnitt der Strecke braucht mindestens 2 Punkte. |
-| ein Punkt nicht genau 2 Zahlen, Breite außerhalb −90…90 oder Länge außerhalb −180…180 | 400 | `VALIDATION_ERROR` | `route` | Die Strecke enthält ungültige Koordinaten. |
+| ein Punkt mit mehr oder weniger als 2 Zahlen, Breite außerhalb −90…90 oder Länge außerhalb −180…180 | 400 | `VALIDATION_ERROR` | `route` | Die Strecke enthält ungültige Koordinaten. |
 | `steps` außerhalb 0…300.000 | 400 | `VALIDATION_ERROR` | `steps` | Die Schritte müssen zwischen 0 und 300.000 liegen. |
 
 ### GET /activities

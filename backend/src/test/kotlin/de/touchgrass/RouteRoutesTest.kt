@@ -40,6 +40,9 @@ class RouteRoutesTest {
     private suspend fun HttpClient.postActivity(token: String, request: CreateActivityRequest): HttpResponse =
         post("/api/activities") { bearerAuth(token); jsonBody(request) }
 
+    private suspend fun HttpClient.achievementProgress(token: String): Map<String, Int> =
+        get("/api/achievements") { bearerAuth(token) }.body<List<AchievementDto>>().associate { it.code to it.progress }
+
     @Test
     fun `Anlegen mit Strecke und Schritten liefert distanceM, steps und hasRoute`() = testApplication {
         val client = startApp()
@@ -124,11 +127,17 @@ class RouteRoutesTest {
         val first = client.createActivity(token, activity(route = tenKm, steps = 10_000))
         client.createActivity(token, activity(route = twoSegments, steps = 3120))
         client.createActivity(token, activity(sportCode = "YOGA", route = twoSegments))
-        val progress = client.get("/api/achievements") { bearerAuth(token) }.body<List<AchievementDto>>().associate { it.code to it.progress }
+        val progress = client.achievementProgress(token)
+        repeat(2) { client.createActivity(token, activity(route = twoSegments)) }
+        val laterProgress = client.achievementProgress(token)
+        val poles = listOf(List(109) { if (it % 2 == 0) listOf(0.0, 0.0) else listOf(0.0, 180.0) })
+        val capped = client.createActivity(token, activity(route = poles))
 
         assertEquals(listOf("FIRST_ACTIVITY", "DISTANCE_10", "STEPS_10000"), first.newAchievements.map { it.code })
         assertEquals(15, progress["DISTANCE_100"])
         assertEquals(13_120, progress["STEPS_100000"])
+        assertEquals(20, laterProgress["DISTANCE_100"])
+        assertEquals(listOf("DISTANCE_100"), capped.newAchievements.map { it.code })
     }
 
     @Test
