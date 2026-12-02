@@ -19,8 +19,8 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         val container = (application as TouchGrassApp).container
-        // Nach einer Drehung oder einem Neustart des Prozesses kommt derselbe Intent noch einmal, dann nicht erneut zum Timer.
-        if (savedInstanceState == null && intent.getBooleanExtra(EXTRA_OPEN_TIMER, false)) openTimer = true
+        // Nach einer Drehung, einem Neustart des Prozesses oder beim Öffnen aus „Zuletzt verwendet“ kommt derselbe Intent noch einmal, dann nicht erneut zum Timer.
+        if (savedInstanceState == null && (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) == 0 && intent.getBooleanExtra(EXTRA_OPEN_TIMER, false)) openTimer = true
         setContent {
             TouchGrassTheme {
                 TouchGrassRoot(container, openTimer, onTimerOpened = { openTimer = false })

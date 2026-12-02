@@ -33,9 +33,9 @@ class RecordingService : Service() {
 
     override fun onCreate() {
         super.onCreate()
-        // Jeder Start des Dienstes beginnt einen neuen Abschnitt und hebt die Pause auf, auch der Neustart, nachdem Android den Dienst beendet hat.
+        // Jeder Start des Dienstes beginnt einen neuen Abschnitt, auch der Neustart, nachdem Android den Dienst beendet hat.
         // So verbindet die Strecke nie Punkte über eine Pause oder eine Lücke hinweg.
-        trackStore.update(Track::resume)
+        trackStore.update(Track::newSegment)
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -49,6 +49,14 @@ class RecordingService : Service() {
             recordingNotification(this, sportLabel, startedAt),
             serviceTypes(RecordingParts(route, steps)),
         )
+        // Die Pause hebt nur „▶ Weiter“ im Timer auf. Ein später Start nach „Stopp“, „Pause“ oder Abmelden endet deshalb sofort,
+        // startForeground muss aber trotzdem vorher kommen, sonst beendet Android die App. stopSelfResult(startId) beendet einen
+        // schnellen neuen Start nicht mit.
+        val track = trackStore.track.value
+        if (track == null || track.paused) {
+            stopSelfResult(startId)
+            return START_NOT_STICKY
+        }
         if (route && locationListener == null) startLocation()
         if (steps && stepListener == null) startSteps()
         return START_NOT_STICKY

@@ -82,6 +82,7 @@ class TimerViewModel(
 
     fun start() {
         val current = _state.value
+        if (current.timer != null) return
         val sportCode = current.sportCode ?: return _state.update { it.copy(error = "Bitte eine Sportart wählen.") }
         val recordingSport = current.sports.firstOrNull { it.code == sportCode }?.takeIf { it.tracksRoute || it.countsSteps }
         _state.update { it.copy(access = recorder.access()) }
@@ -107,6 +108,7 @@ class TimerViewModel(
     fun resume() {
         val timer = _state.value.timer?.resume(clock.instant()) ?: return
         _state.update { it.copy(access = recorder.access()) }
+        tracks.update(Track::resume)
         viewModelScope.launch {
             timerStore.save(timer)
             if (tracks.track.value != null) recorder.start(timer)

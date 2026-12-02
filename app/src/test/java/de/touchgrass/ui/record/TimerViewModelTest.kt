@@ -1,6 +1,7 @@
 package de.touchgrass.ui.record
 
 import de.touchgrass.data.TimerState
+import de.touchgrass.data.TimerStore
 import de.touchgrass.data.Track
 import de.touchgrass.data.TrackStore
 import de.touchgrass.data.dto.SportDto
@@ -116,11 +117,12 @@ class TimerViewModelTest {
     }
 
     @Test
-    fun `Start mit Strecke und Schritten legt den Zwischenspeicher an und startet den Dienst`() {
+    fun `Start mit Strecke und Schritten legt den Zwischenspeicher an und startet den Dienst, ein zweiter Start ändert nichts`() {
         val viewModel = TimerViewModel(recordingApi, FakeTimerStore(), tracks, recorder, clock)
 
         viewModel.onSportChange("RUNNING")
         val preview = viewModel.state.value.recordingLabel
+        viewModel.start()
         viewModel.start()
 
         val state = viewModel.state.value
@@ -179,9 +181,16 @@ class TimerViewModelTest {
     }
 
     @Test
-    fun `Pause beendet den Dienst und vergisst den Zählerstand, Weiter startet ihn neu`() {
+    fun `Pause beendet den Dienst und vergisst den Zählerstand, Weiter hebt die Pause auf und startet ihn neu`() {
         val store = FakeTimerStore()
-        val viewModel = TimerViewModel(recordingApi, store, tracks, recorder, clock)
+        val pausedWhenSaved = mutableListOf<Boolean?>()
+        val watched = object : TimerStore by store {
+            override suspend fun save(state: TimerState) {
+                pausedWhenSaved += tracks.track.value?.paused
+                store.save(state)
+            }
+        }
+        val viewModel = TimerViewModel(recordingApi, watched, tracks, recorder, clock)
         viewModel.onSportChange("RUNNING")
         viewModel.start()
         tracks.update { it.resume().withStepCounter(1000f).withStepCounter(1100f) }
@@ -200,6 +209,8 @@ class TimerViewModelTest {
         assertEquals(listOf(TimerState("RUNNING", now), TimerState("RUNNING", now)), recorder.started)
         assertEquals(RecordingParts(route = true, steps = false), state.parts)
         assertEquals(listOf(NO_STEP_COUNTER), state.hints)
+        assertEquals(false, tracks.track.value?.paused)
+        assertEquals(listOf(false, true, false), pausedWhenSaved)
     }
 
     @Test

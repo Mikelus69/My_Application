@@ -44,6 +44,8 @@ class TrackTest {
         assertSame(paused, paused.withLocation(48.05, 11.0, 5f))
         assertSame(paused, paused.withStepCounter(1300f))
         assertSame(paused, paused.pause())
+        assertTrue(paused.newSegment().paused)
+        assertEquals(paused.segments.plusElement(emptyList()), paused.newSegment().segments)
         assertFalse(resumed.paused)
         assertEquals(
             listOf(listOf(listOf(48.0, 11.0), listOf(48.01, 11.0)), listOf(listOf(48.1, 11.0), listOf(48.11, 11.0))),

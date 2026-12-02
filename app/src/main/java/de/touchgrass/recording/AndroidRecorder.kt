@@ -22,7 +22,7 @@ class AndroidRecorder(private val context: Context, private val tracks: TrackSto
     )
 
     override fun start(timer: TimerState) {
-        val track = tracks.track.value ?: return
+        val track = tracks.track.value?.takeUnless { it.paused } ?: return
         val parts = recordingParts(track, access())
         if (!parts.any) return
         val intent = Intent(context, RecordingService::class.java)

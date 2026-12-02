@@ -23,8 +23,9 @@ data class Track(
     val lastStepCounter: Float? = null,
     val paused: Boolean = false,
 ) {
-    fun resume(): Track =
-        copy(paused = false, segments = if (segments.lastOrNull()?.isEmpty() == true) segments else segments.plusElement(emptyList()))
+    fun newSegment(): Track = if (segments.lastOrNull()?.isEmpty() == true) this else copy(segments = segments.plusElement(emptyList()))
+
+    fun resume(): Track = copy(paused = false).newSegment()
 
     fun pause(): Track = if (paused) this else copy(paused = true, lastStepCounter = null)
 
