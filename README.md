@@ -74,7 +74,7 @@ Dann das Backend lokal starten und nach jedem Anstecken des Handys oder Start de
 
 Sind Handy und Emulator gleichzeitig verbunden, den Befehl je Gerät mit `-s <Geräte-ID>` ausführen, `adb devices` zeigt die IDs. Zurück zur Cloud: die Zeile in `local.properties` löschen und ▶ Run.
 
-**Karte und Standort:** Die Kartenbilder kommen von OpenFreeMap aus dem Internet, ohne Netz bleibt die Karte leer. Nach dem Standort fragt die App erst, wenn man „📍 Mein Standort“ oder im Formular „📍 Aktueller Standort“ antippt. Im Emulator stellt man den Standort unter **⋮ (Extended Controls) → Location** ein.
+**Karte und Standort:** Die Kartenbilder kommen von OpenFreeMap aus dem Internet, ohne Netz bleibt die Karte leer. Nach dem Standort fragt die App erst, wenn man „📍 Mein Standort“ oder im Formular „📍 Aktueller Standort“ antippt oder im Timer eine Sportart mit Strecke startet. Im Emulator stellt man den Standort unter **⋮ (Extended Controls) → Location** ein. Unter **Routes** spielt man dort eine Strecke ab, Schritte zählt nur ein echtes Handy.
 
 Unit-Tests der App: `.\gradlew.bat testDebugUnitTest` (im Wurzelordner).
 
@@ -114,15 +114,34 @@ Die Daten hängen eng zusammen: Aktivitäten gehören zu einer Person und einer 
 | Gewicht | kcal-Schätzung | nur die Person selbst |
 | Aktivitäten mit Ort | Kernfunktion | die Person selbst, bei „👥 Freunde“ ihre Freunde, bei „🌎 Öffentlich“ alle |
 | Fotos zu Aktivitäten | Anzeige in Details, Verlauf und Karte | wer die Aktivität sehen darf |
+| Strecke mit Distanz | Anzeige in Details und Karte, die Distanz auch in Verlauf, Statistik und Achievements | wer die Aktivität sehen darf |
+| Schritte | Anzeige in Details und Karte, Statistik und Achievements | wer die Aktivität sehen darf |
+| Zwischenspeicher der Aufzeichnung | Punkte und Schritte bis zum Speichern | nur die App auf dem Handy |
 | Freundschaften und Anfragen | Freunde-Funktion | die beiden Beteiligten |
 
 - Neue Aktivitäten sind privat. Auf der Karte sehen andere nur öffentliche Aktivitäten, Freunde zusätzlich die mit „👥 Freunde“.
+- **Öffentliche Strecken sieht jeder:** Bei „🌎 Öffentlich“ sehen alle Nutzer im Fenster der Karte die ganze Strecke, auch Start und Ziel. Die liegen oft an der eigenen Wohnung. Wer das nicht will, wählt für Aktivitäten mit Strecke „🔒 Privat“ oder „👥 Freunde“.
 - Im Leaderboard zählen alle Aktivitäten mit, auch private. Andere sehen dort nur Benutzername und Summe.
 - Ort, Gewicht und Fotos sind freiwillig.
 - Vor dem Hochladen speichert die App jedes Foto neu und verkleinert größere auf höchstens 512 Pixel. Dabei fallen alle Zusatzdaten weg, auch der Aufnahmeort. Die so gespeicherten Fotos kommen nicht in die Datensicherung von Android. Abmelden leert den Zwischenspeicher der Bilder und löscht Fotos, die noch nicht hochgeladen sind.
-- „Konto löschen“ entfernt das Konto mit allen Aktivitäten samt Fotos, Achievements und Freundschaften (Recht auf Löschung). Die Datenbank löscht sie über `ON DELETE CASCADE` mit.
+- Strecke und Schritte zeichnet die App nur bei Sportarten auf, die dafür vorgesehen sind, und nur mit der nötigen Berechtigung (siehe „Berechtigungen“). Nachgetragene Aktivitäten haben nie Strecke oder Schritte. Wer eine Aktivität löscht, löscht auch ihre Strecke.
+- Während der Aufzeichnung liegen Punkte und Schritte in einer Datei in der App, die nicht in die Datensicherung von Android kommt. Die App löscht sie nach dem Speichern, bei „Verwerfen“ und beim Abmelden. Abmelden beendet auch eine laufende Aufzeichnung, der Timer bleibt.
+- „Konto löschen“ entfernt das Konto mit allen Aktivitäten samt Fotos und Strecken, Achievements und Freundschaften (Recht auf Löschung). Die Datenbank löscht sie über `ON DELETE CASCADE` mit.
 - Das Backend schreibt keine Anfragen ins Log, Passwörter tauchen dort also nicht auf. Der Schlüssel für die Login-Tokens und die Zugangsdaten der Datenbank liegen nicht im Git (siehe „Backend in der Cloud“).
 - Backend und Datenbank laufen in Frankfurt bei Render und Neon. Die Verbindungen sind verschlüsselt: App ↔ Render über HTTPS, Render ↔ Neon über SSL.
+
+## Berechtigungen
+
+| Berechtigung | Wozu | Wann fragt die App |
+|---|---|---|
+| Internet (`INTERNET`) | Backend und Kartenbilder | nie, Android erteilt sie bei der Installation |
+| Netzwerk- und WLAN-Status (`ACCESS_NETWORK_STATE`, `ACCESS_WIFI_STATE`) | bringt die Kartenbibliothek MapLibre mit, sie prüft damit, ob eine Verbindung besteht | nie, Android erteilt sie bei der Installation |
+| Standort, genau oder ungefähr (`ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`) | Ort einer Aktivität, eigener Standort auf der Karte, Strecke (nur mit genauem Standort) | beim Antippen von „📍 Mein Standort“ oder „📍 Aktueller Standort“ und beim Start einer Sportart mit Strecke |
+| Körperliche Aktivität (`ACTIVITY_RECOGNITION`) | Schritte zählen | ab Android 10 beim Start einer Sportart mit Schritten, nur wenn das Handy einen Schrittzähler hat |
+| Benachrichtigungen (`POST_NOTIFICATIONS`) | Benachrichtigung „TouchGrass zeichnet auf“ während der Aufzeichnung | ab Android 13 beim Start einer Sportart mit Strecke oder Schritten |
+| Dienst im Vordergrund (`FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_LOCATION`, `FOREGROUND_SERVICE_HEALTH`) | Strecke und Schritte auch bei ausgeschaltetem Bildschirm aufzeichnen | nie, Android erteilt sie bei der Installation |
+
+Den Standort im Hintergrund (`ACCESS_BACKGROUND_LOCATION`) braucht TouchGrass nicht, weil die Aufzeichnung nur aus der geöffneten App startet. Für Fotos braucht die App weder Kamera- noch Speicherberechtigung.
 
 ## Bewusste Grenzen
 
@@ -131,9 +150,16 @@ Die Daten hängen eng zusammen: Aktivitäten gehören zu einer Person und einer 
 - **Logout gilt nur für dieses Handy:** Die App löscht ihren Login-Token. Der Token selbst bleibt bis zu 30 Tage gültig und lässt sich nicht vorzeitig sperren.
 - **Kaltstart:** Der kostenlose Server bei Render schläft nach 15 Minuten ohne Anfrage ein. Die erste Anfrage danach dauert etwa eine Minute.
 - **HTTP nur lokal:** In der Cloud läuft alles über HTTPS. Klartext-HTTP erlaubt nur der Debug-Build, für das lokale Backend.
-- **Ohne Server geht fast nichts:** Auf dem Handy liegen nur Login-Token, Timer, Fotos bis zum Hochladen und der Zwischenspeicher der Bilder. Der Timer läuft auch ohne Netz, alles andere braucht das Backend.
+- **Ohne Server geht fast nichts:** Auf dem Handy liegen nur Login-Token, Timer, die laufende Aufzeichnung von Strecke und Schritten, Fotos bis zum Hochladen und der Zwischenspeicher der Bilder. Timer und Aufzeichnung laufen auch ohne Netz, alles andere braucht das Backend.
 - **Keine Benachrichtigung bei Anfragen:** Eine Freundschaftsanfrage sieht man erst im Profil unter „👥 Freunde“.
 - **Fotos werden nicht inhaltlich geprüft:** Das Backend prüft nur Format, Dateigröße und Seitenlänge. Was ein Foto zeigt, prüft niemand, auch nicht bei „🌎 Öffentlich“.
 - **Keine Obergrenze für Fotos pro Konto:** Ein Konto kann beliebig viele Aktivitäten mit Foto anlegen. Rund 5.000 Fotos zu je 200 KB füllen die 1 GB bei Neon. Danach scheitert dort für alle Konten jedes Speichern, das mehr Platz braucht.
 - **Fotos auf dem Handy nur bis zum Abmelden:** Ein Foto, das nach einem Netz- oder Serverfehler auf „Foto erneut hochladen“ wartet, bleibt als Datei in der App, ebenso ein Foto aus einem Formular, das man ohne Speichern mit „← Zurück“ verlässt oder wegwischt. Abmelden löscht beide, auch durch „Konto löschen“. Ein Foto aus der Kamera ist dann weg, denn TouchGrass legt es nicht in der Galerie ab. Die Details zeigen ein wartendes Foto nicht an, „Foto entfernen“ betrifft nur das Foto auf dem Server.
 - **Formular beim Speichern verlassen:** Verlässt man das Formular während „Speichern …“, auch mit „Verwerfen“, oder wischt die App weg, kann die Aktivität trotzdem gespeichert sein, aber ohne Foto und ohne „Foto erneut hochladen“.
+- **Lücken in der Strecke:** Beendet Android den Dienst der Aufzeichnung, etwa nach einem Neustart des Handys oder bei Akku „Eingeschränkt“, startet TouchGrass ihn erst beim nächsten Öffnen der App neu, solange der Timer läuft und nicht pausiert ist. Bis dahin fehlen Punkte, die Strecke hat eine Lücke. Schon gezählte Schritte bleiben, nach einem Neustart des Handys zählt die App ab dem neuen Stand des Schrittzählers weiter. Bei Samsung hilft: Einstellungen → Apps → TouchGrass → Akku → „Nicht eingeschränkt“.
+- **Strecke nur mit genauem Standort:** Ist nur der ungefähre Standort erlaubt, zeichnet TouchGrass keine Strecke auf, unter dem Timer steht „Ohne genauen Standort keine Strecke.“ Ist der Standort am Handy ganz ausgeschaltet, entsteht ebenfalls keine Strecke, dann ohne Hinweis.
+- **Schritte nur mit Schrittzähler:** Hat ein Handy keinen Schrittzähler-Sensor, gibt es dort keine Schritte, unter dem Timer steht „Dieses Handy hat keinen Schrittzähler.“
+- **Höchstens 20.000 Punkte je Strecke:** Bei einem Punkt alle 5 Sekunden reicht das für über 27 Stunden, also für jede Dauer, die das Backend annimmt. Danach kommen keine Punkte mehr dazu, die Schritte zählen weiter.
+- **Anmeldung läuft während der Aufzeichnung ab:** Die Anmeldung gilt 30 Tage und wird nicht verlängert. Läuft sie während einer Aufzeichnung ab, meldet die nächste Anfrage die App ab, und wie bei jedem Abmelden sind Strecke und Schritte gelöscht. Der Timer bleibt, nach dem neuen Anmelden lässt sich die Aktivität mit der Dauer speichern.
+- **Keine Obergrenze für Strecken pro Konto:** Wie bei den Fotos kann ein Konto beliebig viele Aktivitäten mit Strecke anlegen. Rund 1.000 absichtlich aufgeblähte Strecken mit je 20.000 Punkten in voller Genauigkeit (rund 1 MB je Strecke, aus der App höchstens rund 0,5 MB) füllen die 1 GB bei Neon. Danach scheitert für alle Konten jedes Speichern, das mehr Platz braucht.
+- **Keine Größengrenze beim Anlegen:** Das Backend liest eine neue Aktivität ganz ein und prüft die 20.000 Punkte erst danach. Eine einzige manipulierte Anfrage von rund 10 MB belegt dabei über 200 MB der 256 MB Arbeitsspeicher, die das Backend bei Render für seine Daten hat. Solange sie läuft, scheitern andere Anfragen, mehrere kleinere gleichzeitig wirken genauso. Die App schickt höchstens rund 0,5 MB.

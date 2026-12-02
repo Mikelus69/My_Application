@@ -50,7 +50,7 @@ Abbildungen und Tabellen fortlaufend nummerieren, darunter die Quelle oder „Ei
 
 Das Projekt bearbeitet das Thema „Standalone-Applikation für sportliche Tätigkeiten“. Die Idee des Teams ist eine App, mit der ihre Nutzer sportliche Tätigkeiten eintragen, einen geschätzten Kalorienverbrauch einsehen und sich mit Freunden und Familie vergleichen. Der Name TouchGrass greift die englische Redewendung „touch grass“ auf, mit der man jemanden auffordert, nach draußen zu gehen.
 
-Als Handlungsprodukt entsteht eine installationsbereite Android-App. Auf einer Karte mit Daten von OpenStreetMap setzt man eine Markierung für eine sportliche Aktivität und kann ihr optional ein Foto beifügen. Sechs Achievements (Auszeichnungen) belohnen erreichte Ziele, etwa die erste Aktivität oder sieben Tage Sport in Folge, und in einem Leaderboard (Rangliste) messen sich die Nutzer mit ihren Freunden.
+Als Handlungsprodukt entsteht eine installationsbereite Android-App. Auf einer Karte mit Daten von OpenStreetMap setzt man eine Markierung für eine sportliche Aktivität und kann ihr optional ein Foto beifügen. Je nach Sportart, etwa beim Gehen oder Joggen, zeichnet die App zudem Strecke und Schritte auf. Zehn Achievements (Auszeichnungen) belohnen erreichte Ziele, etwa die erste Aktivität oder sieben Tage Sport in Folge, und in einem Leaderboard (Rangliste) messen sich die Nutzer mit ihren Freunden.
 
 Eigenständig („standalone“) bedeutet hier, dass eine einzige App alle Funktionen für den Nutzer enthält. Installiert wird sie als APK, das Installationspaket für Android; weitere Software braucht das Handy nicht. Konten, Aktivitäten und Auswertungen verwaltet ein Backend – ein Serverprogramm, das das Team selbst entwickelt und bei einem Anbieter im Internet (Cloud) betreibt. Die App braucht deshalb eine Internetverbindung. Das Thema umfasst damit die mobile App, eine Schnittstelle, das Backend mit Datenbank und dessen Betrieb.
 
@@ -78,7 +78,7 @@ Die Karte der App zeigt Kartendaten von OpenStreetMap. Diese stellt der Dienst O
 
 Im Soll-Zustand erfasst eine Person ihre sportlichen Aktivitäten mit dem Handy, sieht sie auf einer Karte und erhält Punkte, Achievements und einen Platz im Leaderboard.
 
-Musskriterien bilden das MVP (Minimum Viable Product), den festen Mindestumfang des Projekts. Wunschkriterien sind die Stretch Goals: Erweiterungen, die erst nach dem MVP mit jeweils eigenem Entwurf entstehen. Abgrenzungskriterien nennen, was das Produkt nicht leisten soll (Tab. 1).
+Musskriterien bilden das MVP (Minimum Viable Product), den festen Mindestumfang des Projekts. Wunschkriterien sind die Stretch Goals: Erweiterungen, die erst nach dem MVP entstehen. Abgrenzungskriterien nennen, was das Produkt nicht leisten soll (Tab. 1).
 
 | Art | Kriterium | Stand |
 |---|---|---|
@@ -90,10 +90,11 @@ Musskriterien bilden das MVP (Minimum Viable Product), den festen Mindestumfang 
 | Muss (seit 27.10.2026) | Betrieb des Backends in der Cloud | umgesetzt |
 | Wunsch | Freunde: Anfragen per Benutzername, Sichtbarkeit „Freunde“, Leaderboard unter Freunden | umgesetzt |
 | Wunsch | Fotos zu Aktivitäten | umgesetzt |
-| Wunsch | GPS-Tracking: Strecke während der Aktivität aufzeichnen | geplant |
+| Wunsch | GPS-Tracking: Strecke während der Aktivität aufzeichnen | umgesetzt |
+| Wunsch (seit 01.12.2026) | Schrittzähler: Schritte während der Aktivität zählen | umgesetzt |
 | Abgrenzung | Höhenmeter, Navigation und Routenplanung, Offline-Betrieb, Bearbeiten gespeicherter Aktivitäten außer dem Foto; aus den Entwürfen der Erweiterungen unter anderem Push-Benachrichtigungen (Freunde) und Videos (Fotos) | nicht vorgesehen |
 
-Tab. 1: Zielbestimmung, Stand 30.11.2026 (Eigendarstellung)
+Tab. 1: Zielbestimmung, Stand 02.12.2026 (Eigendarstellung)
 
 Durch den Cloud-Betrieb braucht die App kein lokal gestartetes Backend und lässt sich an andere Personen weitergeben.
 
@@ -103,7 +104,7 @@ Durch den Cloud-Betrieb braucht die App kein lokal gestartetes Backend und läss
 
 **Zielgruppe:** Die App richtet sich an Menschen, die ihre sportlichen Tätigkeiten festhalten, ihren Kalorienverbrauch abschätzen und sich mit Freunden und Familie vergleichen wollen. Einen externen Auftraggeber gibt es nicht, die Anforderungen legte das Team selbst fest.
 
-**Betriebsbedingungen:** Die App setzt Android 8.0 oder neuer und eine Internetverbindung voraus. Ohne Netz läuft nur ein gestarteter Timer weiter, die übrigen Funktionen und die Kartenbilder brauchen das Internet. Backend und Datenbank laufen im kostenlosen Tarif der Cloud-Anbieter Render und Neon. Nach 15 Minuten ohne Anfrage versetzt Render den Server in einen Ruhezustand, die erste Anfrage danach dauert etwa eine Minute (Vgl. Render, o. J. a).
+**Betriebsbedingungen:** Die App setzt Android 8.0 oder neuer und eine Internetverbindung voraus. Ohne Netz laufen nur ein gestarteter Timer und seine Aufzeichnung weiter, die übrigen Funktionen und die Kartenbilder brauchen das Internet. Backend und Datenbank laufen im kostenlosen Tarif der Cloud-Anbieter Render und Neon. Nach 15 Minuten ohne Anfrage versetzt Render den Server in einen Ruhezustand, die erste Anfrage danach dauert etwa eine Minute (Vgl. Render, o. J. a).
 
 ### 3.3 Produktumgebung
 
@@ -121,7 +122,7 @@ Docker verpackt das Backend samt Java-Laufzeitumgebung in einen Container, den R
 
 ### 3.4 Datenstruktur
 
-Die Daten liegen in PostgreSQL, einer relationalen Datenbank mit verknüpften Tabellen. Ein Primärschlüssel (PK) kennzeichnet dort eine Zeile eindeutig, ein Fremdschlüssel (FK) verweist auf eine Zeile einer anderen Tabelle. Das Datenbankschema, der Aufbau der Tabellen, entsteht aus den Migrationen V1 bis V8. Das sind nummerierte Dateien mit Befehlen in der Abfragesprache SQL, die das Werkzeug Flyway beim Start des Backends einspielt (Abb. 1).
+Die Daten liegen in PostgreSQL, einer relationalen Datenbank mit verknüpften Tabellen. Ein Primärschlüssel (PK) kennzeichnet dort eine Zeile eindeutig, ein Fremdschlüssel (FK) verweist auf eine Zeile einer anderen Tabelle. Das Datenbankschema, der Aufbau der Tabellen, entsteht aus den Migrationen V1 bis V9. Das sind nummerierte Dateien mit Befehlen in der Abfragesprache SQL, die das Werkzeug Flyway beim Start des Backends einspielt (Abb. 1).
 
 ```mermaid
 erDiagram
@@ -133,6 +134,7 @@ erDiagram
     users ||--o{ friendships : "fragt an"
     users ||--o{ friendships : "wird angefragt"
     activities ||--o| activity_photos : "hat Foto"
+    activities ||--o| activity_routes : "hat Strecke"
 
     users {
         BIGSERIAL id PK
@@ -149,6 +151,8 @@ erDiagram
         VARCHAR name
         VARCHAR emoji
         NUMERIC met
+        BOOLEAN tracks_route "Strecke aufzeichnen"
+        BOOLEAN counts_steps "Schritte zählen"
     }
     activities {
         BIGSERIAL id PK
@@ -165,6 +169,8 @@ erDiagram
         VARCHAR visibility "Standard PRIVATE"
         TIMESTAMPTZ created_at
         BIGINT photo_version "optional, Version des Fotos"
+        INT distance_m "optional, Distanz in Metern"
+        INT steps "optional"
     }
     achievements {
         VARCHAR code PK
@@ -190,17 +196,21 @@ erDiagram
         BIGINT activity_id PK, FK
         BYTEA image "JPEG, höchstens 512 Pixel"
     }
+    activity_routes {
+        BIGINT activity_id PK, FK
+        TEXT segments "Strecke als JSON"
+    }
 ```
 
-Abb. 1: Datenmodell nach den Migrationen V1 bis V8 (Eigendarstellung)
+Abb. 1: Datenmodell nach den Migrationen V1 bis V9 (Eigendarstellung)
 
-Die 25 Sportarten in `sport_types` tragen je einen MET-Wert (siehe 2.3). Die Tabelle `activities` speichert die beim Anlegen berechneten kcal und Punkte, damit eine spätere Gewichtsänderung alte Werte nicht verändert. In `friendships` steht je Paar nur eine Zeile, der Status PENDING bedeutet „Anfrage offen“, ACCEPTED „befreundet“. Fotos liegen in `activity_photos`, `activities` enthält nur ihre Versionsnummer `photo_version`, damit Verlauf, Karte und Statistik keine Bilddaten laden. Löscht eine Person ihr Konto, entfernt die Datenbank über die Regel ON DELETE CASCADE ihre Aktivitäten samt Fotos, freigeschalteten Achievements und Freundschaften mit.
+Die 25 Sportarten in `sport_types` tragen je einen MET-Wert (siehe 2.3). Die Tabelle `activities` speichert die beim Anlegen berechneten kcal und Punkte, damit eine spätere Gewichtsänderung alte Werte nicht verändert. In `friendships` steht je Paar nur eine Zeile, der Status PENDING bedeutet „Anfrage offen“, ACCEPTED „befreundet“. Fotos liegen in `activity_photos`, `activities` enthält nur ihre Versionsnummer `photo_version`, damit Verlauf, Karte und Statistik keine Bilddaten laden. Ebenso steht eine Strecke als JSON-Text in `activity_routes`. Löscht eine Person ihr Konto, entfernt die Datenbank über die Regel ON DELETE CASCADE ihre Aktivitäten samt Fotos und Strecken, freigeschalteten Achievements und Freundschaften mit.
 
 ### 3.5 Produktfunktionen
 
 **Benutzerfunktionen:** Sie entsprechen den umgesetzten Kriterien aus 3.1. Hinzu kommen die Anmeldung mit Benutzername oder E-Mail-Adresse und die Pause im Timer. Beim Speichern einer Aktivität lassen sich Ort, Beschreibung und ein Foto aus Galerie oder Kamera angeben und die Sichtbarkeit wählen: „Privat“, „Freunde“ oder „Öffentlich“. Das Foto lässt sich später hinzufügen, ändern oder entfernen. Der Verlauf filtert nach Sportart und Zeitraum. Freundschaftsanfragen lassen sich annehmen, ablehnen oder zurückziehen, bestehende Freundschaften lassen sich beenden.
 
-**Systemfunktionen:** Das Backend prüft die Eingaben, etwa eine Dauer von 1 bis 1.440 Minuten oder Fotos bis 200 KB und 512 Pixel Seitenlänge. Ob eine Angabe realistisch ist, prüft es nicht. Es entscheidet nach der Sichtbarkeit, wer eine Aktivität und ihr Foto sehen darf, und berechnet die Kennzahlen nach Tab. 3.
+**Systemfunktionen:** Das Backend prüft die Eingaben, etwa eine Dauer von 1 bis 1.440 Minuten oder Fotos bis 200 KB und 512 Pixel Seitenlänge. Ob eine Angabe realistisch ist, prüft es nicht. Es entscheidet nach der Sichtbarkeit, wer eine Aktivität, ihr Foto und ihre Strecke sehen darf, und berechnet die Kennzahlen nach Tab. 3.
 
 | Kennzahl | Regel |
 |---|---|
@@ -208,19 +218,20 @@ Die 25 Sportarten in `sport_types` tragen je einen MET-Wert (siehe 2.3). Die Tab
 | Punkte | 1 je Minute, 10 je Aktivität, 20 für die erste Aktivität einer Sportart, 50 beim Erreichen des Wochenziels (höchstens einmal pro Woche) |
 | Wochenziel | Minuten, Anzahl der Aktivitäten oder kcal der laufenden Woche, je nach Zielart |
 | Serie | Tage in Folge mit Aktivität bis heute; fehlt heute eine Aktivität, zählt die Serie bis gestern; dazu die längste Serie |
-| Achievements | freigeschaltet, sobald ein Wert (Anzahl, Minuten, kcal, Anzahl je Sportart, längste Serie) den Schwellenwert erreicht; bleiben auch nach dem Löschen der auslösenden Aktivität erhalten |
+| Achievements | freigeschaltet, sobald ein Wert (Anzahl, Minuten, kcal, Anzahl je Sportart, längste Serie, Kilometer, Schritte) den Schwellenwert erreicht; bleiben auch nach dem Löschen der auslösenden Aktivität erhalten |
 | Leaderboard | Summe der Punkte oder Minuten in Woche oder Monat, wahlweise nur unter Freunden; gleicher Wert, gleicher Rang (1, 2, 2, 4); die besten 50 und der eigene Rang |
-| Statistik | Zahlen der laufenden Woche, Minuten pro Woche über acht Wochen, Aktivitäten je Sportart, kcal pro Monat über sechs Monate |
+| Distanz | Summe der Abstände aufeinanderfolgender Punkte auf der Erdkugel ohne die Lücken in Pausen, auf Meter gerundet |
+| Statistik | Zahlen der laufenden Woche, Minuten, Kilometer und Schritte pro Woche über acht Wochen, Aktivitäten je Sportart, kcal pro Monat über sechs Monate |
 
 Tab. 3: Rechenregeln des Backends (Eigendarstellung)
 
-Beispiel: 45 Minuten Joggen (MET 8,0) ergeben bei 80 kg Körpergewicht 480 kcal, angezeigt als „~480 kcal“. Das Leaderboard wertet keine kcal, weil sonst das Körpergewicht den Rang mitbestimmen würde.
+Beispiel: 45 Minuten Joggen (MET 8,0) ergeben bei 80 kg Körpergewicht 480 kcal, angezeigt als „~480 kcal“. Das Leaderboard wertet keine kcal, weil sonst das Körpergewicht den Rang mitbestimmen würde. Strecke und Schritte zählen nur für Statistik und Achievements.
 
-**Administratorfunktionen:** Eine Administratorrolle hat das Produkt nicht. Neue Sportarten oder Achievements mit einer der fünf Regeln ergänzt das Team als SQL-Zeilen in einer neuen Migration, ohne Code-Änderung und App-Update. Den Betrieb steuert es über die Verwaltungsoberflächen von Render und Neon und überwacht ihn mit der Statusabfrage `/api/health` (Health-Check, siehe 5.5).
+**Administratorfunktionen:** Eine Administratorrolle hat das Produkt nicht. Neue Sportarten oder Achievements mit einer der sieben Regeln ergänzt das Team als SQL-Zeilen in einer neuen Migration, ohne Code-Änderung und App-Update. Den Betrieb steuert es über die Verwaltungsoberflächen von Render und Neon und überwacht ihn mit der Statusabfrage `/api/health` (Health-Check, siehe 5.5).
 
 ### 3.6 Qualitätsanforderungen
 
-**Datenschutz:** Ort und Gewicht sind freiwillig, neue Aktivitäten sind zunächst „Privat“. Die Standortberechtigung fragt die App erst beim Antippen von „Mein Standort“ oder „Aktueller Standort“ ab. Fotos verlieren beim Verkleinern Zusatzdaten wie den Aufnahmeort. Wer welche Daten sieht, zeigt Tab. 4.
+**Datenschutz:** Ort und Gewicht sind freiwillig, neue Aktivitäten sind zunächst „Privat“. Die Standortberechtigung fragt die App erst bei Bedarf ab, für Schritte die Berechtigung „Körperliche Aktivität“. Fotos verlieren beim Verkleinern Zusatzdaten wie den Aufnahmeort. Bei „Öffentlich“ sieht jede angemeldete Person die Strecke mit Start und Ziel, die oft an der Wohnung liegen. Wer das nicht will, wählt „Privat“ oder „Freunde“. Wer welche Daten sieht, zeigt Tab. 4.
 
 | Daten | Zweck | Sichtbar für |
 |---|---|---|
@@ -229,6 +240,8 @@ Beispiel: 45 Minuten Joggen (MET 8,0) ergeben bei 80 kg Körpergewicht 480 kcal,
 | Gewicht | kcal-Schätzung | nur die Person selbst |
 | Aktivitäten mit Ort | Kernfunktion | die Person selbst, bei „Freunde“ ihre Freunde, bei „Öffentlich“ angemeldete Personen |
 | Fotos zu Aktivitäten | Anzeige in Details, Verlauf und Karte | wer die Aktivität sehen darf |
+| Strecken und Schritte | Anzeige in Details, Karte und Statistik, die Distanz auch im Verlauf | wer die Aktivität sehen darf |
+| Zwischenspeicher der Aufzeichnung | Punkte und Schritte bis zum Speichern | nur die App auf dem Handy |
 | Freundschaften und Anfragen | Freunde-Funktion | die beiden Beteiligten |
 
 Tab. 4: Daten, Zweck und Sichtbarkeit (Eigendarstellung)
@@ -263,6 +276,7 @@ flowchart TD
     R --> K
     K --> KD[Detailfenster einer Markierung]
     A --> TI[Timer]
+    BN([Benachrichtigung der Aufzeichnung]) -->|antippen| TI
     TI -->|Stopp| F[Speichern-Formular]
     TI -->|Ohne Timer nachtragen| F
     E --> E1[Übersicht]
@@ -279,7 +293,7 @@ Abb. 2: Navigationsstruktur der App (Eigendarstellung)
 
 [offen: Screenshots (Anmeldung, Karte mit Detailfenster, Timer, Speichern-Formular, Erfolge, Profil) mit Abbildungszeilen.]
 
-**Schnittstellen-Bedienkonzept:** App und Backend tauschen Daten über die REST-API aus (siehe 2.3). Sie bietet 25 Endpunkte unter `https://touchgrass-backend-pfz7.onrender.com/api`. Ein Endpunkt ist eine Kombination aus HTTP-Methode und Adresse, etwa GET (abrufen) oder DELETE (löschen) mit `/activities/{id}`. Außer Health-Check, Registrierung und Anmeldung verlangen die Aufrufe das JWT im Header, dem Kopfbereich der Anfrage: `Authorization: Bearer <Token>`. Fehler haben ein einheitliches Format:
+**Schnittstellen-Bedienkonzept:** App und Backend tauschen Daten über die REST-API aus (siehe 2.3). Sie bietet 26 Endpunkte unter `https://touchgrass-backend-pfz7.onrender.com/api`. Ein Endpunkt ist eine Kombination aus HTTP-Methode und Adresse, etwa GET (abrufen) oder DELETE (löschen) mit `/activities/{id}`. Außer Health-Check, Registrierung und Anmeldung verlangen die Aufrufe das JWT im Header, dem Kopfbereich der Anfrage: `Authorization: Bearer <Token>`. Fehler haben ein einheitliches Format:
 
 ```json
 { "error": "VALIDATION_ERROR", "message": "Die Dauer muss zwischen 1 und 1440 Minuten liegen.", "field": "durationMin" }
@@ -296,14 +310,14 @@ Der Leitfaden der Schule nennt für die Projektarbeit die Phasen nach DIN 69901,
 | Phase | Umsetzung bei TouchGrass |
 |---|---|
 | Initialisierung | Anmeldung des Themas [Datum der Anmeldung]; Repository am 20.10.2026 auf GitHub angelegt |
-| Definition | Hauptentwurf vom 20.10.2026 mit MVP, Erweiterungen, Abgrenzung, Architektur, Datenmodell und Schnittstelle; eigene Entwürfe für Freunde (02.11.2026) und Fotos (18.11.2026) |
-| Planung | je Meilenstein ein Umsetzungsplan, für die Fotos dazu einer zur Nachbesserung, insgesamt 10 Pläne mit 68 Aufgaben |
+| Definition | Hauptentwurf vom 20.10.2026 mit MVP, Erweiterungen, Abgrenzung, Architektur, Datenmodell und Schnittstelle; eigene Entwürfe für Freunde (02.11.2026) und Fotos (18.11.2026); Entscheidungen zu Strecke und Schritten im Umsetzungsplan (01.12.2026) |
+| Planung | je Meilenstein ein Umsetzungsplan, für die Fotos und für Strecke und Schritte je einer zur Nachbesserung, insgesamt 12 Pläne mit 84 Aufgaben |
 | Steuerung | Umsetzung Aufgabe für Aufgabe, Kontrolle durch automatisierte Tests und eine Testcheckliste, Anpassung der Meilensteine (siehe 4.2) |
 | Abschluss | Abnahmetest mit zwei Handys am 04.11.2026, Projektdokumentation seit 18.11.2026, Test der Fotos am 01.12.2026; vorgesehen: Abgabe von App, Dokumentation und Präsentation |
 
 Tab. 5: Phasen nach DIN 69901 im Projekt TouchGrass (Eigendarstellung)
 
-Innerhalb dieser Phasen entstand das Produkt schrittweise in Meilensteinen (inkrementelles Vorgehen). Ein Meilenstein ist ein Zwischenziel, das laut Hauptentwurf mit einem vorführbaren Ergebnis endet. Sein Umsetzungsplan zerlegt die Arbeit in Aufgaben mit festen Arbeitsschritten. Für 54 der 68 Aufgaben sehen die Pläne testgetriebenes Vorgehen vor: Zuerst entsteht ein automatisierter Test, der anfangs fehlschlagen muss. Danach wird Programmcode ergänzt, bis der Test besteht. Abgeschlossen wird eine Aufgabe in der Regel mit einem Commit, einem beschriebenen Änderungsschritt in der Versionsverwaltung Git. So bleiben die Schritte einzeln nachvollziehbar.
+Innerhalb dieser Phasen entstand das Produkt schrittweise in Meilensteinen (inkrementelles Vorgehen). Ein Meilenstein ist ein Zwischenziel, das laut Hauptentwurf mit einem vorführbaren Ergebnis endet. Sein Umsetzungsplan zerlegt die Arbeit in Aufgaben mit festen Arbeitsschritten. Für 67 der 84 Aufgaben sehen die Pläne testgetriebenes Vorgehen vor: Zuerst entsteht ein automatisierter Test, der anfangs fehlschlagen muss. Danach wird Programmcode ergänzt, bis der Test besteht. Abgeschlossen wird eine Aufgabe in der Regel mit einem Commit, einem beschriebenen Änderungsschritt in der Versionsverwaltung Git. So bleiben die Schritte einzeln nachvollziehbar.
 
 ### 4.2 Zeitplanung
 
@@ -325,6 +339,7 @@ gantt
     section Erweiterungen
     M7 Freunde                   :done, 2026-11-02, 2d
     M8 Fotos                     :done, 2026-11-18, 13d
+    M9 Strecke und Schritte      :done, 2026-12-01, 2d
     Weitere Erweiterungen        :done, 2026-11-02, 17d
     section Abnahme und Dokumentation
     Abnahmetest                  :milestone, 2026-11-04, 0d
@@ -342,7 +357,7 @@ Für den Betrieb fallen keine laufenden Kosten an. Render gewährt je Arbeitsber
 
 Der kostenlose Tarif von Neon bietet je Projekt 1 GB Speicherplatz und 100 CU-Stunden Rechenzeit im Monat. CU-Stunden ergeben sich aus Rechengröße mal Laufzeit, bei 0,25 CU reichen 100 CU-Stunden für etwa 400 Betriebsstunden. Nach fünf Minuten ohne Abfrage pausiert die Datenbank. Sind die CU-Stunden verbraucht, hält Neon die Datenbank bis zum nächsten Abrechnungszeitraum an. Mehrkosten berechnet Neon im kostenlosen Tarif nicht (Vgl. Neon, 2026).
 
-Das Team hält den Server deshalb nicht durch regelmäßige Anfragen aktiv. Sonst bliebe auch die Datenbank aktiv, und die CU-Stunden wären nach rund 17 Tagen verbraucht. Bei geschätzt weniger als 1 MB je tausend Aktivitäten fasst 1 GB rechnerisch mehr als eine Million Aktivitäten oder je nach Größe 5.000 bis 15.000 Fotos.
+Das Team hält den Server deshalb nicht durch regelmäßige Anfragen aktiv. Sonst bliebe auch die Datenbank aktiv, und die CU-Stunden wären nach rund 17 Tagen verbraucht. Bei geschätzt weniger als 1 MB je tausend Aktivitäten fasst 1 GB rechnerisch mehr als eine Million Aktivitäten, je nach Größe 5.000 bis 15.000 Fotos oder über 60.000 Strecken von einer Stunde.
 
 Die Programmiersprache Kotlin, das Server-Framework (Programmgerüst) Ktor (Vgl. JetBrains, o. J. a; JetBrains, o. J. b), das Datenbanksystem PostgreSQL (Vgl. PostgreSQL Global Development Group, o. J.) und die Kartendaten von OpenFreeMap (siehe 2.3) sind kostenlos nutzbar. Rechner und Handys waren vorhanden (Tab. 6).
 
@@ -370,11 +385,11 @@ Die Anforderungen hielt das Team in Entwürfen fest, die vor der Umsetzung entst
 
 Je Meilenstein verfeinerte ein Umsetzungsplan die Anforderungen und ergänzte etwa Prüfregeln für Eingaben und genaue Fehlertexte (siehe 4.1). Änderungen an der Schnittstelle trägt das Team zuerst in den API-Vertrag ein (siehe 3.7).
 
-Im Projektverlauf kamen der Cloud-Betrieb als M6, die Freunde-Funktion als M7 und die Fotos als M8 hinzu (siehe 4.2). Wie vorgesehen erhielten die Stretch Goals „Freunde“ (02.11.2026) und „Fotos“ (18.11.2026) eigene Entwürfe. Für das dritte, das GPS-Tracking, fehlt der Entwurf noch.
+Im Projektverlauf kamen die Meilensteine M6 bis M9 hinzu (siehe 4.2). Die Stretch Goals „Freunde“ (02.11.2026) und „Fotos“ (18.11.2026) erhielten wie vorgesehen eigene Entwürfe. Für Strecke und Schritte hielt das Team die Entscheidungen am 01.12.2026 direkt im Umsetzungsplan fest.
 
 ### 5.2 Entwurf
 
-Nach dem Grundsatz des Hauptentwurfs ist die App nur für Darstellung und Bedienung zuständig. Rechenregeln und Daten liegen im Backend als einziger verbindlicher Quelle. Auf dem Handy speichert die App nur das Anmeldetoken, den Zustand des Timers, Fotos bis zum Hochladen und zwischengespeicherte Bilder.
+Nach dem Grundsatz des Hauptentwurfs ist die App nur für Darstellung und Bedienung zuständig. Rechenregeln und Daten liegen im Backend als einziger verbindlicher Quelle. Auf dem Handy speichert die App nur das Anmeldetoken, den Zustand des Timers, die laufende Aufzeichnung, Fotos bis zum Hochladen und zwischengespeicherte Bilder.
 
 Je Screen hat die App ein ViewModel, das den Zustand des Screens hält und Eingaben verarbeitet. Die Bibliothek Retrofit übersetzt Funktionsaufrufe in Anfragen an die REST-API des Backends (siehe 2.3). Das Backend nutzt das Framework Ktor und hat drei Schichten. Routen nehmen die HTTP-Anfragen an, Service-Klassen setzen die Regeln um, und Repository-Klassen greifen über die Bibliothek Exposed auf die Datenbank zu. Die Rechenregeln sind reine Funktionen, deren Ergebnis nur von den übergebenen Werten abhängt. So lassen sie sich ohne Datenbankzugriff leicht testen. Abb. 4 zeigt die Verteilung auf Handy, Render und Neon im Betrieb.
 
@@ -385,9 +400,14 @@ flowchart LR
         vms["ViewModels<br/>(Zustand je Screen)"]
         retrofit["SportApi<br/>(Retrofit, OkHttp)"]
         store[("DataStore<br/>Token, Timer")]
+        rec["RecordingService<br/>(GPS, Schrittzähler)"]
+        files[("Dateien<br/>Aufzeichnung, Fotos")]
         screens <--> vms
         vms --> retrofit
         vms --> store
+        vms --> rec
+        rec --> files
+        vms --> files
     end
     subgraph sgRender["Render, Frankfurt: Ktor-Backend im Docker-Container"]
         routes["Routes<br/>(HTTP, JWT-Prüfung)"]
@@ -423,7 +443,7 @@ sequenceDiagram
     Note over S: Nutzer tippt auf „Speichern“
     S->>VM: save()
     VM->>VM: Sportart gewählt, Dauer ganze Zahl?
-    VM->>API: createActivity(request)
+    VM->>API: createActivity(request), vom Timer mit Strecke und Schritten
     API->>R: POST /api/activities mit JSON und JWT
     R->>R: JWT prüfen
     R->>AS: create(userId, request)
@@ -436,8 +456,8 @@ sequenceDiagram
         VM-->>S: Meldung am Eingabefeld
     else Eingabe gültig
         AS->>DB: Aktivitäten der Woche und bisherige Sportarten lesen
-        AS->>AS: kcal, Wochenziel-Bonus und Punkte berechnen
-        AS->>DB: Aktivität mit kcal und Punkten speichern
+        AS->>AS: kcal, Wochenziel-Bonus, Punkte und Distanz berechnen
+        AS->>DB: Aktivität mit kcal und Punkten, dazu die Strecke, in einer Transaktion speichern
         AS->>ACH: unlockNew(userId)
         ACH->>DB: Aktivitäten und Achievements lesen
         ACH->>ACH: Regeln prüfen
@@ -446,7 +466,7 @@ sequenceDiagram
         AS-->>R: Aktivität, Punkte, Achievements
         R-->>API: 201 mit activity, pointsBreakdown, newAchievements
         API-->>VM: Antwortobjekt
-        VM->>VM: Timer zurücksetzen (falls vom Timer)
+        VM->>VM: Timer und Aufzeichnung zurücksetzen (falls vom Timer)
         opt Foto gewählt
             VM->>PP: upload(api, id, Datei)
             PP->>PP: Datei nach pending/{id}.jpg verschieben
@@ -482,13 +502,13 @@ Tab. 7: Verworfene Alternativen zu PostgreSQL (Eigendarstellung)
 
 Eine eingespielte Migration (siehe 3.4) bleibt unverändert, weil Flyway eine Änderung erkennt und das Backend dann nicht startet. Änderungen an Schema und Startdaten folgen deshalb als neue Migration. Sportarten und Achievements stehen als Daten in Tabellen (siehe 3.5).
 
-Die Oberfläche beschreibt Abschnitt 3.7. Für die Bedienung legt der Entwurf unter anderem das Verhalten des Timers fest: Er speichert Sportart, Startzeit und Pausen auf dem Handy und berechnet daraus die Dauer. So bleibt die Zeitmessung auch nach dem Schließen der App erhalten, ohne dauerhaft laufenden Hintergrunddienst. Zurückgesetzt wird der Timer erst nach erfolgreichem Speichern oder nach „Verwerfen“ mit Rückfrage.
+Die Oberfläche beschreibt Abschnitt 3.7. Für die Bedienung legt der Entwurf unter anderem das Verhalten des Timers fest: Er speichert Sportart, Startzeit und Pausen auf dem Handy und berechnet daraus die Dauer. So bleibt die Zeitmessung auch nach dem Schließen der App erhalten. Strecke und Schritte misst dagegen ein Hintergrunddienst mit dauerhafter Benachrichtigung, auch bei ausgeschaltetem Bildschirm. Zurückgesetzt wird der Timer erst nach erfolgreichem Speichern oder nach „Verwerfen“ mit Rückfrage.
 
 ### 5.3 Implementierung
 
 In der App fügt eine Zwischenschicht für HTTP-Anfragen (Interceptor) das Anmeldetoken ein und meldet die Person bei 401 ab (siehe 3.7). Deshalb sendet das Backend den Statuscode 401 außer bei der Anmeldung nur bei fehlendem oder ungültigem Anmeldetoken. Ein falsch eingegebenes bisheriges Passwort beim Passwortwechsel ergibt daher 400.
 
-Wer welche Aktivität sehen darf, steht als eine einzige Bedingung im Code, die Karte, Detail-Screen und Fotos gemeinsam nutzen. So können sie nicht voneinander abweichen. Die Mindestversion der App stieg auf Android 8.0, weil die Java-Bibliothek java.time für Datum und Uhrzeit erst ab dieser Version bereitsteht.
+Wer welche Aktivität sehen darf, steht als eine einzige Bedingung im Code, die Karte, Detail-Screen, Fotos und Strecken gemeinsam nutzen. So können sie nicht voneinander abweichen. Die Mindestversion der App stieg auf Android 8.0, weil die Java-Bibliothek java.time für Datum und Uhrzeit erst ab dieser Version bereitsteht.
 
 Während der Umsetzung traten unter anderem die folgenden zwei Probleme auf, vier weitere beschreibt Anhang E.
 
@@ -498,22 +518,22 @@ Während der Umsetzung traten unter anderem die folgenden zwei Probleme auf, vie
 
 ### 5.4 Tests
 
-Für die automatisierten Tests nutzte das Team die Testbibliotheken kotlin.test im Backend und JUnit 4 in der App. Tab. 8 fasst die Tests zusammen. API-Tests schicken Anfragen an die Endpunkte und prüfen die Antworten, das eingebettete PostgreSQL startet dafür je Testlauf neu. Unit-Tests prüfen einzelne Funktionen wie die Rechenregeln. Eine feste Uhr legt in den Backend-Tests Woche und Monat fest. Die Fake-API der ViewModel-Tests und der Testserver MockWebServer liefern vorbereitete Antworten. Die Oberfläche testet das Team nur von Hand nach der Testcheckliste (Anhang C) auf einem Samsung Galaxy A34 und einem zweiten Handy mit zweitem Konto.
+Tab. 8 fasst die Tests zusammen. API-Tests schicken Anfragen an die Endpunkte und prüfen die Antworten, das eingebettete PostgreSQL startet dafür je Testlauf neu. Unit-Tests prüfen einzelne Funktionen wie die Rechenregeln. Eine feste Uhr legt in den Backend-Tests Woche und Monat fest. Die Fake-API der ViewModel-Tests und der Testserver MockWebServer liefern vorbereitete Antworten. Die Oberfläche testet das Team nur von Hand nach der Testcheckliste (Anhang C) auf einem Samsung Galaxy A34 und einem zweiten Handy mit zweitem Konto.
 
 | Art der Tests | Werkzeuge | Anzahl |
 |---|---|---|
-| Backend: API-Tests der Endpunkte | Ktor-Testumgebung, eingebettetes PostgreSQL | 82 |
-| Backend: Rechenregeln | kotlin.test | 29 |
-| Backend: Prüfregeln für Eingaben | kotlin.test | 14 |
+| Backend: API-Tests der Endpunkte | Ktor-Testumgebung, eingebettetes PostgreSQL | 93 |
+| Backend: Rechenregeln | kotlin.test | 35 |
+| Backend: Prüfregeln für Eingaben | kotlin.test | 16 |
 | Backend: Konfiguration, Datenbankstart, Sicherheit | kotlin.test | 15 |
-| App: ViewModels | JUnit 4, Fake-API | 79 |
-| App: Datenschicht | JUnit 4, teils MockWebServer | 36 |
-| App: Rechen- und Anzeigeregeln | JUnit 4 | 37 |
-| Von Hand: Testcheckliste | zwei Handys, zwei Konten | 56 Prüfpunkte |
+| App: ViewModels | JUnit 4, Fake-API | 102 |
+| App: Datenschicht | JUnit 4, teils MockWebServer | 47 |
+| App: Rechen- und Anzeigeregeln | JUnit 4 | 56 |
+| Von Hand: Testcheckliste | zwei Handys, zwei Konten | 68 Prüfpunkte |
 
-Tab. 8: Tests nach Art, Stand 30.11.2026 (Eigendarstellung)
+Tab. 8: Tests nach Art, Stand 02.12.2026 (Eigendarstellung)
 
-Zusammen sind es 140 automatisierte Tests im Backend und 152 in der App. Laut den Testberichten des Build-Werkzeugs Gradle endeten die letzten Läufe beider Teile am 30.11.2026 ohne Fehlschlag.
+Zusammen sind es 159 automatisierte Tests im Backend und 205 in der App. Laut den Testberichten des Build-Werkzeugs Gradle endeten die letzten Läufe beider Teile am 02.12.2026 ohne Fehlschlag.
 
 Am 04.11.2026 testete das Team die Funktionen der App mit zwei Handys und zwei Konten, laut Projekttagebuch (Anhang A) ohne Fehler. Am selben Tag prüfte es die Zeitgrenzen um Mitternacht, bei der Zeitumstellung und beim Jahreswechsel. Dazu ergänzte es zwei Tests für die Umstellung auf Sommerzeit im März 2027 und die Neujahrsnacht 2026/27, die Umstellung auf Winterzeit im Oktober 2026 war schon getestet. Am 01.12.2026 ging das Team den Abschnitt „8. Fotos“ der Testcheckliste durch, ebenfalls mit zwei Handys und ohne Fehler.
 
@@ -541,7 +561,7 @@ App und Backend sind getrennte Projekte für das Build-Werkzeug Gradle, das den 
 | Jetpack Compose (Stand 2026.02.01) mit Material 3 1.4.0 | Oberfläche in Kotlin-Code nach Googles Designsystem | aus der Vorlage, fertige Bausteine wie Datumsauswahl |
 | Retrofit 3.0.0 mit OkHttp 4.12.0 | Aufrufe an das Backend | API-Aufrufe als Kotlin-Funktionen, OkHttp sendet das Anmeldetoken mit |
 | DataStore 1.2.1 | Speicher für Anmeldetoken und Timer auf dem Handy | keine lokale Datenbank nötig, übrige Daten liegen im Backend |
-| MapLibre Compose 0.12.1 | Karte mit Markierungen | kostenlose Kartendaten von OpenFreeMap (siehe 2.3) |
+| MapLibre Compose 0.12.1 | Karte mit Markierungen und Strecken | kostenlose Kartendaten von OpenFreeMap (siehe 2.3) |
 | Vico 2.3.6 | Diagramme der Statistik | Modul passend zu Material 3 |
 | Coil 3.3.0 | Fotos laden und zwischenspeichern | nutzt das Anmeldetoken der App |
 | Ktor 3.6.0 | Framework des Backends | Module für die Prüfung der Anmeldetokens, Fehlerformat, JSON und API-Tests |
@@ -575,7 +595,7 @@ Wie der Einsatz von KI formal anzugeben ist, klärt das Team mit der Betreuungsl
 
 ### 7.1 Fazit
 
-Die Problemstellung verlangte eine App, mit der man sportliche Tätigkeiten einträgt, den Kalorienverbrauch schätzt und sich mit Freunden und Familie vergleicht. TouchGrass erfüllt diese Anforderungen. Aktivitäten lassen sich per Timer oder von Hand eintragen, der Verbrauch wird über MET-Werte geschätzt, und ein eigenes Leaderboard vergleicht Freunde untereinander. Das Backend läuft in der Cloud. Den Test mit zwei Handys bestand die App am 04.11.2026, die Foto-Funktion am 01.12.2026.
+Die Problemstellung verlangte eine App, mit der man sportliche Tätigkeiten einträgt, den Kalorienverbrauch schätzt und sich mit Freunden und Familie vergleicht. TouchGrass erfüllt diese Anforderungen. Aktivitäten lassen sich per Timer oder von Hand eintragen, der Verbrauch wird über MET-Werte geschätzt, und ein eigenes Leaderboard vergleicht Freunde untereinander. Das Backend läuft in der Cloud. Den Test mit zwei Handys bestand die App am 04.11.2026, die Foto-Funktion am 01.12.2026. Strecke und Schritte sind umgesetzt und automatisiert getestet, ihr Test mit zwei Handys steht noch aus.
 
 ### 7.2 Kritische Reflexion
 
@@ -583,13 +603,13 @@ Das Projekt zeigt drei Schwachstellen. Erstens legte das Team die Reihenfolge de
 
 Zweitens entstanden Code, Tests und Texte zum großen Teil mit dem KI-Assistenten Claude Code. Einerseits lagen so an acht Tagen mit Commits bis zum 04.11.2026 App, Backend und 231 automatisierte Tests vor. Andererseits muss das Team die Ergebnisse verstehen und prüfen. Dazu dienten die Entwürfe vor den Meilensteinen, die Tests und die Abnahme auf den Handys.
 
-Drittens setzen die kostenlosen Tarife Grenzen. Der Server wechselt nach 15 Minuten ohne Anfrage in einen Ruhezustand, die erste Anfrage danach dauert etwa eine Minute, und die Datenbank fasst höchstens 1 GB (siehe 3.2 und 4.3).
+Drittens setzen die kostenlosen Tarife Grenzen, etwa den Ruhezustand des Servers und 1 GB Speicher für die Datenbank (siehe 3.2 und 4.3).
 
 ### 7.3 Handlungsempfehlung und Ausblick
 
 Für eine kleine Gruppe wie eine Familie oder einen Freundeskreis kann die App in der vorliegenden Form verteilt werden. Vor einem Einsatz mit mehr Nutzern empfiehlt das Team drei Änderungen. Ein bezahlter Server-Tarif vermeidet den Ruhezustand des Servers. Eine Prüfung der Eingaben auf Plausibilität verhindert, dass unrealistische Zeiten das Leaderboard verfälschen. Außerdem sollten sich Anmeldetokens vorzeitig sperren lassen. Mit der Foto-Funktion kommt als vierte Empfehlung eine Prüfung öffentlich sichtbarer Bilder hinzu.
 
-Als Nächstes bereitet das Team die Präsentation vor. Danach ist das GPS-Tracking vorgesehen, für das noch ein eigener Entwurf nötig ist. Für diese Schritte sollte das Team Termine bis zur Abgabe festlegen.
+Als Nächstes testet das Team Strecke und Schritte mit zwei Handys und bereitet die Präsentation vor. Für diese Schritte sollte das Team Termine bis zur Abgabe festlegen.
 
 ## Literaturverzeichnis
 
