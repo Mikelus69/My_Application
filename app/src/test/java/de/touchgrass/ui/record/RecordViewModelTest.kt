@@ -523,19 +523,36 @@ class RecordViewModelTest {
     }
 
     @Test
-    fun `Verwerfen löscht das Foto, bevor der Timer zurückgesetzt ist`() {
+    fun `Verwerfen löscht Foto und Zwischenspeicher, bevor der Timer zurückgesetzt ist`() {
+        recordTrack()
         val photo = photoFile()
         val store = object : TimerStore {
-            override val state: Flow<TimerState?> = MutableStateFlow(null)
+            override val state: Flow<TimerState?> = MutableStateFlow(joggingTimer)
             override suspend fun save(state: TimerState) {}
             override suspend fun clear() { awaitCancellation() }
         }
-        val viewModel = RecordViewModel(Api(), store, fromTimer = false, FakePhotoPreparer { photo }, pending, tracks, SavedStateHandle(), clock)
+        val viewModel = RecordViewModel(Api(), store, fromTimer = true, FakePhotoPreparer { photo }, pending, tracks, SavedStateHandle(), clock)
         viewModel.onPhotoPicked("content://media/picker/0/42")
 
         viewModel.discard()
 
         assertFalse(photo.exists())
+        assertNull(tracks.track.value)
+    }
+
+    @Test
+    fun `nach dem Speichern ist der Zwischenspeicher weg, bevor der Timer zurückgesetzt ist`() {
+        recordTrack()
+        val store = object : TimerStore {
+            override val state: Flow<TimerState?> = MutableStateFlow(joggingTimer)
+            override suspend fun save(state: TimerState) {}
+            override suspend fun clear() { awaitCancellation() }
+        }
+        val viewModel = RecordViewModel(Api(), store, fromTimer = true, noPhoto, pending, tracks, SavedStateHandle(), clock)
+
+        viewModel.save()
+
+        assertNull(tracks.track.value)
     }
 
     @Test

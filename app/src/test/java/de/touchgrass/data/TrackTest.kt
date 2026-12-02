@@ -17,6 +17,7 @@ class TrackTest {
             .withLocation(48.1, 11.0, 25.5f)
             .withLocation(48.00003, 11.0, 5f)
             .withLocation(48.00006, 11.0, 5f)
+            .withLocation(48.0001, 11.0, 5f)
             .withLocation(48.1234564, 11.9876546, null)
 
         assertEquals(

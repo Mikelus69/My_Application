@@ -39,9 +39,9 @@ class StatsFormatTest {
 
     @Test
     fun `Kilometer pro Woche mit einer Nachkommastelle`() {
-        val weeks = listOf(2430, 2450, 0, 12346, 49, 50).map { WeekMetersDto("2026-10-05", it) }
+        val weeks = listOf(2430, 2450, 0, 12346, 49, 50, Int.MAX_VALUE).map { WeekMetersDto("2026-10-05", it) }
 
-        assertEquals(listOf(2.4, 2.5, 0.0, 12.3, 0.0, 0.1), kmPerWeek(weeks))
+        assertEquals(listOf(2.4, 2.5, 0.0, 12.3, 0.0, 0.1, 2147483.6), kmPerWeek(weeks))
         assertEquals(0.1, axisStep(listOf(0.0, 0.4), 1), 1e-9)
         assertEquals(0.5, axisStep(listOf(1.5), 1), 1e-9)
         assertEquals(1.0, axisStep(listOf(2.4), 1), 1e-9)

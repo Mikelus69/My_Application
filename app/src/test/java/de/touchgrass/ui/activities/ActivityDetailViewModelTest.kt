@@ -256,7 +256,7 @@ class ActivityDetailViewModelTest {
     }
 
     @Test
-    fun `Aktivität mit Strecke lädt die Strecke`() {
+    fun `Aktivität mit Strecke lädt die Strecke, ein Fotowechsel lässt sie stehen`() {
         val loaded = CompletableDeferred<RouteDto>()
         val api = object : Api() {
             override suspend fun activity(id: Long): ActivityDto = withRoute(id)
@@ -269,11 +269,13 @@ class ActivityDetailViewModelTest {
         val whileLoading = viewModel.state.value
 
         loaded.complete(testRoute)
+        viewModel.removePhoto()
 
         assertEquals(UiState.Content(withRoute(7)), whileLoading.activity)
         assertEquals(UiState.Loading, whileLoading.route)
         assertEquals(UiState.Content(testRoute), viewModel.state.value.route)
         assertEquals(listOf(7L), api.routeCalls)
+        assertEquals(listOf(7L), api.deletedPhotos)
     }
 
     @Test

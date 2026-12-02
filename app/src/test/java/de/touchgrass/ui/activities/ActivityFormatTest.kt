@@ -6,6 +6,7 @@ import de.touchgrass.testing.testActivity
 import de.touchgrass.testing.testSports
 import org.junit.Assert.assertEquals
 import org.junit.Test
+import java.util.Locale
 
 class ActivityFormatTest {
     @Test
@@ -55,12 +56,18 @@ class ActivityFormatTest {
 
     @Test
     fun `Schritte mit Tausenderpunkt, ein Schritt in der Einzahl`() {
-        assertEquals("3.120", formatCount(3120))
-        assertEquals("100.000", formatCount(100000))
-        assertEquals("999", formatCount(999))
-        assertEquals("1.000.000", formatCount(1_000_000))
-        assertEquals("3.120 Schritte", stepsLabel(3120))
-        assertEquals("1 Schritt", stepsLabel(1))
-        assertEquals("0 Schritte", stepsLabel(0))
+        val default = Locale.getDefault()
+        Locale.setDefault(Locale.US)
+        try {
+            assertEquals("3.120", formatCount(3120))
+            assertEquals("100.000", formatCount(100000))
+            assertEquals("999", formatCount(999))
+            assertEquals("1.000.000", formatCount(1_000_000))
+            assertEquals("3.120 Schritte", stepsLabel(3120))
+            assertEquals("1 Schritt", stepsLabel(1))
+            assertEquals("0 Schritte", stepsLabel(0))
+        } finally {
+            Locale.setDefault(default)
+        }
     }
 }
