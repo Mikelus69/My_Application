@@ -23,7 +23,7 @@ Abzugeben sind die laufende App, eine Projektdokumentation und eine Präsentatio
 - **Gebaut, noch nicht auf den Handys getestet:** Strecke und Schritte (M9), zusammengeführt mit Michaels Änderung vom 01.12.: Screens laden ihre Daten gleichzeitig, die Sportarten einmal pro Start.
 - **Zwischen Freunden und Fotos dazugekommen:** Sportart-Auswahl mit Live-Suche, 25 Sportarten, Health-Check mit laufendem Commit, Tests der Wochengrenzen, App-Farben aus dem Logo.
 - **Begonnen:** die Projektdokumentation für die Berufsschule.
-- **Tests:** 159 im Backend und 205 in der App, alle grün.
+- **Tests:** 159 im Backend und 210 in der App, alle grün.
 
 ## Erledigt
 
