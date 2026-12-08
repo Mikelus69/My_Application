@@ -80,7 +80,7 @@ Nils, 3 Minuten, 2 Folien.
   - „Die ~480 kcal eben hat das Backend gerechnet, nicht die App.“ kcal, Punkte, Achievements und Leaderboard rechnet nur das Backend, so sehen alle Geräte dieselben Werte. kcal und Punkte werden beim Anlegen gespeichert, eine spätere Änderung des Gewichts ändert alte Werte nicht.
   - „Dass Lisas Aktivität verschwand, regelt eine einzige Bedingung im Code.“ Details, Karte, Fotos und Strecken nutzen dieselbe Regel und können deshalb nicht voneinander abweichen.
   - „Die Benachrichtigung eben gehört zu einem Hintergrunddienst.“ Ohne ihn bekäme eine App im Hintergrund nur wenige Standorte pro Stunde. Standort und Schritte liefert Android selbst, ohne Google-Play-Dienste.
-- **Abwägung** (Tab. 7): Eine Datenbank nur in der App hätte keine gemeinsamen Daten für Karte und Leaderboard. Firebase hat kein SQL und keine Verknüpfung von Tabellen, Punkte und Leaderboard liefen dann in der App. Supabase hätte genau den Teil ersetzt, den das Team selbst programmieren wollte.
+- **Abwägung** (Tab. 8): Eine Datenbank nur in der App hätte keine gemeinsamen Daten für Karte und Leaderboard. Firebase hat kein SQL und keine Verknüpfung von Tabellen, Punkte und Leaderboard liefen dann in der App. Supabase hätte genau den Teil ersetzt, den das Team selbst programmieren wollte.
 - **Umfang in einem Satz:** 26 Endpunkte, 8 Tabellen, rund 7.400 Zeilen Kotlin ohne Tests; neue Sportarten (heute 25) kommen per Migration ohne App-Update dazu.
 
 ## Teil 6: Einsatz von KI und Prüfung
@@ -111,7 +111,7 @@ Michael, 2,5 Minuten, 2 Folien.
 
 ## Reservefolien für die Fragen
 
-Datenmodell (Abb. 1), Navigationsstruktur (Abb. 2), Rechenregeln (Tab. 3), Daten und Sichtbarkeit (Tab. 4), Zeitlicher Ablauf (Abb. 3), Programmablauf beim Speichern (Abb. 5), verworfene Alternativen (Tab. 7), Tests nach Art (Tab. 8), Endpunkte und Fehlercodes (Anhang B).
+Datenmodell (Abb. 1), Navigationsstruktur (Abb. 2), Rechenregeln (Tab. 3), Daten und Sichtbarkeit (Tab. 4), Zeitlicher Ablauf (Abb. 3), Programmablauf beim Speichern (Abb. 5), verworfene Alternativen (Tab. 8), Tests nach Art (Tab. 9), Endpunkte und Fehlercodes (Anhang B).
 
 ## Vorbereitung
 
@@ -143,7 +143,7 @@ Datenmodell (Abb. 1), Navigationsstruktur (Abb. 2), Rechenregeln (Tab. 3), Daten
 ## Vor der Präsentation zu klären
 
 1. Strecke und Schritte mit zwei Handys testen (Abschnitt 9 der Testcheckliste). Das Ergebnis gehört in die Teile 6 und 7.
-2. Doku 4.4 ergänzen: Michaels Änderung vom 01.12. und die Aufteilung von Doku und Präsentation. Danach Teil 4 anpassen.
+2. Doku 4.4 ergänzen: die Aufteilung von Doku und Präsentation. Danach Teil 4 anpassen; Michaels Änderung vom 01.12. und die Anteile an Commits und Code stehen schon in 4.4 (Tab. 7).
 3. Kosten für Claude Code und Arbeitsstunden je Person (Platzhalter der Doku) für Teil 7.
 4. Mit der Lehrkraft klären, wie der KI-Einsatz anzugeben ist, und Teil 6 anpassen.
 5. Termin der Präsentation und ob die Fragen zu den 20 Minuten zählen.
