@@ -236,7 +236,8 @@ Beispiel: 45 Minuten Joggen (MET 8,0) ergeben bei 80 kg Körpergewicht 480 kcal,
 | Daten | Zweck | Sichtbar für |
 |---|---|---|
 | Benutzername | Anmeldung, Leaderboard, öffentliche Markierungen | angemeldete Personen |
-| E-Mail-Adresse, Passwort-Hash | Anmeldung | nur das Backend |
+| E-Mail-Adresse | Anmeldung | nur die Person selbst |
+| Passwort-Hash | Anmeldung | nur das Backend |
 | Gewicht | kcal-Schätzung | nur die Person selbst |
 | Aktivitäten mit Ort | Kernfunktion | die Person selbst, bei „Freunde“ ihre Freunde, bei „Öffentlich“ angemeldete Personen |
 | Fotos zu Aktivitäten | Anzeige in Details, Verlauf und Karte | wer die Aktivität sehen darf |
@@ -377,6 +378,18 @@ Die Planung des Projekts erarbeiteten Nils Appel und Michael Lafutkin gemeinsam.
 
 Die übrigen Commits bis zum 18.11.2026 stammen von Nils Appel, zwei davon unter dem GitHub-Konto „NilsSahur“. Dazu gehören die Commits mit Hauptentwurf und Umsetzungsplänen. Backend, App und den Betrieb bei Render und Neon setzte Nils Appel mit dem KI-Assistenten Claude Code um (siehe 6.2). Außerdem testete er die App auf den Handys. Recherche, Zeitplanung und Präsentation hatte das Team bis zum 18.11.2026 noch nicht geplant. [Aufteilung von Projektdokumentation und Präsentation]
 
+Ab dem 24.11.2026 schrieb auch Michael Lafutkin Code. Seit dem 01.12.2026 laden die Screens ihre Daten gleichzeitig, und die App holt die Sportarten nur einmal pro Start; die Änderung kam über einen Pull Request in den Hauptzweig. Zwei weitere Änderungen vom 24.11.2026 sind noch nicht übernommen: das Speichern einer Aktivität in einer Transaktion im Backend und der Wechsel der Screens ohne Überblendung. Tab. 7 zeigt die Anteile an Commits und Code bis zum 02.12.2026.
+
+| | Nils Appel | Michael Lafutkin | Gesamt |
+|---|---|---|---|
+| Commits | 144 (97,3 %) | 4 (2,7 %) | 148 |
+| Hinzugefügte Zeilen Code | 14.615 (93,7 %) | 982 (6,3 %) | 15.597 |
+| Zeilen Code ohne Projektvorlage | 14.615 (97,5 %) | 371 (2,5 %) | 14.986 |
+
+Tab. 7: Commits und hinzugefügte Zeilen Code je Person bis zum 02.12.2026 (Eigendarstellung)
+
+Gezählt sind die Commits aller Branches ohne Merge-Commits, von denen jede Person zwei hat. Als Code zählen Kotlin, SQL, die XML-Ressourcen der App, die Gradle-Skripte und die Konfiguration für Render, nicht aber Markdown-Texte, IDE-Einstellungen und der Gradle-Wrapper. Die Projektvorlage von Android Studio im ersten Commit umfasst 611 Zeilen Code. 138 der 144 Commits von Nils Appel tragen den Vermerk „Co-Authored-By: Claude“ (siehe 6.2).
+
 ## 5 Projektdurchführung
 
 ### 5.1 Anforderungsanalyse
@@ -489,7 +502,7 @@ sequenceDiagram
 
 Abb. 5: Programmablauf beim Speichern einer Aktivität (Eigendarstellung)
 
-Die Daten hängen eng zusammen: Aktivitäten gehören zu einer Person und einer Sportart, freigeschaltete Achievements zu einer Person. Wochenziel, Leaderboard und Statistik sind Summen über Wochen und Monate. Dafür ist eine relationale Datenbank ausgelegt, die verknüpfte Tabellen mit SQL auswertet. Das Team wählte PostgreSQL, auch weil es kostenlos ist. Tab. 7 nennt die verworfenen Alternativen.
+Die Daten hängen eng zusammen: Aktivitäten gehören zu einer Person und einer Sportart, freigeschaltete Achievements zu einer Person. Wochenziel, Leaderboard und Statistik sind Summen über Wochen und Monate. Dafür ist eine relationale Datenbank ausgelegt, die verknüpfte Tabellen mit SQL auswertet. Das Team wählte PostgreSQL, auch weil es kostenlos ist. Tab. 8 nennt die verworfenen Alternativen.
 
 | Alternative | Grund für die Ablehnung |
 |---|---|
@@ -498,7 +511,7 @@ Die Daten hängen eng zusammen: Aktivitäten gehören zu einer Person und einer 
 | Supabase | Basiert auf PostgreSQL, ersetzt mit fertiger Schnittstelle und Anmeldung aber den Teil, den das Team selbst programmieren will. |
 | TiDB | Ist zu MySQL statt zu PostgreSQL kompatibel. Die Migrationen müssten umgeschrieben werden, und die Tests mit eingebettetem PostgreSQL passten nicht mehr. |
 
-Tab. 7: Verworfene Alternativen zu PostgreSQL (Eigendarstellung)
+Tab. 8: Verworfene Alternativen zu PostgreSQL (Eigendarstellung)
 
 Eine eingespielte Migration (siehe 3.4) bleibt unverändert, weil Flyway eine Änderung erkennt und das Backend dann nicht startet. Änderungen an Schema und Startdaten folgen deshalb als neue Migration. Sportarten und Achievements stehen als Daten in Tabellen (siehe 3.5).
 
@@ -518,7 +531,7 @@ Während der Umsetzung traten unter anderem die folgenden zwei Probleme auf, vie
 
 ### 5.4 Tests
 
-Tab. 8 fasst die Tests zusammen. API-Tests schicken Anfragen an die Endpunkte und prüfen die Antworten, das eingebettete PostgreSQL startet dafür je Testlauf neu. Unit-Tests prüfen einzelne Funktionen wie die Rechenregeln. Eine feste Uhr legt in den Backend-Tests Woche und Monat fest. Die Fake-API der ViewModel-Tests und der Testserver MockWebServer liefern vorbereitete Antworten. Die Oberfläche testet das Team nur von Hand nach der Testcheckliste (Anhang C) auf einem Samsung Galaxy A34 und einem zweiten Handy mit zweitem Konto.
+Tab. 9 fasst die Tests zusammen. API-Tests schicken Anfragen an die Endpunkte und prüfen die Antworten, das eingebettete PostgreSQL startet dafür je Testlauf neu. Unit-Tests prüfen einzelne Funktionen wie die Rechenregeln. Eine feste Uhr legt in den Backend-Tests Woche und Monat fest. Die Fake-API der ViewModel-Tests und der Testserver MockWebServer liefern vorbereitete Antworten. Die Oberfläche testet das Team nur von Hand nach der Testcheckliste (Anhang C) auf einem Samsung Galaxy A34 und einem zweiten Handy mit zweitem Konto.
 
 | Art der Tests | Werkzeuge | Anzahl |
 |---|---|---|
@@ -531,7 +544,7 @@ Tab. 8 fasst die Tests zusammen. API-Tests schicken Anfragen an die Endpunkte un
 | App: Rechen- und Anzeigeregeln | JUnit 4 | 56 |
 | Von Hand: Testcheckliste | zwei Handys, zwei Konten | 68 Prüfpunkte |
 
-Tab. 8: Tests nach Art, Stand 02.12.2026 (Eigendarstellung)
+Tab. 9: Tests nach Art, Stand 02.12.2026 (Eigendarstellung)
 
 Zusammen sind es 159 automatisierte Tests im Backend und 205 in der App. Laut den Testberichten des Build-Werkzeugs Gradle endeten die letzten Läufe beider Teile am 02.12.2026 ohne Fehlschlag.
 
@@ -553,7 +566,7 @@ Den Betrieb kontrolliert das Team über `/api/health`. Die Antwort `{"status":"o
 
 ### 6.1 Techniken und Werkzeuge
 
-App und Backend sind getrennte Projekte für das Build-Werkzeug Gradle, das den Code übersetzt, testet und verpackt. Tab. 9 nennt die Techniken, Abschnitt 5.2 mit Tab. 7 die Abwägung gegen Alternativen.
+App und Backend sind getrennte Projekte für das Build-Werkzeug Gradle, das den Code übersetzt, testet und verpackt. Tab. 10 nennt die Techniken, Abschnitt 5.2 mit Tab. 8 die Abwägung gegen Alternativen.
 
 | Technik und Version | Zweck | Grund oder Nutzen |
 |---|---|---|
@@ -567,11 +580,11 @@ App und Backend sind getrennte Projekte für das Build-Werkzeug Gradle, das den 
 | Ktor 3.6.0 | Framework des Backends | Module für die Prüfung der Anmeldetokens, Fehlerformat, JSON und API-Tests |
 | Exposed 1.6.0 | Datenbankzugriff | Abfragen als Kotlin-Code |
 | Flyway 13.10.3 | Datenbankschema als nummerierte SQL-Dateien (Migrationen) | siehe 3.4 |
-| PostgreSQL 18.6 (lokal) | relationale Datenbank, beim Entwickeln vom Backend selbst gestartet | siehe 5.2, Tab. 7 |
+| PostgreSQL 18.6 (lokal) | relationale Datenbank, beim Entwickeln vom Backend selbst gestartet | siehe 5.2, Tab. 8 |
 | JWT (java-jwt 4.6.0) und BCrypt 0.10.2 | signierte Anmeldetokens, Passwörter als nicht umkehrbare Hashwerte | kein Passwort im Klartext, das Backend prüft die Signatur |
 | Docker mit Java 21 (eclipse-temurin) | Backend samt Java-Laufzeitumgebung als startfertiges Container-Abbild | Render hat keine eigene Laufzeitumgebung für Sprachen der Java-Plattform wie Kotlin (Vgl. Render, o. J. b) |
 
-Tab. 9: Verwendete Techniken (Eigendarstellung)
+Tab. 10: Verwendete Techniken (Eigendarstellung)
 
 [offen: Auswahlgründe für Kotlin im Backend, Retrofit, Vico, Ktor, Exposed, JWT und BCrypt.]
 
@@ -587,7 +600,7 @@ Nach den Vorgaben des Teams schrieb Claude Code die Entwürfe und Umsetzungsplä
 
 Die Entscheidungen traf das Team. Bei offenen Fragen legte Claude Code Varianten mit Vor- und Nachteilen vor, und das Team wählte aus. Beispiele sind die Stellen und das Suchverhalten der Sportart-Auswahl, das Farbschema aus drei berechneten Varianten, Anzahl, Größe und Anzeigeorte der Fotos sowie die Form dieser Dokumentation. Das Team richtete zudem die Dienste bei Render und Neon ein, hinterlegte dort die Zugangsdaten und trug neue Sportarten in die Datenbank ein. Neue Funktionen testete es auf zwei Handys mit zwei Konten und meldete gefundene Fehler zurück. Die Pushes zu GitHub führte das Team selbst aus.
 
-Geprüft wurden die Ergebnisse auf drei Wegen. Die Umsetzungspläne sehen vor jedem Commit einer Aufgabe einen Lauf der automatisierten Tests vor (Tab. 8). Von Hand testete das Team die Funktionen mit zwei Handys, zuletzt am 01.12.2026 die Foto-Funktion. Die Aussagen dieser Dokumentation wurden mit Commits, Plänen und Entwürfen abgeglichen. Auf diese Weise fielen Fehler der KI vor der Auslieferung auf, zum Beispiel Tests, die nach der Migration V7 noch die alte Anzahl der Sportarten erwarteten.
+Geprüft wurden die Ergebnisse auf drei Wegen. Die Umsetzungspläne sehen vor jedem Commit einer Aufgabe einen Lauf der automatisierten Tests vor (Tab. 9). Von Hand testete das Team die Funktionen mit zwei Handys, zuletzt am 01.12.2026 die Foto-Funktion. Die Aussagen dieser Dokumentation wurden mit Commits, Plänen und Entwürfen abgeglichen. Auf diese Weise fielen Fehler der KI vor der Auslieferung auf, zum Beispiel Tests, die nach der Migration V7 noch die alte Anzahl der Sportarten erwarteten.
 
 Wie der Einsatz von KI formal anzugeben ist, klärt das Team mit der Betreuungslehrkraft.
 

@@ -575,7 +575,7 @@ Nicht verwendet werden `ACCESS_BACKGROUND_LOCATION` (die Aufzeichnung startet nu
 | Datum | Zweck | Sichtbar für |
 |---|---|---|
 | Benutzername | Anmeldung, Leaderboard, öffentliche Marker | alle Nutzer |
-| E-Mail | Anmeldung | nur Backend |
+| E-Mail | Anmeldung | nur die Person selbst |
 | Passwort-Hash | Anmeldung | nur Backend |
 | Gewicht | kcal-Schätzung | nur die Person selbst |
 | Aktivitäten inkl. Standort | Kernfunktion | die Person selbst, bei „Freunde“ ihre Freunde, bei „öffentlich“ alle |
