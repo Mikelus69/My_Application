@@ -65,8 +65,8 @@ Michael spricht, Nils bedient Handy 1 und 2. 4 Minuten, darin 0,5 Minuten Puffer
 
 1. Handy 1: 👤 Profil → 👥 Freunde → Anfrage an `lisa_k`. Lisa steht für eine Freundin aus dem Freundeskreis, ihr Konto ist vorbereitet. Das sagt Michael offen.
 2. Handy 2: Lisa nimmt die Anfrage in ihrem Profil an.
-3. Handy 1: 🗺️ Karte → „📍 Mein Standort“. Lisas Aktivität mit „👥 Freunde“ erscheint in Petrol, ihre öffentlichen in Grau. Ein Tipp auf ihren Spaziergang öffnet das Fenster mit Strecke, Distanz, Schritten und kcal, ihre Wanderung zeigt ein Foto. Bei „🌎 Öffentlich“ sehen alle angemeldeten Personen die ganze Strecke mit Start und Ziel.
-4. Handy 1: 🏆 Erfolge mit Übersicht (Wochenziel erreicht), Achievements und Leaderboard „Woche · Punkte · Freunde“ mit beiden Konten. Das Leaderboard wertet Punkte oder Minuten, keine kcal, sonst bestimmte das Körpergewicht den Rang.
+3. Handy 1: 🗺️ Karte → „📍 Mein Standort“. Lisas Aktivitäten erscheinen jetzt in Petrol, der Farbe für Freunde, dazu ihre Aktivität mit „👥 Freunde“. Ein Tipp auf ihren Spaziergang öffnet das Fenster mit Strecke, Distanz, Schritten und kcal, ihre Wanderung zeigt ein Foto. Bei „🌎 Öffentlich“ sehen alle angemeldeten Personen die ganze Strecke mit Start und Ziel.
+4. Handy 1: 🏆 Erfolge mit Übersicht (Wochenziel erreicht), Achievements und Leaderboard „Woche · Punkte · Freunde“ mit beiden Konten. Das Leaderboard wertet Punkte oder Minuten, keine kcal, sonst würde das Körpergewicht den Rang mitbestimmen.
 5. Handy 2, wenn der Puffer reicht: Lisas Statistik mit Kilometern und Schritten pro Woche. Strecke und Schritte zählen für Statistik und Achievements, nicht für Punkte.
 6. Handy 1: Freundschaft mit `lisa_k` beenden, zurück zur Karte. Lisas Aktivität für Freunde ist verschwunden, die öffentlichen bleiben. Die Folie fasst links nach Tab. 4 „Daten, Zweck und Sichtbarkeit“ zusammen, wer was sieht; die ganze Tabelle ist eine Reservefolie.
 
@@ -74,7 +74,7 @@ Michael spricht, Nils bedient Handy 1 und 2. 4 Minuten, darin 0,5 Minuten Puffer
 
 Michael, 2 Minuten, 2 Folien.
 
-- **Soll-Ist:** Die Folie „Lieferumfang“ aus Teil 1 kommt mit Haken wieder, jedes Kriterium mit Meilenstein und Datum: M1 Konten (20.10.), M2 Aktivitäten und M3 Timer und Karte (21.10.), M4 Erfolge (26.10.), M5 Statistik (27.10.), M6 Betrieb in der Cloud (27.10. bis 02.11.), M7 Freunde (02. bis 03.11.), M8 Fotos (18. bis 30.11.), M9 Strecke und Schritte (01. bis 02.12.).
+- **Soll-Ist:** Die Folie „Lieferumfang“ aus Teil 1 kommt mit Haken wieder, jedes Kriterium mit Meilenstein und Datum: M1 Konten (20.10.), M2 Aktivitäten und M3 Timer und Karte (21.10.), M4 Erfolge (26.10.), M5 Statistik (27.10.), M6 Betrieb in der Cloud (27.10. bis 02.11.), M7 Freunde (02. bis 03.11.), M8 Fotos (18. bis 30.11.), M9 Strecke und Schritte (01. bis 02.12.). Strecke und Schritte bekommen einen Kreis statt eines Hakens: Umgesetzt sind sie, aber die Streckenpunkte lagen bei Tests oft falsch, und die Ursache ist noch offen.
 - **Nicht live gezeigt:** Registrieren mit Fehlermeldungen, Foto hochladen, Passwort ändern, Abmelden und Konto löschen. Diese Abläufe prüft die Testcheckliste (Doku, Anhang C).
 - **Vorgehen:** Phasen nach DIN 69901, wie der Leitfaden sie nennt (Tab. 5). Das Produkt entstand vom 20.10. bis 02.12.2026 in den Meilensteinen M0 bis M9, jeder mit einem vorführbaren Ergebnis (Zeitstrahl Abb. 3). Vor dem Code stand ein Entwurf, je Meilenstein ein Umsetzungsplan, zusammen 12 Pläne mit 84 Aufgaben. Für 67 Aufgaben sehen die Pläne vor, erst einen Test zu schreiben, der fehlschlägt, und danach den Code. Eine Aufgabe endete in der Regel mit einem Commit.
 - **Offen gesagt:** Einen Zeitplan mit Terminen gab es nicht (siehe Teil 7).
@@ -89,7 +89,7 @@ Nils, 3 Minuten, 2 Folien.
   - „Die ~480 kcal eben hat das Backend gerechnet, nicht die App.“ kcal, Punkte, Achievements und Leaderboard rechnet nur das Backend, so sehen alle Geräte dieselben Werte. kcal und Punkte werden beim Anlegen gespeichert, eine spätere Änderung des Gewichts ändert alte Werte nicht.
   - „Dass Lisas Aktivität verschwand, regelt eine einzige Bedingung im Code.“ Details, Karte, Fotos und Strecken nutzen dieselbe Regel und können deshalb nicht voneinander abweichen.
   - „Die Benachrichtigung eben gehört zu einem Hintergrunddienst.“ Ohne ihn bekäme eine App im Hintergrund nur wenige Standorte pro Stunde. Standort und Schritte liefert Android selbst, ohne Google-Play-Dienste.
-- **Abwägung** (Tab. 8): Eine Datenbank nur in der App hätte keine gemeinsamen Daten für Karte und Leaderboard. Firebase hat kein SQL und keine Verknüpfung von Tabellen, Punkte und Leaderboard liefen dann in der App. Supabase hätte genau den Teil ersetzt, den das Team selbst programmieren wollte.
+- **Abwägung** (Tab. 8): Eine Datenbank nur in der App hätte keine gemeinsamen Daten für Karte und Leaderboard. Firebase hat kein SQL und keine Verknüpfung von Tabellen, Punkte und Leaderboard liefen dann in der App oder in Cloud-Funktionen, das eigene Backend fiele weg. Supabase hätte genau den Teil ersetzt, den das Team selbst programmieren wollte.
 - **Umfang in einem Satz:** 26 Endpunkte, 8 Tabellen, rund 7.400 Zeilen Kotlin ohne Tests; neue Sportarten (heute 25) kommen per Migration ohne App-Update dazu.
 
 ## Teil 6: Einsatz von KI und Prüfung
@@ -97,11 +97,11 @@ Nils, 3 Minuten, 2 Folien.
 Nils, 2,5 Minuten, 2 Folien.
 
 - **Folie mit zwei Spalten:**
-  - *Claude Code*, der KI-Assistent der Firma Anthropic, lief auf dem Rechner von Nils Appel, jede Sitzung begann mit einem Auftrag des Teams. Er schrieb nach den Vorgaben des Teams Entwürfe, Umsetzungspläne, Code und Tests, führte die Tests aus, suchte Fehlerursachen, recherchierte Bibliotheken und Tarifgrenzen und verfasste Texte wie README, API-Vertrag, Testcheckliste und Entwürfe der Doku. Auch dieses Konzept und die Folien entstehen mit Claude Code. 138 der 144 Commits von Nils Appel tragen den Vermerk „Co-Authored-By: Claude“ (Doku Tab. 7).
+  - *Claude Code*, der KI-Assistent der Firma Anthropic, lief auf dem Rechner von Nils Appel, Michael Lafutkin nutzte ihn für zwei Commits vom 24.11.; jede Sitzung begann mit einem Auftrag des Teams. Er schrieb nach den Vorgaben des Teams Entwürfe, Umsetzungspläne, Code und Tests, führte die Tests aus, suchte Fehlerursachen, recherchierte Bibliotheken und Tarifgrenzen und verfasste Texte wie README, API-Vertrag, Testcheckliste und Entwürfe der Doku. Auch dieses Konzept und die Folien entstehen mit Claude Code. 138 der 144 Commits von Nils Appel und 2 der 4 von Michael Lafutkin tragen den Vermerk „Co-Authored-By: Claude“ (Doku Tab. 7).
   - *Das Team* entschied aus Varianten mit Vor- und Nachteilen, etwa über das Farbschema aus drei Varianten, Anzahl und Größe der Fotos und die Grenze für ungenaue Streckenpunkte (10 statt 25 m nach dem ersten Test draußen). Es richtete Render und Neon ein, testete auf zwei Handys mit zwei Konten, meldete gefundene Fehler zurück und pushte selbst.
 - **Folie „So wurde geprüft“:**
   - Automatisierte Tests: 159 im Backend und 205 in der App. Die Pläne sehen vor dem Commit einer Aufgabe einen Testlauf vor, außer bei reinen Doku-Aufgaben. Die letzten Läufe am 02.12.2026 endeten ohne Fehlschlag.
-  - Tests von Hand nach der Testcheckliste mit 68 Prüfpunkten auf zwei Handys: am 04.11. alle Funktionen, am 01.12. die Fotos, [Datum] Strecke und Schritte.
+  - Tests von Hand auf zwei Handys nach der Testcheckliste, die heute 68 Prüfpunkte hat: am 04.11. alle Funktionen, am 01.12. die Fotos, [Datum] Strecke und Schritte.
   - Gesamtprüfungen: Bei M8 liefen 23 absichtlich eingebaute Fehler gegen die Tests, 15 fielen auf, die fehlenden Tests kamen dazu. Bei M9 fand die Gesamtprüfung zwei Fehler im Code, die danach behoben wurden.
   - Die Doku wurde mit Commits, Plänen und Entwürfen abgeglichen.
 - **Einordnung:** Einerseits lagen so nach acht Tagen mit Commits App, Backend und 231 Tests vor. Andererseits muss das Team jedes Ergebnis verstehen und prüfen.
@@ -111,7 +111,7 @@ Nils, 2,5 Minuten, 2 Folien.
 
 Michael, 2,5 Minuten, 2 Folien.
 
-- **Fazit** mit Bezug zu den vier Anliegen: Bewegung lässt sich per Timer, nachträglich und mit Strecke und Schritten festhalten, Kalorien schätzt das Backend über MET-Werte, Freunde vergleichen sich im Leaderboard, und drei Sichtbarkeitsstufen schützen die Daten. Die Tests mit zwei Handys am 04.11. und 01.12. liefen ohne Fehler, Strecke und Schritte: [Ergebnis des Tests].
+- **Fazit** mit Bezug zu den vier Anliegen: Bewegung lässt sich per Timer, nachträglich und mit Strecke und Schritten festhalten, Kalorien schätzt das Backend über MET-Werte, Freunde vergleichen sich im Leaderboard, und drei Sichtbarkeitsstufen schützen die Daten, nur die Streckenpunkte sind oft noch ungenau. Den Test aller Funktionen am 04.11. und den der Fotos am 01.12. hat die App auf zwei Handys bestanden, Strecke und Schritte: [Ergebnis des Tests].
 - **Kritische Reflexion** (Doku 7.2): Die Meilensteine hatten keine Termine. Der Anteil der KI ist groß, das Team muss die Ergebnisse verstehen und prüfen. Die kostenlosen Tarife setzen Grenzen.
 - **Grenzen für den Kunden:** kcal sind geschätzt. Eingaben prüft niemand auf Plausibilität, auch die eben nachgetragenen 45 Minuten nicht. Nach 15 Minuten ohne Anfrage dauert der erste Aufruf etwa eine Minute. Eine Anmeldung gilt 30 Tage und lässt sich nicht vorzeitig sperren. Die Strecke ist nur so genau wie der Standort des Handys. Wer an der Wohnung startet, wählt „Privat“ oder „Freunde“.
 - **Kosten:** Der Betrieb kostet 0 € im kostenlosen Tarif von Render und Neon. Claude Code: [Kosten und Kostenträger]. Arbeitszeit: [Stunden je Person].

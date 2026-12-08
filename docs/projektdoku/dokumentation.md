@@ -388,7 +388,7 @@ Ab dem 24.11.2026 schrieb auch Michael Lafutkin Code. Seit dem 01.12.2026 laden 
 
 Tab. 7: Commits und hinzugefügte Zeilen Code je Person bis zum 02.12.2026 (Eigendarstellung)
 
-Gezählt sind die Commits aller Branches ohne Merge-Commits, von denen jede Person zwei hat. Als Code zählen Kotlin, SQL, die XML-Ressourcen der App, die Gradle-Skripte und die Konfiguration für Render, nicht aber Markdown-Texte, IDE-Einstellungen und der Gradle-Wrapper. Die Projektvorlage von Android Studio im ersten Commit umfasst 611 Zeilen Code. 138 der 144 Commits von Nils Appel tragen den Vermerk „Co-Authored-By: Claude“ (siehe 6.2).
+Gezählt sind die Commits aller Branches ohne Merge-Commits, von denen jede Person zwei hat. Als Code zählen Kotlin, SQL, die XML-Ressourcen der App, die Gradle-Skripte und die Konfiguration für Render, nicht aber Markdown-Texte, IDE-Einstellungen und der Gradle-Wrapper. Die Projektvorlage von Android Studio im ersten Commit umfasst 611 Zeilen Code. 138 der 144 Commits von Nils Appel und 2 der 4 von Michael Lafutkin tragen den Vermerk „Co-Authored-By: Claude“ (siehe 6.2).
 
 ## 5 Projektdurchführung
 
@@ -594,7 +594,7 @@ Entwickelt wurde mit Android Studio 2026.2.1, Gradle 9.4.1 und Git 2.46 (siehe T
 
 ### 6.2 Einsatz von KI
 
-Für Entwurf, Programmierung, Tests und Dokumentation setzte das Team den KI-Assistenten Claude Code der Firma Anthropic ein. Claude Code beruht auf dem Sprachmodell Claude. Der Assistent liest und schreibt Dateien im Projekt, führt Befehle wie Testläufe aus und hält Änderungen als Commits fest. Er lief auf dem Rechner von Nils Appel, und jede Sitzung begann mit einem Auftrag des Teams.
+Für Entwurf, Programmierung, Tests und Dokumentation setzte das Team den KI-Assistenten Claude Code der Firma Anthropic ein. Claude Code beruht auf dem Sprachmodell Claude. Der Assistent liest und schreibt Dateien im Projekt, führt Befehle wie Testläufe aus und hält Änderungen als Commits fest. Er lief auf dem Rechner von Nils Appel, Michael Lafutkin nutzte ihn für zwei Commits vom 24.11.2026. Jede Sitzung begann mit einem Auftrag des Teams.
 
 Nach den Vorgaben des Teams schrieb Claude Code die Entwürfe und Umsetzungspläne, den Code und die Tests von Backend und App und führte die Tests aus. Außerdem analysierte er Fehlerursachen, etwa warum Render nach einem Push nicht neu baute. Er recherchierte Bibliotheken und Tarifgrenzen und verfasste Texte wie die README, den API-Vertrag, die Testcheckliste und Entwürfe dieser Dokumentation.
 
