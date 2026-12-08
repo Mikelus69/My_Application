@@ -444,6 +444,8 @@ Liegt ein Token im `TokenStore`, öffnet die App die Karte, sonst Login (mit Wec
 
 Bottom-Bar: 🗺️ Karte · ➕ Aktivität · 🏆 Erfolge · 👤 Profil
 
+Alle Screens wechseln sofort, ohne Überblendung: zwischen den Tabs, zu Unterseiten und zwischen Login und Registrieren. Jeder Screen liegt auf einem eigenen deckenden Hintergrund, damit beim Wechsel der vorige Screen nicht durchscheint.
+
 ### 🗺️ Karte
 
 - Eigene Marker in Akzentfarbe, die von Freunden in einer zweiten Farbe, alle anderen in Grau.

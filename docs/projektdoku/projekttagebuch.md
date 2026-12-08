@@ -93,6 +93,12 @@ Protokoll der Arbeit am Projekt mit Datum. Die Einträge bis zum 18.11.2026 sind
   - Plan aus sechs Blickwinkeln geprüft (Abgleich mit der Probe, Entwurf und Vorgaben, Android zur Laufzeit, Sicherheit im Backend, Ausführbarkeit, Doku), jeder Befund von zwei weiteren Prüfungen gegengeprüft. Die bestätigten Befunde sind eingearbeitet, etwa: Das Backend erkennt abgeschnittene Fotos, und ein im Hintergrund gespeichertes Formular kommt nach dem Beenden der App nicht wieder. Danach waren in der Kopie 137 Tests im Backend und 132 in der App grün, Lint meldete keine Fehler.
   - Übergabe auf den Stand mit Plan gebracht.
 
+## 23.11.2026 – Wechsel der Screens ohne Überblendung
+
+- Beim Wechsel zwischen den Tabs, zu Unterseiten und zwischen Login und Registrieren blendete Navigation Compose 0,7 Sekunden über. Dabei lagen beide Screens halb durchsichtig übereinander. Die Überblendung ist abgeschaltet.
+- Danach wirkte der Wechsel im Emulator noch unsauberer. Eine Aufnahme jedes einzelnen Frames zeigte den Grund: Navigation Compose zeichnet beim Wechsel einige Frames lang beide Screens. Die Screens hatten keinen eigenen Hintergrund, deshalb schien der untere voll durch. Jetzt liegt jeder Screen auf einem deckenden Hintergrund.
+- Geprüft im Emulator mit `screenrecord`: Vorher zeigten alle vier aufgenommenen Tab-Wechsel 2 bis 5 Frames mit beiden Screens, danach keiner mehr. Der Wechsel zur Karte, zu einer Unterseite und zurück zeigt ebenfalls kein Doppelbild. Testlauf: 111 Tests in der App, alle grün.
+
 ## 23.11.2026 – M8 Fotos
 
 - **M8 Fotos, Backend:** Fotos hochladen und entfernen (`PUT` und `DELETE /api/activities/{id}/photo`), die API-Doku vorher angepasst. Migration V8 mit der Tabelle `activity_photos`, der Sequenz `photo_versions` und der Spalte `activities.photo_version`. Der Server lehnt Fotos über 200 KB mit 413 ab und prüft JPEG-Kennung und Seitenlänge (höchstens 512 Pixel), ohne das Bild zu entpacken.
