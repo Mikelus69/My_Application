@@ -296,6 +296,10 @@ Nach jeder neuen Aktivität:
 
 Für `GET /achievements` liefert dieselbe Auswertung auch den Fortschritt gesperrter Achievements, z. B. 7/10.
 
+### Anlegen als Transaktion
+
+Aktivität, Punkte und neue Achievements werden in einer Transaktion gespeichert: Scheitert ein Schritt, bleibt nichts gespeichert. Die Transaktion sperrt zuerst die Zeile der Person (`SELECT … FOR UPDATE`, Isolationsstufe READ COMMITTED). Ein gleichzeitiges zweites Anlegen derselben Person wartet und sieht danach die erste Aktivität, damit Sportart- und Wochenziel-Bonus nicht doppelt vergeben werden.
+
 ### Streak
 
 - Grundlage ist die Menge der Kalendertage (Europe/Berlin), an denen die Person mindestens eine Aktivität hat.
@@ -595,6 +599,7 @@ Nicht verwendet werden `ACCESS_BACKGROUND_LOCATION` (die Aufzeichnung startet nu
 - **API-Tests** mit Ktor `testApplication` gegen ein eingebettetes PostgreSQL (zonky, ein frisches pro Testlauf):
   - Registrieren und Login, doppelte E-Mail ergibt 409
   - Aktivität anlegen, Punkte und neue Achievements in der Antwort
+  - Scheitert beim Anlegen ein Schritt, bleibt nichts gespeichert; gleichzeitiges Anlegen vergibt keinen Bonus doppelt
   - Fremde Aktivität löschen ergibt 403
   - Ungültige Eingaben ergeben 400 mit `field`
   - Ohne Token ergibt 401

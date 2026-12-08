@@ -1,5 +1,6 @@
 package de.touchgrass
 
+import de.touchgrass.activities.ActivityDto
 import de.touchgrass.activities.CreateActivityResponse
 import de.touchgrass.activities.Visibility
 import de.touchgrass.logic.PointsBreakdown
@@ -8,10 +9,15 @@ import de.touchgrass.users.GoalType
 import de.touchgrass.users.UpdateMeRequest
 import io.ktor.client.call.body
 import io.ktor.client.request.bearerAuth
+import io.ktor.client.request.get
 import io.ktor.client.request.patch
 import io.ktor.client.request.post
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.testing.testApplication
+import org.jetbrains.exposed.v1.jdbc.transactions.transaction
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
+import kotlin.concurrent.thread
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -101,5 +107,51 @@ class ActivityCreateTest {
         val client = startApp()
 
         assertEquals(HttpStatusCode.Unauthorized, client.post("/api/activities") { jsonBody(activity()) }.status)
+    }
+
+    @Test
+    fun `scheitert das Freischalten der Achievements, bleibt keine Aktivität gespeichert`() = testApplication {
+        val client = startApp()
+        val token = client.register("max_m").token
+        transaction(TestDatabase.database) {
+            exec("CREATE FUNCTION test_freischalten_scheitert() RETURNS trigger LANGUAGE plpgsql AS 'BEGIN RAISE EXCEPTION ''Freischalten scheitert''; END'")
+            exec("CREATE TRIGGER test_freischalten_scheitert BEFORE INSERT ON user_achievements FOR EACH ROW EXECUTE FUNCTION test_freischalten_scheitert()")
+        }
+        try {
+            val response = client.post("/api/activities") { bearerAuth(token); jsonBody(activity()) }
+
+            assertEquals(HttpStatusCode.InternalServerError, response.status)
+            assertEquals(emptyList<ActivityDto>(), client.get("/api/activities") { bearerAuth(token) }.body<List<ActivityDto>>())
+        } finally {
+            transaction(TestDatabase.database) {
+                exec("DROP TRIGGER test_freischalten_scheitert ON user_achievements")
+                exec("DROP FUNCTION test_freischalten_scheitert()")
+            }
+        }
+    }
+
+    @Test
+    fun `gleichzeitiges Anlegen wartet auf das erste und vergibt die Boni nicht doppelt`() = testApplication {
+        val client = startApp()
+        val token = client.register("max_m").token
+        client.patch("/api/me") { bearerAuth(token); jsonBody(UpdateMeRequest(goalType = GoalType.MINUTES, goalTarget = 60)) }
+        val firstHoldsLock = CountDownLatch(1)
+        val firstSave = thread {
+            transaction(TestDatabase.database) {
+                exec("SELECT id FROM users WHERE username = 'max_m' FOR UPDATE")
+                exec(
+                    "INSERT INTO activities (user_id, sport_code, started_at, duration_min, calories_kcal, points, goal_bonus) " +
+                        "SELECT id, 'RUNNING', '2026-10-05T09:00:00+02:00', 60, 600, 140, TRUE FROM users WHERE username = 'max_m'"
+                )
+                firstHoldsLock.countDown()
+                Thread.sleep(1_000)
+            }
+        }
+        assertTrue(firstHoldsLock.await(10, TimeUnit.SECONDS))
+
+        val second = client.createActivity(token, activity(startedAt = "2026-10-07T09:00:00+02:00", durationMin = 60))
+        firstSave.join()
+
+        assertEquals(PointsBreakdown(60, 10, 0, 0, 70), second.pointsBreakdown)
     }
 }

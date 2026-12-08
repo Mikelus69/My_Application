@@ -21,9 +21,9 @@ Abzugeben sind die laufende App, eine Projektdokumentation und eine Präsentatio
 
 - **Fertig und auf zwei Handys getestet:** das MVP aus Konten, Aktivitäten, Timer und Karte, Erfolgen, Statistik und Betrieb in der Cloud, dazu die Erweiterungen Freunde und Fotos.
 - **Gebaut, erst kurz auf einem Handy getestet:** Strecke und Schritte (M9), zusammengeführt mit Michaels Änderung vom 01.12.: Screens laden ihre Daten gleichzeitig, die Sportarten einmal pro Start.
-- **Zwischen Freunden und Fotos dazugekommen:** Sportart-Auswahl mit Live-Suche, 25 Sportarten, Health-Check mit laufendem Commit, Tests der Wochengrenzen, App-Farben aus dem Logo.
+- **Zwischen Freunden und Fotos dazugekommen:** Sportart-Auswahl mit Live-Suche, 25 Sportarten, Health-Check mit laufendem Commit, Tests der Wochengrenzen, App-Farben aus dem Logo, Speichern einer Aktivität in einer Transaktion.
 - **Begonnen:** die Projektdokumentation für die Berufsschule und die Präsentation, deren Konzept und Format stehen.
-- **Tests:** 159 im Backend und 210 in der App, alle grün.
+- **Tests:** 161 im Backend und 210 in der App, alle grün.
 
 ## Erledigt
 
@@ -43,6 +43,7 @@ Abzugeben sind die laufende App, eine Projektdokumentation und eine Präsentatio
 | Farben | 18.11. | eigenes Farbschema aus dem Logo statt Vorlagen-Lila | – |
 | Entwurf Fotos | 18.11. | Entwurf fertig und abgestimmt | `specs/2026-11-18-fotos-design.md` |
 | M8 Fotos | 18.11. bis 30.11. | Ein Foto pro Aktivität aus Galerie oder Kamera, verkleinert auf höchstens 512 Pixel, in der Datenbank, sichtbar in Details, Verlauf und Karte; nach der Gesamtprüfung nachgebessert, ein Foto wartet nach Netz- oder Serverfehlern auf „Foto erneut hochladen“ | `plans/2026-11-18-m8-fotos.md`, `plans/2026-11-25-m8-nachbesserung.md` |
+| Transaktion beim Speichern | 23.11. | Anlegen einer Aktivität als eine Transaktion mit Sperre auf die Person: Scheitert ein Schritt, bleibt nichts gespeichert, und kein Bonus wird doppelt vergeben | – |
 | M9 Strecke und Schritte | 01.12. bis 02.12. | Strecke per GPS und Schritte per Schrittzähler je nach Sportart in einem Hintergrunddienst mit Benachrichtigung, Migration V9, Distanz und Schritte in Timer, Formular, Details, Karte und Statistik, die Distanz auch im Verlauf, vier neue Achievements; ohne eigenen Entwurf, die Entscheidungen stehen im Plan; nach der Gesamtprüfung nachgebessert: Karten-Fenster gibt die Karte frei, ein verspäteter Start des Dienstes zeichnet nicht weiter, Tests geschärft | `plans/2026-12-01-m9-strecke-schritte.md`, `plans/2026-12-02-m9-nachbesserung.md` |
 
 Die Pläne liegen unter `docs/superpowers/plans/`, die Entwürfe unter `docs/superpowers/specs/`.
@@ -66,6 +67,7 @@ Die Pläne liegen unter `docs/superpowers/plans/`, die Entwürfe unter `docs/sup
 | JWT gilt 30 Tage, ohne Refresh. 401 nur bei fehlendem oder ungültigem Token und beim falschen Login, Eingabefehler 400 mit Feldname, nur ein zu großes Foto 413 mit Feld `photo`. | Die App meldet bei 401 ab, ein Tippfehler darf das nicht auslösen. |
 | Sichtbarkeit privat, Freunde oder öffentlich; die Regel steht nur an einer Stelle (`ActivityRepository`). | Karte, Details, Fotos und Strecken können nicht voneinander abweichen. |
 | Eine Freundschaft ist eine Zeile pro Paar mit eindeutigem Index. | Doppelte oder gleichzeitige Anfragen sind ausgeschlossen. |
+| Das Anlegen einer Aktivität ist eine Transaktion, die zuerst die Zeile der Person sperrt (READ COMMITTED). | Scheitert ein Schritt, bleibt nichts gespeichert. Ein gleichzeitiges zweites Anlegen wartet und vergibt keinen Bonus doppelt. |
 | Render und Neon im Gratis-Tarif, Region Frankfurt. | Kostenlos und in Deutschland. Der Server schläft nach 15 Minuten ein, deshalb wartet die App bis zu zwei Minuten und zeigt einen Hinweis. |
 | Geheimnisse (`DB_URL`, `JWT_SECRET`) nur bei Render, nie im Git. | Das Repository ist für mehrere Personen zugänglich. |
 | `/api/health` nennt den laufenden Commit. | Damit lässt sich prüfen, ob Render den gepushten Stand wirklich gebaut hat. |

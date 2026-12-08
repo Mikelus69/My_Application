@@ -99,6 +99,13 @@ Protokoll der Arbeit am Projekt mit Datum. Die Einträge bis zum 18.11.2026 sind
 - Danach wirkte der Wechsel im Emulator noch unsauberer. Eine Aufnahme jedes einzelnen Frames zeigte den Grund: Navigation Compose zeichnet beim Wechsel einige Frames lang beide Screens. Die Screens hatten keinen eigenen Hintergrund, deshalb schien der untere voll durch. Jetzt liegt jeder Screen auf einem deckenden Hintergrund.
 - Geprüft im Emulator mit `screenrecord`: Vorher zeigten alle vier aufgenommenen Tab-Wechsel 2 bis 5 Frames mit beiden Screens, danach keiner mehr. Der Wechsel zur Karte, zu einer Unterseite und zurück zeigt ebenfalls kein Doppelbild. Testlauf: 111 Tests in der App, alle grün.
 
+## 23.11.2026 – Speichern einer Aktivität in einer Transaktion
+
+- **Speichern abgesichert:** Bei der Durchsicht der Architektur fiel auf, dass das Backend beim Anlegen einer Aktivität jeden Schritt in einer eigenen Transaktion ausführte. Beide Folgen sind behoben:
+  - Scheiterte das Freischalten der Achievements, blieb die Aktivität gespeichert, obwohl die App einen Fehler meldete. Jetzt bilden alle Schritte eine Transaktion: Scheitert einer, bleibt nichts gespeichert.
+  - Zwei gleichzeitige Speichervorgänge derselben Person konnten beide den Bonus für die neue Sportart und den Wochenziel-Bonus bekommen. Jetzt sperrt die Transaktion zuerst die Zeile der Person. Das zweite Speichern wartet und sieht danach die erste Aktivität.
+  - Zwei neue Tests stellen beide Fälle nach und schlugen vor der Änderung fehl. Testlauf: 122 Tests im Backend, alle grün.
+
 ## 23.11.2026 – M8 Fotos
 
 - **M8 Fotos, Backend:** Fotos hochladen und entfernen (`PUT` und `DELETE /api/activities/{id}/photo`), die API-Doku vorher angepasst. Migration V8 mit der Tabelle `activity_photos`, der Sequenz `photo_versions` und der Spalte `activities.photo_version`. Der Server lehnt Fotos über 200 KB mit 413 ab und prüft JPEG-Kennung und Seitenlänge (höchstens 512 Pixel), ohne das Bild zu entpacken.
