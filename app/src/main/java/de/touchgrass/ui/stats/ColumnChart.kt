@@ -20,16 +20,22 @@ import com.patrykandpatrick.vico.core.cartesian.data.CartesianValueFormatter
 import com.patrykandpatrick.vico.core.cartesian.data.ColumnCartesianLayerModel
 
 @Composable
-fun ColumnChart(values: List<Int>, labels: List<String>, modifier: Modifier = Modifier) {
+fun ColumnChart(
+    values: List<Number>,
+    labels: List<String>,
+    modifier: Modifier = Modifier,
+    valueFormatter: CartesianValueFormatter = CartesianValueFormatter.decimal(),
+    decimals: Int = 0,
+) {
     val model = remember(values) { CartesianChartModel(ColumnCartesianLayerModel.build { series(values) }) }
-    val step = axisStep(values.maxOrNull() ?: 0)
+    val step = axisStep(values, decimals)
     val itemPlacer = remember(step) { VerticalAxis.ItemPlacer.step({ step }) }
     val labelFormatter = remember(labels) { CartesianValueFormatter { _, x, _ -> labels.getOrElse(x.toInt()) { "" } } }
     ProvideVicoTheme(rememberM3VicoTheme()) {
         CartesianChartHost(
             chart = rememberCartesianChart(
                 rememberColumnCartesianLayer(),
-                startAxis = VerticalAxis.rememberStart(itemPlacer = itemPlacer),
+                startAxis = VerticalAxis.rememberStart(valueFormatter = valueFormatter, itemPlacer = itemPlacer),
                 bottomAxis = HorizontalAxis.rememberBottom(valueFormatter = labelFormatter),
             ),
             model = model,

@@ -6,8 +6,10 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavDestination.Companion.hierarchy
@@ -66,10 +68,22 @@ private val tabs = listOf(
 )
 
 @Composable
-fun TouchGrassNavigation(container: AppContainer) {
+fun TouchGrassNavigation(container: AppContainer, openTimer: Boolean = false, onTimerOpened: () -> Unit = {}) {
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = backStackEntry?.destination
+    // Ein Tipp auf die Benachrichtigung wirkt wie ein Tipp auf „➕ Aktivität“ und nimmt dort alles über dem Timer vom Stapel.
+    LaunchedEffect(openTimer) {
+        if (openTimer) {
+            navController.navigate(RecordGraph) {
+                popUpTo(navController.graph.findStartDestination().id) { saveState = true }
+                launchSingleTop = true
+                restoreState = true
+            }
+            navController.popBackStack<TimerRoute>(inclusive = false)
+            onTimerOpened()
+        }
+    }
 
     Scaffold(
         bottomBar = {
@@ -104,7 +118,7 @@ fun TouchGrassNavigation(container: AppContainer) {
             navigation<RecordGraph>(startDestination = TimerRoute) {
                 composable<TimerRoute> {
                     TimerScreen(
-                        viewModel = viewModel { TimerViewModel(container.api, container.timerStore) },
+                        viewModel = viewModel { TimerViewModel(container.api, container.timerStore, container.trackStore, container.recorder) },
                         onOpenForm = { navController.navigate(RecordFormRoute(fromTimer = true)) },
                         onRecordManually = { navController.navigate(RecordFormRoute(fromTimer = false)) },
                     )
@@ -112,7 +126,17 @@ fun TouchGrassNavigation(container: AppContainer) {
                 composable<RecordFormRoute> { entry ->
                     val fromTimer = entry.toRoute<RecordFormRoute>().fromTimer
                     RecordScreen(
-                        viewModel = viewModel { RecordViewModel(container.api, container.timerStore, fromTimer) },
+                        viewModel = viewModel {
+                            RecordViewModel(
+                                container.api,
+                                container.timerStore,
+                                fromTimer,
+                                container.photoPreparer,
+                                container.pendingPhotos,
+                                container.trackStore,
+                                createSavedStateHandle(),
+                            )
+                        },
                         onBack = { navController.popBackStack() },
                     )
                 }
@@ -159,7 +183,7 @@ fun TouchGrassNavigation(container: AppContainer) {
                 composable<ActivityDetailRoute> { entry ->
                     val id = entry.toRoute<ActivityDetailRoute>().id
                     ActivityDetailScreen(
-                        viewModel = viewModel { ActivityDetailViewModel(container.api, id) },
+                        viewModel = viewModel { ActivityDetailViewModel(container.api, id, container.photoPreparer, container.pendingPhotos) },
                         onBack = { navController.popBackStack() },
                     )
                 }

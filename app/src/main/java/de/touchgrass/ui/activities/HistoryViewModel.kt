@@ -8,6 +8,8 @@ import de.touchgrass.data.apiCall
 import de.touchgrass.data.dto.ActivityDto
 import de.touchgrass.data.dto.SportDto
 import de.touchgrass.ui.UiState
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -48,8 +50,11 @@ class HistoryViewModel(private val api: SportApi, private val clock: Clock = Clo
         val from = current.period.days?.let { LocalDate.now(clock).minusDays(it - 1).toString() }
         viewModelScope.launch {
             try {
-                val sports = current.sports.ifEmpty { apiCall { api.sports() } }
-                val activities = apiCall { api.activities(sport = current.sportFilter, from = from) }
+                val (sports, activities) = coroutineScope {
+                    val sports = async { current.sports.ifEmpty { apiCall { api.sports() } } }
+                    val activities = async { apiCall { api.activities(sport = current.sportFilter, from = from) } }
+                    sports.await() to activities.await()
+                }
                 _state.update { it.copy(sports = sports, activities = UiState.Content(activities)) }
             } catch (e: ApiException) {
                 _state.update { it.copy(activities = UiState.Error(e.message)) }

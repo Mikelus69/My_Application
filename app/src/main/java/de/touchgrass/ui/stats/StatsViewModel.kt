@@ -8,6 +8,8 @@ import de.touchgrass.data.apiCall
 import de.touchgrass.data.dto.SportDto
 import de.touchgrass.data.dto.StatsDto
 import de.touchgrass.ui.UiState
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -22,7 +24,11 @@ class StatsViewModel(private val api: SportApi) : ViewModel() {
     fun refresh() {
         viewModelScope.launch {
             _state.value = try {
-                UiState.Content(StatsContent(apiCall { api.stats() }, apiCall { api.sports() }))
+                coroutineScope {
+                    val stats = async { apiCall { api.stats() } }
+                    val sports = async { apiCall { api.sports() } }
+                    UiState.Content(StatsContent(stats.await(), sports.await()))
+                }
             } catch (e: ApiException) {
                 UiState.Error(e.message)
             }

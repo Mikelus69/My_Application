@@ -20,6 +20,11 @@ import kotlin.test.assertEquals
 class StatsRoutesTest {
     // Donnerstag, 8. Oktober 2026, 12 Uhr Berliner Zeit
     private val thursday = Clock.fixed(Instant.parse("2026-10-08T10:00:00Z"), ZoneOffset.UTC)
+    private val twoSegments = listOf(
+        listOf(listOf(48.0, 11.0), listOf(48.01, 11.0)),
+        listOf(listOf(48.1, 11.0), listOf(48.11, 11.0)),
+    )
+    private val tenKm = listOf(listOf(listOf(48.0, 11.0), listOf(48.1, 11.0)))
 
     @BeforeTest
     fun setUp() = TestDatabase.reset()
@@ -66,6 +71,8 @@ class StatsRoutesTest {
         assertEquals(WeekMinutesDto("2026-10-05", 0), stats.minutesPerWeek.last())
         assertEquals(emptyList(), stats.activitiesPerSport)
         assertEquals(List(6) { 0 }, stats.kcalPerMonth.map { it.kcal })
+        assertEquals(List(8) { 0 }, stats.metersPerWeek.map { it.meters })
+        assertEquals(List(8) { 0 }, stats.stepsPerWeek.map { it.steps })
     }
 
     @Test
@@ -73,5 +80,21 @@ class StatsRoutesTest {
         val client = startApp(thursday)
 
         assertEquals(HttpStatusCode.Unauthorized, client.get("/api/stats").status)
+    }
+
+    @Test
+    fun `Kilometer und Schritte pro Woche nach Berliner Wochengrenzen`() = testApplication {
+        val client = startApp(thursday)
+        val token = client.register("max_m").token
+        client.createActivity(token, activity(startedAt = "2026-10-04T23:30:00+02:00", route = twoSegments, steps = 3000))
+        client.createActivity(token, activity(startedAt = "2026-10-05T00:15:00+02:00", route = tenKm, steps = 5000))
+        client.createActivity(token, activity(sportCode = "YOGA", startedAt = "2026-10-06T18:00:00+02:00"))
+
+        val stats = client.get("/api/stats") { bearerAuth(token) }.body<StatsDto>()
+
+        assertEquals(stats.minutesPerWeek.map { it.weekStart }, stats.metersPerWeek.map { it.weekStart })
+        assertEquals(stats.minutesPerWeek.map { it.weekStart }, stats.stepsPerWeek.map { it.weekStart })
+        assertEquals(listOf(0, 0, 0, 0, 0, 0, 2224, 11119), stats.metersPerWeek.map { it.meters })
+        assertEquals(listOf(0, 0, 0, 0, 0, 0, 3000, 5000), stats.stepsPerWeek.map { it.steps })
     }
 }

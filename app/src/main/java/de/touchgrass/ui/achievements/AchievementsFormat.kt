@@ -6,6 +6,7 @@ import de.touchgrass.data.dto.LeaderboardEntryDto
 import de.touchgrass.data.dto.LeaderboardMetric
 import de.touchgrass.data.dto.LeaderboardScope
 import de.touchgrass.data.dto.WeeklyGoalDto
+import de.touchgrass.ui.activities.formatCount
 import de.touchgrass.ui.activities.formatDate
 import de.touchgrass.ui.profile.label
 import java.time.OffsetDateTime
@@ -20,7 +21,7 @@ fun WeeklyGoalDto.label(): String =
 fun daysLabel(days: Int): String = if (days == 1) "1 Tag" else "$days Tage"
 
 fun AchievementDto.progressLabel(): String =
-    unlockedAt?.let { "Freigeschaltet am ${formatDate(OffsetDateTime.parse(it).toLocalDate())}" } ?: "$progress / $threshold"
+    unlockedAt?.let { "Freigeschaltet am ${formatDate(OffsetDateTime.parse(it).toLocalDate())}" } ?: "${formatCount(progress)} / ${formatCount(threshold)}"
 
 fun LeaderboardEntryDto.valueLabel(metric: LeaderboardMetric): String = when (metric) {
     LeaderboardMetric.POINTS -> "$value Punkte"

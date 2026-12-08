@@ -43,6 +43,8 @@ class AchievementService(
             kcal = all.sumOf { it.caloriesKcal },
             activitiesPerSport = all.groupingBy { it.sportCode }.eachCount(),
             longestStreak = Streak.longest(all.map { BerlinTime.date(it.startedAt) }.toSet()),
+            distanceKm = (all.sumOf { (it.distanceM ?: 0).toLong() } / 1000).coerceAtMost(Int.MAX_VALUE.toLong()).toInt(),
+            steps = all.sumOf { (it.steps ?: 0).toLong() }.coerceAtMost(Int.MAX_VALUE.toLong()).toInt(),
         )
     }
 

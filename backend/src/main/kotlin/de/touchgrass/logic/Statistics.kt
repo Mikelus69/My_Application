@@ -5,7 +5,7 @@ import java.time.LocalDate
 import java.time.YearMonth
 import java.time.temporal.TemporalAdjusters
 
-data class ActivityFact(val date: LocalDate, val durationMin: Int, val kcal: Int, val sportCode: String)
+data class ActivityFact(val date: LocalDate, val durationMin: Int, val kcal: Int, val sportCode: String, val distanceM: Int = 0, val steps: Int = 0)
 
 data class WeekValue(val weekStart: LocalDate, val value: Int)
 
@@ -23,14 +23,11 @@ object Statistics {
         return WeekTotals(minutes = week.sumOf { it.durationMin }, activities = week.size, kcal = week.sumOf { it.kcal })
     }
 
-    fun minutesPerWeek(facts: List<ActivityFact>, today: LocalDate): List<WeekValue> {
-        val minutes = facts.groupBy { mondayOf(it.date) }.mapValues { (_, week) -> week.sumOf { it.durationMin } }
-        val current = mondayOf(today)
-        return (WEEKS - 1 downTo 0).map { back ->
-            val monday = current.minusWeeks(back.toLong())
-            WeekValue(monday, minutes[monday] ?: 0)
-        }
-    }
+    fun minutesPerWeek(facts: List<ActivityFact>, today: LocalDate): List<WeekValue> = perWeek(facts, today) { it.durationMin }
+
+    fun metersPerWeek(facts: List<ActivityFact>, today: LocalDate): List<WeekValue> = perWeek(facts, today) { it.distanceM }
+
+    fun stepsPerWeek(facts: List<ActivityFact>, today: LocalDate): List<WeekValue> = perWeek(facts, today) { it.steps }
 
     fun kcalPerMonth(facts: List<ActivityFact>, today: LocalDate): List<MonthValue> {
         val kcal = facts.groupBy { YearMonth.from(it.date) }.mapValues { (_, month) -> month.sumOf { it.kcal } }
@@ -46,6 +43,15 @@ object Statistics {
         .eachCount()
         .map { (code, count) -> SportCount(code, count) }
         .sortedWith(compareByDescending<SportCount> { it.count }.thenBy { it.sportCode })
+
+    private fun perWeek(facts: List<ActivityFact>, today: LocalDate, value: (ActivityFact) -> Int): List<WeekValue> {
+        val totals = facts.groupBy { mondayOf(it.date) }.mapValues { (_, week) -> week.sumOf { value(it).toLong() }.coerceAtMost(Int.MAX_VALUE.toLong()).toInt() }
+        val current = mondayOf(today)
+        return (WEEKS - 1 downTo 0).map { back ->
+            val monday = current.minusWeeks(back.toLong())
+            WeekValue(monday, totals[monday] ?: 0)
+        }
+    }
 
     private fun mondayOf(date: LocalDate): LocalDate = date.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
 }

@@ -13,11 +13,20 @@ object SportTypesTable : Table("sport_types") {
     val name = varchar("name", 50)
     val emoji = varchar("emoji", 10)
     val met = decimal("met", 4, 1)
+    val tracksRoute = bool("tracks_route")
+    val countsSteps = bool("counts_steps")
     override val primaryKey = PrimaryKey(code)
 }
 
 @Serializable
-data class SportDto(val code: String, val name: String, val emoji: String, val met: Double)
+data class SportDto(
+    val code: String,
+    val name: String,
+    val emoji: String,
+    val met: Double,
+    val tracksRoute: Boolean = false,
+    val countsSteps: Boolean = false,
+)
 
 class SportRepository(private val database: Database) {
     fun all(): List<SportDto> = transaction(database) {
@@ -33,5 +42,7 @@ class SportRepository(private val database: Database) {
         name = this[SportTypesTable.name],
         emoji = this[SportTypesTable.emoji],
         met = this[SportTypesTable.met].toDouble(),
+        tracksRoute = this[SportTypesTable.tracksRoute],
+        countsSteps = this[SportTypesTable.countsSteps],
     )
 }

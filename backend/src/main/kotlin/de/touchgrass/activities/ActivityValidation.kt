@@ -6,6 +6,9 @@ import java.time.OffsetDateTime
 import java.time.format.DateTimeParseException
 
 object ActivityValidation {
+    const val MAX_ROUTE_POINTS: Int = 20_000
+    const val MAX_STEPS: Int = 300_000
+
     fun startedAt(value: String, now: OffsetDateTime): OffsetDateTime {
         val parsed = try {
             OffsetDateTime.parse(value)
@@ -39,6 +42,28 @@ object ActivityValidation {
     fun description(value: String?) {
         if (value != null && value.length > 500) {
             validationError("description", "Die Beschreibung darf höchstens 500 Zeichen haben.")
+        }
+    }
+
+    fun route(segments: List<List<List<Double>>>?) {
+        if (segments == null) return
+        if (segments.isEmpty()) {
+            validationError("route", "Die Strecke braucht mindestens einen Abschnitt.")
+        }
+        if (segments.sumOf { it.size } > MAX_ROUTE_POINTS) {
+            validationError("route", "Die Strecke darf höchstens 20.000 Punkte haben.")
+        }
+        if (segments.any { it.size < 2 }) {
+            validationError("route", "Jeder Abschnitt der Strecke braucht mindestens 2 Punkte.")
+        }
+        if (segments.any { segment -> segment.any { it.size != 2 || it[0] !in -90.0..90.0 || it[1] !in -180.0..180.0 } }) {
+            validationError("route", "Die Strecke enthält ungültige Koordinaten.")
+        }
+    }
+
+    fun steps(value: Int?) {
+        if (value != null && value !in 0..MAX_STEPS) {
+            validationError("steps", "Die Schritte müssen zwischen 0 und 300.000 liegen.")
         }
     }
 

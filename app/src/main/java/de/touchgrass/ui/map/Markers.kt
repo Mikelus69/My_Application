@@ -5,6 +5,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import de.touchgrass.data.dto.ActivityDto
+import de.touchgrass.ui.activities.formatKm
+import de.touchgrass.ui.activities.stepsLabel
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.jsonPrimitive
@@ -45,6 +47,9 @@ fun ActivityDto.ownerLabel(): String = when {
     friend -> "von $username · 👥 Freund"
     else -> "von $username"
 }
+
+fun ActivityDto.sheetFacts(): String =
+    listOfNotNull("$durationMin Minuten", distanceM?.let { formatKm(it, 2) }, steps?.let(::stepsLabel), "~$caloriesKcal kcal").joinToString(" · ")
 
 @Composable
 @MaplibreComposable

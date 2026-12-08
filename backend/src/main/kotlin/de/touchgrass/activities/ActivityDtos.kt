@@ -16,6 +16,8 @@ data class CreateActivityRequest(
     val longitude: Double? = null,
     val description: String? = null,
     val visibility: Visibility = Visibility.PRIVATE,
+    val route: List<List<List<Double>>>? = null,
+    val steps: Int? = null,
 )
 
 @Serializable
@@ -33,6 +35,10 @@ data class ActivityDto(
     val longitude: Double? = null,
     val description: String? = null,
     val visibility: Visibility,
+    val photoVersion: Long? = null,
+    val distanceM: Int? = null,
+    val steps: Int? = null,
+    val hasRoute: Boolean = false,
 )
 
 @Serializable
@@ -41,3 +47,6 @@ data class CreateActivityResponse(
     val pointsBreakdown: PointsBreakdown,
     val newAchievements: List<AchievementDto>,
 )
+
+@Serializable
+data class RouteDto(val segments: List<List<List<Double>>>)

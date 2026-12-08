@@ -3,7 +3,14 @@ package de.touchgrass.data.dto
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class SportDto(val code: String, val name: String, val emoji: String, val met: Double)
+data class SportDto(
+    val code: String,
+    val name: String,
+    val emoji: String,
+    val met: Double,
+    val tracksRoute: Boolean = false,
+    val countsSteps: Boolean = false,
+)
 
 @Serializable
 enum class Visibility { PRIVATE, FRIENDS, PUBLIC }
@@ -17,6 +24,8 @@ data class CreateActivityRequest(
     val longitude: Double? = null,
     val description: String? = null,
     val visibility: Visibility = Visibility.PRIVATE,
+    val route: List<List<List<Double>>>? = null,
+    val steps: Int? = null,
 )
 
 @Serializable
@@ -34,6 +43,10 @@ data class ActivityDto(
     val longitude: Double? = null,
     val description: String? = null,
     val visibility: Visibility,
+    val photoVersion: Long? = null,
+    val distanceM: Int? = null,
+    val steps: Int? = null,
+    val hasRoute: Boolean = false,
 )
 
 @Serializable
@@ -45,3 +58,6 @@ data class CreateActivityResponse(
     val pointsBreakdown: PointsBreakdownDto,
     val newAchievements: List<AchievementDto> = emptyList(),
 )
+
+@Serializable
+data class RouteDto(val segments: List<List<List<Double>>>)
