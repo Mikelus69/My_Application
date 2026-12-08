@@ -5,6 +5,7 @@ import de.touchgrass.friends.FriendshipRepository
 import de.touchgrass.logic.BerlinTime
 import de.touchgrass.logic.Calories
 import de.touchgrass.logic.Points
+import de.touchgrass.logic.RouteDistance
 import de.touchgrass.logic.WeekTotals
 import de.touchgrass.logic.WeeklyGoal
 import de.touchgrass.plugins.ApiException
@@ -31,6 +32,10 @@ class ActivityService(
         ActivityValidation.location(request.latitude, request.longitude)
         val description = request.description?.trim()?.takeIf { it.isNotEmpty() }
         ActivityValidation.description(description)
+        // Ob die Sportart Strecke oder Schritte aufzeichnet, entscheidet die App beim Start. So bleibt eine spätere Änderung der Zuordnung für ältere Apps unschädlich.
+        ActivityValidation.route(request.route)
+        ActivityValidation.steps(request.steps)
+        val distanceM = request.route?.let(RouteDistance::meters)
 
         val kcal = Calories.estimate(sport.met, user.weightKg, request.durationMin)
         val week = activities.inRange(userId, BerlinTime.weekOf(startedAt))
@@ -57,6 +62,9 @@ class ActivityService(
                 longitude = request.longitude,
                 description = description,
                 visibility = request.visibility,
+                distanceM = distanceM,
+                steps = request.steps,
+                route = request.route,
             )
         )
         return CreateActivityResponse(activities.findById(id)!!.toDto(viewerId = userId), breakdown, achievements.unlockNew(userId))
@@ -84,12 +92,36 @@ class ActivityService(
         return activity.toDto(viewerId = userId, friendIds)
     }
 
+    fun photo(userId: Long, id: Long): ByteArray =
+        activities.findVisiblePhoto(id, userId, friendships.friendIds(userId))
+            ?: throw ApiException(HttpStatusCode.NotFound, "NOT_FOUND", "Foto nicht gefunden.")
+
+    fun route(userId: Long, id: Long): RouteDto =
+        activities.findVisibleRoute(id, userId, friendships.friendIds(userId))?.let(::RouteDto)
+            ?: throw ApiException(HttpStatusCode.NotFound, "NOT_FOUND", "Strecke nicht gefunden.")
+
     fun delete(userId: Long, id: Long) {
+        ownActivity(userId, id)
+        activities.delete(id)
+    }
+
+    fun uploadPhoto(userId: Long, id: Long, jpeg: ByteArray): ActivityDto {
+        val activity = ownActivity(userId, id)
+        PhotoRules.validate(jpeg)
+        return activity.copy(photoVersion = activities.savePhoto(id, jpeg)).toDto(viewerId = userId)
+    }
+
+    fun deletePhoto(userId: Long, id: Long) {
+        ownActivity(userId, id)
+        activities.deletePhoto(id)
+    }
+
+    private fun ownActivity(userId: Long, id: Long): ActivityRecord {
         val activity = activities.findById(id) ?: throw notFound()
         if (activity.userId != userId) {
             throw ApiException(HttpStatusCode.Forbidden, "FORBIDDEN", "Das ist nicht deine Aktivität.")
         }
-        activities.delete(id)
+        return activity
     }
 
     private fun notFound() = ApiException(HttpStatusCode.NotFound, "NOT_FOUND", "Aktivität nicht gefunden.")
@@ -108,5 +140,9 @@ class ActivityService(
         longitude = longitude,
         description = description,
         visibility = visibility,
+        photoVersion = photoVersion,
+        distanceM = distanceM,
+        steps = steps,
+        hasRoute = distanceM != null,
     )
 }

@@ -73,6 +73,16 @@ class AchievementRulesTest {
         assertEquals(10, AchievementRules.progress(12, 10, unlocked = false))
         assertEquals(10, AchievementRules.progress(3, 10, unlocked = true))
     }
+
+    @Test
+    fun `Strecke in Kilometern und Schritte zählen als Summe`() {
+        val tracked = UserStats(distanceKm = 12, steps = 45_000)
+
+        assertEquals(12, tracked.valueFor(Requirement.TOTAL_DISTANCE_KM, null))
+        assertEquals(45_000, tracked.valueFor(Requirement.TOTAL_STEPS, null))
+        assertEquals(0, stats.valueFor(Requirement.TOTAL_DISTANCE_KM, null))
+        assertEquals(0, stats.valueFor(Requirement.TOTAL_STEPS, null))
+    }
 }
 
 class LeaderboardTest {

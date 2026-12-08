@@ -35,6 +35,13 @@ class AchievementsFormatTest {
     }
 
     @Test
+    fun `Fortschritt mit Tausenderpunkt`() {
+        assertEquals("3.120 / 10.000", testAchievement(code = "STEPS_10000", progress = 3120, threshold = 10000, unlockedAt = null).progressLabel())
+        assertEquals("561 / 1.000", testAchievement(code = "KCAL_1000", progress = 561, threshold = 1000, unlockedAt = null).progressLabel())
+        assertEquals("7 / 10", testAchievement(code = "RUNNER_10", progress = 7, threshold = 10, unlockedAt = null).progressLabel())
+    }
+
+    @Test
     fun `Leaderboard-Wert mit Einheit`() {
         val entry = LeaderboardEntryDto(1, "max_m", 184)
 

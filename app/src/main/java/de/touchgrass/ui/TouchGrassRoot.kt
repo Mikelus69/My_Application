@@ -13,7 +13,7 @@ import de.touchgrass.data.AuthState
 import de.touchgrass.ui.auth.AuthNavigation
 
 @Composable
-fun TouchGrassRoot(container: AppContainer) {
+fun TouchGrassRoot(container: AppContainer, openTimer: Boolean = false, onTimerOpened: () -> Unit = {}) {
     val authState by container.session.state.collectAsStateWithLifecycle()
 
     when (authState) {
@@ -21,6 +21,6 @@ fun TouchGrassRoot(container: AppContainer) {
             CircularProgressIndicator()
         }
         AuthState.LoggedOut -> AuthNavigation(container)
-        is AuthState.LoggedIn -> TouchGrassNavigation(container)
+        is AuthState.LoggedIn -> TouchGrassNavigation(container, openTimer, onTimerOpened)
     }
 }

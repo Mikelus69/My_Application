@@ -55,4 +55,13 @@ class MapDataTest {
         assertEquals(listOf(other), groups.others)
         assertEquals(listOf("von dir", "von tom_b · 👥 Freund", "von lisa"), listOf(own, friend, other).map { it.ownerLabel() })
     }
+
+    @Test
+    fun `Fenster nennt Minuten, Kilometer, Schritte und kcal`() {
+        val tracked = own.copy(distanceM = 2430, steps = 3120, hasRoute = true)
+
+        assertEquals("45 Minuten · 2,43 km · 3.120 Schritte · ~480 kcal", tracked.sheetFacts())
+        assertEquals("45 Minuten · 1 Schritt · ~480 kcal", own.copy(steps = 1).sheetFacts())
+        assertEquals("45 Minuten · ~480 kcal", own.sheetFacts())
+    }
 }
