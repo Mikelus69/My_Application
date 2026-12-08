@@ -32,7 +32,7 @@ In der Vorführung erklärt immer einer, der andere bedient. Handy 1 gehört dem
 - **Inhaltsverzeichnis:** Folie 2 zeigt die sieben Teile und die Fragen, jeweils mit Kurznamen, einem Satz zum Inhalt und dem Sprecher.
 - **Leiste:** Ab Folie 3 steht oben auf jeder Folie eine Leiste mit denselben acht Stationen: „1 Anliegen“, „2 Festhalten“, „3 Vergleichen“, „4 Soll-Ist“, „5 Technik“, „6 KI“, „7 Fazit“ und „Fragen“. Der laufende Teil ist hervorgehoben, erledigte Teile sind hellgrün, kommende grau. Auf den Reservefolien ist „Fragen“ hervorgehoben.
 - **Überleitungen:** Am Ende jedes Teils sagt der Sprecher in einem Satz, was als Nächstes kommt und wer spricht. Die Sätze stehen in den Sprechernotizen.
-- **Vorführungen:** Während der Vorführung zeigt der Beamer die Handys. Der Sprecher nennt den Teil, bevor das Bild wechselt; die Folie des Teils mit der Leiste kommt im Lauf der Vorführung.
+- **Vorführungen:** Die Folie der Teile 2 und 3 bleibt während der ganzen Vorführung stehen. Rechts hat sie zwei gestrichelte Rahmen im Format der Handys, über denen die Bilder von Handy 1 und Handy 2 liegen (siehe „Am Tag der Präsentation“), links stehen Rechnung oder Sichtbarkeit zum Mitlesen. So bleiben Leiste und Titel zu sehen. Klappt das im Raum nicht, zeigt der Beamer die Handys allein, und der Sprecher nennt den Teil, bevor das Bild wechselt.
 
 ## Teil 1: Anliegen von Familie und Freundeskreis
 
@@ -68,7 +68,7 @@ Michael spricht, Nils bedient Handy 1 und 2. 4 Minuten, darin 0,5 Minuten Puffer
 3. Handy 1: 🗺️ Karte → „📍 Mein Standort“. Lisas Aktivität mit „👥 Freunde“ erscheint in Petrol, ihre öffentlichen in Grau. Ein Tipp auf ihren Spaziergang öffnet das Fenster mit Strecke, Distanz, Schritten und kcal, ihre Wanderung zeigt ein Foto. Bei „🌎 Öffentlich“ sehen alle angemeldeten Personen die ganze Strecke mit Start und Ziel.
 4. Handy 1: 🏆 Erfolge mit Übersicht (Wochenziel erreicht), Achievements und Leaderboard „Woche · Punkte · Freunde“ mit beiden Konten. Das Leaderboard wertet Punkte oder Minuten, keine kcal, sonst bestimmte das Körpergewicht den Rang.
 5. Handy 2, wenn der Puffer reicht: Lisas Statistik mit Kilometern und Schritten pro Woche. Strecke und Schritte zählen für Statistik und Achievements, nicht für Punkte.
-6. Handy 1: Freundschaft mit `lisa_k` beenden, zurück zur Karte. Lisas Aktivität für Freunde ist verschwunden, die öffentlichen bleiben. Folie: Tab. 4 „Daten, Zweck und Sichtbarkeit“.
+6. Handy 1: Freundschaft mit `lisa_k` beenden, zurück zur Karte. Lisas Aktivität für Freunde ist verschwunden, die öffentlichen bleiben. Die Folie fasst links nach Tab. 4 „Daten, Zweck und Sichtbarkeit“ zusammen, wer was sieht; die ganze Tabelle ist eine Reservefolie.
 
 ## Teil 4: Soll-Ist-Abgleich und Vorgehen
 
@@ -134,7 +134,7 @@ Datenmodell (Abb. 1), Navigationsstruktur (Abb. 2), Rechenregeln (Tab. 3), Daten
 **Am Tag der Präsentation**
 
 - Beide Handys geladen, „Nicht stören“ an, langer Bildschirm-Timeout. Handy 2 steht auf dem Tab 🗺️ Karte, damit das Profil beim Wechsel neu lädt und die Anfrage zeigt.
-- Beide Handybilder am Beamer, am einfachsten nebeneinander auf dem Laptop, zum Beispiel mit dem Programm scrcpy über USB oder WLAN. Welche Übertragung im Raum funktioniert und ob man mit Handy 1 ein paar Schritte gehen kann, klärt die Generalprobe.
+- Beide Handybilder am Beamer, am einfachsten nebeneinander auf dem Laptop, zum Beispiel mit dem Programm scrcpy über USB oder WLAN. In der Vorführung liegen die beiden Fenster ohne Fensterrahmen und immer im Vordergrund über den Rahmen der Folie (scrcpy-Optionen `--window-borderless` und `--always-on-top`, Lage mit `--window-x`, `--window-y` und `--window-height`). Bei 1920 × 1080 Pixeln liegen die Rahmen bei x = 1092 und x = 1474, y = 236, jeweils 760 Pixel hoch. Welche Übertragung im Raum funktioniert, ob die Fenster über der Bildschirmpräsentation bleiben und ob man mit Handy 1 ein paar Schritte gehen kann, klärt die Generalprobe.
 - Netz prüfen: WLAN der Schule, sonst mobile Daten.
 - Etwa zwei Minuten vor Beginn TouchGrass auf einem Handy öffnen. Der Server bei Render schläft nach 15 Minuten ohne Anfrage ein, das Aufwachen dauert etwa eine Minute.
 
@@ -146,7 +146,7 @@ Datenmodell (Abb. 1), Navigationsstruktur (Abb. 2), Rechenregeln (Tab. 3), Daten
 - **Ein Schritt hakt:** überspringen und das passende Kapitel des Videos zeigen.
 - **„📍 Mein Standort“ findet im Raum nichts:** Ein Konto ohne Aktivität mit Ort sieht die Karte zuerst in der Übersicht von Deutschland. Dann von Hand auf Lauingen zoomen.
 - **Die Schritte bleiben bei 0:** Der Schrittzähler liefert seine Werte gebündelt bis zu fünf Sekunden später, und der erste Wert legt nur den Ausgangsstand fest. Weitergehen und kurz warten.
-- **Zeitnot**, in dieser Reihenfolge streichen: Lisas Statistik (Teil 3, Schritt 5), die Reiter Achievements und Leaderboard (Teil 3, Schritt 4), das Beenden der Freundschaft (dann mündlich mit Tab. 4).
+- **Zeitnot**, in dieser Reihenfolge streichen: Lisas Statistik (Teil 3, Schritt 5), die Reiter Achievements und Leaderboard (Teil 3, Schritt 4), das Beenden der Freundschaft (dann mündlich mit der Folie).
 - **Das Video:** in der Generalprobe in Echtzeit aufgenommen, ein Kapitel je Schritt, nur das Tippen im Zeitraffer, zusammen etwa 6,5 bis 7 Minuten. So halten die 20 Minuten und die Redezeiten auch ohne Live-Vorführung. Gesprochen wird wie live.
 
 ## Vor der Präsentation zu klären
