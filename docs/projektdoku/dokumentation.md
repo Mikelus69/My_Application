@@ -236,7 +236,8 @@ Beispiel: 45 Minuten Joggen (MET 8,0) ergeben bei 80 kg Körpergewicht 480 kcal,
 | Daten | Zweck | Sichtbar für |
 |---|---|---|
 | Benutzername | Anmeldung, Leaderboard, öffentliche Markierungen | angemeldete Personen |
-| E-Mail-Adresse, Passwort-Hash | Anmeldung | nur das Backend |
+| E-Mail-Adresse | Anmeldung | nur die Person selbst |
+| Passwort-Hash | Anmeldung | nur das Backend |
 | Gewicht | kcal-Schätzung | nur die Person selbst |
 | Aktivitäten mit Ort | Kernfunktion | die Person selbst, bei „Freunde“ ihre Freunde, bei „Öffentlich“ angemeldete Personen |
 | Fotos zu Aktivitäten | Anzeige in Details, Verlauf und Karte | wer die Aktivität sehen darf |

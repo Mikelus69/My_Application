@@ -109,7 +109,7 @@ Die Daten hängen eng zusammen: Aktivitäten gehören zu einer Person und einer 
 | Daten | Wozu | Wer sieht sie |
 |---|---|---|
 | Benutzername | Anmeldung, Leaderboard, öffentliche Marker | alle Nutzer |
-| E-Mail | Anmeldung | nur das Backend |
+| E-Mail | Anmeldung | nur die Person selbst |
 | Passwort | Anmeldung, gespeichert nur als BCrypt-Hash | nur das Backend |
 | Gewicht | kcal-Schätzung | nur die Person selbst |
 | Aktivitäten mit Ort | Kernfunktion | die Person selbst, bei „👥 Freunde“ ihre Freunde, bei „🌎 Öffentlich“ alle |
