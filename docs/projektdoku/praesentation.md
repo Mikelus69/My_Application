@@ -1,6 +1,6 @@
 # Präsentation TouchGrass – Konzept
 
-Stand 02.12.2026. Dieses Konzept legt Ablauf, Inhalte, Vorführung und Vorbereitung der Präsentation fest. Die Folien entstehen danach. Laut Leitfaden stellt die Präsentation Arbeit und Ergebnis dem Kunden vor (siehe `vorgaben.md`).
+Stand 08.12.2026. Dieses Konzept legt Ablauf, Inhalte, Vorführung und Vorbereitung der Präsentation fest. Die Folien entstehen danach. Laut Leitfaden stellt die Präsentation Arbeit und Ergebnis dem Kunden vor (siehe `vorgaben.md`).
 
 ## Rahmen
 
@@ -9,28 +9,37 @@ Stand 02.12.2026. Dieses Konzept legt Ablauf, Inhalte, Vorführung und Vorbereit
 - **Kunde:** Einen externen Auftraggeber gibt es nicht, die Anforderungen legte das Team selbst fest. Das sagt das Team gleich zu Beginn. Die Präsentation richtet sich an eine Familie oder einen Freundeskreis, für die das Team die App empfiehlt (Doku 3.2 und 7.3).
 - **Vorführung:** live mit zwei Handys, die Bilder am Beamer. Eine draußen aufgezeichnete Strecke zeigt das Team gespeichert, im Raum zählt die App nur Schritte. Plan B ist ein Video aus der Generalprobe.
 - **KI-Einsatz:** ein eigener Teil, offen dargestellt.
+- **Folien:** PowerPoint im Format 16:9 mit Sprechernotizen, in den Farben der App. Dazu eine PDF, falls am Beamer kein PowerPoint läuft.
 - **Zahlen:** Stand 02.12.2026. Vor dem Bau der Folien mit der abgegebenen Doku abgleichen.
 
 ## Ablauf
 
 | Nr. | Teil | Minuten | Spricht | Bedient die Handys | Folien |
 |---|---|---|---|---|---|
-| 1 | Anliegen von Familie und Freundeskreis | 2 | Michael | – | 3 |
+| 1 | Anliegen von Familie und Freundeskreis | 2 | Michael | – | 4 |
 | 2 | Vorführung: Bewegung festhalten und Kalorien schätzen | 4, darin 1 Puffer | Nils | Michael | 1 |
 | 3 | Vorführung: Vergleichen und Daten schützen | 4, darin 0,5 Puffer | Michael | Nils | 1 |
 | 4 | Soll-Ist-Abgleich und Vorgehen | 2 | Michael | – | 2 |
 | 5 | Wie TouchGrass gebaut ist | 3 | Nils | – | 2 |
 | 6 | Einsatz von KI und Prüfung | 2,5 | Nils | – | 2 |
 | 7 | Fazit, Grenzen, Kosten und Empfehlung | 2,5 | Michael | – | 2 |
-| | **Summe** | **20** | | | **13** |
+| | **Summe** | **20** | | | **14** |
 
 In der Vorführung erklärt immer einer, der andere bedient. Handy 1 gehört dem Vorführkonto, Handy 2 dem Konto `lisa_k` aus der Testcheckliste. Fachbegriffe erklärt der Sprecher beim ersten Vorkommen in einem Halbsatz.
 
+## Roter Faden
+
+- **Inhaltsverzeichnis:** Folie 2 zeigt die sieben Teile und die Fragen, jeweils mit Kurznamen, einem Satz zum Inhalt und dem Sprecher.
+- **Leiste:** Ab Folie 3 steht oben auf jeder Folie eine Leiste mit denselben acht Stationen: „1 Anliegen“, „2 Festhalten“, „3 Vergleichen“, „4 Soll-Ist“, „5 Technik“, „6 KI“, „7 Fazit“ und „Fragen“. Der laufende Teil ist hervorgehoben, erledigte Teile sind hellgrün, kommende grau. Auf den Reservefolien ist „Fragen“ hervorgehoben.
+- **Überleitungen:** Am Ende jedes Teils sagt der Sprecher in einem Satz, was als Nächstes kommt und wer spricht. Die Sätze stehen in den Sprechernotizen.
+- **Vorführungen:** Während der Vorführung zeigt der Beamer die Handys. Der Sprecher nennt den Teil, bevor das Bild wechselt; die Folie des Teils mit der Leiste kommt im Lauf der Vorführung.
+
 ## Teil 1: Anliegen von Familie und Freundeskreis
 
-Michael, 2 Minuten, 3 Folien.
+Michael, 2 Minuten, 4 Folien.
 
 - **Titelfolie:** „TouchGrass – Standalone-Applikation für sportliche Tätigkeiten“, Nils Appel und Michael Lafutkin, Staatliche Berufsschule Lauingen, ein Bild der App.
+- **Inhaltsverzeichnis** (siehe Roter Faden): Michael nennt den Weg durch die 20 Minuten, erst das Anliegen, dann zweimal live, danach Soll-Ist, Technik, KI und Fazit.
 - **Kunde und Name:** Es gibt keinen externen Auftraggeber, das Team stellt die App einer Familie oder einem Freundeskreis vor. Der Name greift die englische Redewendung „touch grass“ auf, die jemanden auffordert, nach draußen zu gehen.
 - **Vier Anliegen** aus der Problemstellung (Doku 2.2), in einfachen Worten:
   1. Bewegung festhalten: per Timer oder nachträglich, je nach Sportart mit Strecke und Schritten.
@@ -88,7 +97,7 @@ Nils, 3 Minuten, 2 Folien.
 Nils, 2,5 Minuten, 2 Folien.
 
 - **Folie mit zwei Spalten:**
-  - *Claude Code*, der KI-Assistent der Firma Anthropic, lief auf dem Rechner von Nils Appel, jede Sitzung begann mit einem Auftrag des Teams. Er schrieb nach den Vorgaben des Teams Entwürfe, Umsetzungspläne, Code und Tests, führte die Tests aus, suchte Fehlerursachen, recherchierte Bibliotheken und Tarifgrenzen und verfasste Texte wie README, API-Vertrag, Testcheckliste und Entwürfe der Doku. Auch dieses Konzept und die Folien entstehen mit Claude Code. Fast alle Commits tragen den Vermerk „Co-Authored-By: Claude“ (genaue Zahl vor dem Folienbau mit git ermitteln).
+  - *Claude Code*, der KI-Assistent der Firma Anthropic, lief auf dem Rechner von Nils Appel, jede Sitzung begann mit einem Auftrag des Teams. Er schrieb nach den Vorgaben des Teams Entwürfe, Umsetzungspläne, Code und Tests, führte die Tests aus, suchte Fehlerursachen, recherchierte Bibliotheken und Tarifgrenzen und verfasste Texte wie README, API-Vertrag, Testcheckliste und Entwürfe der Doku. Auch dieses Konzept und die Folien entstehen mit Claude Code. 138 der 144 Commits von Nils Appel tragen den Vermerk „Co-Authored-By: Claude“ (Doku Tab. 7).
   - *Das Team* entschied aus Varianten mit Vor- und Nachteilen, etwa über das Farbschema aus drei Varianten, Anzahl und Größe der Fotos und die Grenze für ungenaue Streckenpunkte (10 statt 25 m nach dem ersten Test draußen). Es richtete Render und Neon ein, testete auf zwei Handys mit zwei Konten, meldete gefundene Fehler zurück und pushte selbst.
 - **Folie „So wurde geprüft“:**
   - Automatisierte Tests: 159 im Backend und 205 in der App. Die Pläne sehen vor dem Commit einer Aufgabe einen Testlauf vor, außer bei reinen Doku-Aufgaben. Die letzten Läufe am 02.12.2026 endeten ohne Fehlschlag.
@@ -147,5 +156,5 @@ Datenmodell (Abb. 1), Navigationsstruktur (Abb. 2), Rechenregeln (Tab. 3), Daten
 3. Kosten für Claude Code und Arbeitsstunden je Person (Platzhalter der Doku) für Teil 7.
 4. Mit der Lehrkraft klären, wie der KI-Einsatz anzugeben ist, und Teil 6 anpassen.
 5. Termin der Präsentation und ob die Fragen zu den 20 Minuten zählen.
-6. Format der Folien festlegen, dann die Folien bauen.
+6. Folien bauen; die Platzhalter in eckigen Klammern füllen, sobald die Punkte 1 bis 5 geklärt sind.
 7. Generalprobe mit Stoppuhr und Aufnahme des Videos.
