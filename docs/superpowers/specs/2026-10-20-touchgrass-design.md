@@ -473,7 +473,7 @@ Alle Screens wechseln sofort, ohne Überblendung: zwischen den Tabs, zu Untersei
 | Feld | Inhalt |
 |---|---|
 | Sportart | Sportart-Auswahl |
-| Datum/Uhrzeit | vom Timer vorausgefüllt |
+| Datum/Uhrzeit | vom Timer vorausgefüllt; das Datum im Kalender, die Uhrzeit in einem Dialog mit zwei Scrollrädern für Stunden und Minuten, die endlos weiterlaufen (nach 59 kommt 00); TalkBack bedient jedes Rad als Schieberegler „Stunde“ bzw. „Minute“ |
 | Dauer | vom Timer vorausgefüllt, änderbar |
 | Strecke, Schritte | vom Timer, nicht änderbar: „📍 Strecke: 2,43 km“ und „👟 Schritte: 3.120“, nur wenn sie mitgehen |
 | Ort | auf kleiner Karte tippen, „📍 Aktueller Standort“ oder „Ohne Standort“; kommt vom Timer eine Strecke, mit ihrem Startpunkt vorbelegt |
@@ -606,6 +606,7 @@ Nicht verwendet werden `ACCESS_BACKGROUND_LOCATION` (die Aufzeichnung startet nu
 
 - Unit-Tests der Timer-Rechnung (Start, Pausen, Fortsetzen nach Neustart).
 - Unit-Tests der Sportsuche (Reihenfolge, Treffer im Namen, Umlaute und ß).
+- Unit-Tests des endlosen Scrollrads für die Uhrzeit (Startwert in der Mitte, nach 59 kommt 00, die nächste Zahl erst ab einer halben Zeile, der direkte Sprung zu einer Zahl für TalkBack).
 - Unit-Tests der Größenberechnung und der Wahl der JPEG-Qualität für Fotos, Tests der wartenden Fotos mit Dateien in einem Testordner, ViewModel-Tests für das Hochladen nach dem Speichern und für Ändern, Entfernen und erneutes Hochladen in den Details.
 - Unit-Tests der Aufzeichnung ohne Android (Filter für Genauigkeit und Mindestabstand, Abschnitte bei Pause, Schritte auch nach einem Neustart des Zählers, Live-Distanz), Tests des Zwischenspeichers der Aufzeichnung mit einer Datei in einem Testordner, ViewModel-Tests für Timer, Formular, Details und Karten-Fenster mit Strecke und Schritten, Tests der Formate für Kilometer und Schritte. Dienst, Sensoren, Berechtigungen und Benachrichtigung prüft die Test-Checkliste von Hand.
 - Tests des Zwischenspeichers für Sportarten und ViewModel-Tests, dass Profil, Karte, Statistik, Verlauf und Details ihre Anfragen gleichzeitig stellen.
