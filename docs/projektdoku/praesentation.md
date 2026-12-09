@@ -122,6 +122,17 @@ Michael, 2,5 Minuten, 2 Folien.
 
 Datenmodell (Abb. 1), Navigationsstruktur (Abb. 2), Rechenregeln (Tab. 3), Daten und Sichtbarkeit (Tab. 4), Zeitlicher Ablauf (Abb. 3), Programmablauf beim Speichern (Abb. 5), verworfene Alternativen (Tab. 8), Tests nach Art (Tab. 9), Endpunkte und Fehlercodes (Anhang B).
 
+## Folien
+
+Die Folien liegen als `docs/projektdoku/praesentation.pptx` mit Sprechernotizen und als `praesentation.pdf` im Repo. Inhalt und Notizen stehen in `docs/projektdoku/folien/folien.md`, ein Abschnitt je Folie. Nach jeder Änderung dort im Wurzelordner des Repos bauen und prüfen:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File docs\projektdoku\folien\bauen.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File docs\projektdoku\folien\pruefen.ps1 -MitDeck
+```
+
+`bauen.ps1` braucht das installierte PowerPoint, die PPTX darf dabei nicht geöffnet sein. `pruefen.ps1` prüft `folien.md` gegen dieses Konzept (Folge der Teile, Sprecher, Minuten, Überleitungen, Länge der Texte) und die PPTX gegen `folien.md` (Titel, Notizen, Leiste, Ränder, Schriftgrößen, Text passt in seinen Rahmen und bricht nicht mitten im Wort um) und listet die Platzhalter in eckigen Klammern auf. Ändert sich der Ablauf oben, zuerst die Tabelle `$script:Teile` in `pruefen.ps1` anpassen.
+
 ## Vorbereitung
 
 **Vor dem Tag der Präsentation**
@@ -156,5 +167,5 @@ Datenmodell (Abb. 1), Navigationsstruktur (Abb. 2), Rechenregeln (Tab. 3), Daten
 3. Kosten für Claude Code und Arbeitsstunden je Person (Platzhalter der Doku) für Teil 7.
 4. Mit der Lehrkraft klären, wie der KI-Einsatz anzugeben ist, und Teil 6 anpassen.
 5. Termin der Präsentation und ob die Fragen zu den 20 Minuten zählen.
-6. Folien bauen; die Platzhalter in eckigen Klammern füllen, sobald die Punkte 1 bis 5 geklärt sind.
+6. Die Platzhalter in eckigen Klammern in `folien/folien.md` füllen, sobald die Punkte 1 bis 5 geklärt sind, dann neu bauen und prüfen (Abschnitt „Folien“).
 7. Generalprobe mit Stoppuhr und Aufnahme des Videos.

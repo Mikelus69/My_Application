@@ -22,7 +22,7 @@ Abzugeben sind die laufende App, eine Projektdokumentation und eine Präsentatio
 - **Fertig und auf zwei Handys getestet:** das MVP aus Konten, Aktivitäten, Timer und Karte, Erfolgen, Statistik und Betrieb in der Cloud, dazu die Erweiterungen Freunde und Fotos.
 - **Gebaut, erst kurz auf einem Handy getestet:** Strecke und Schritte (M9), zusammengeführt mit Michaels Änderung vom 01.12.: Screens laden ihre Daten gleichzeitig, die Sportarten einmal pro Start.
 - **Zwischen Freunden und Fotos dazugekommen:** Sportart-Auswahl mit Live-Suche, 25 Sportarten, Health-Check mit laufendem Commit, Tests der Wochengrenzen, App-Farben aus dem Logo, Speichern einer Aktivität in einer Transaktion.
-- **Begonnen:** die Projektdokumentation für die Berufsschule und die Präsentation, deren Konzept und Format stehen.
+- **Begonnen:** die Projektdokumentation für die Berufsschule und die Präsentation, deren Konzept und Folien stehen.
 - **Tests:** 161 im Backend und 210 in der App, alle grün.
 
 ## Erledigt
@@ -106,13 +106,13 @@ Die Pläne liegen unter `docs/superpowers/plans/`, die Entwürfe unter `docs/sup
   - Einstellungen des Handys → Apps → TouchGrass → Benachrichtigungen: Der Kanal heißt „Aufzeichnung“, die Benachrichtigung kommt ohne Ton.
   - Hat eines der Handys keinen Schrittzähler, zeigt der Timer bei „🚶 Gehen“ „Dieses Handy hat keinen Schrittzähler.“, und die App fragt nicht nach „Körperliche Aktivität“.
   - Android 10 bis 13: Falls ein solches Handy da ist, „🚶 Gehen“ nur mit „Körperliche Aktivität“ und ohne genauen Standort starten. Die Benachrichtigung erscheint, und die Schritte zählen.
-- **Präsentation:** Das Konzept steht in `docs/projektdoku/praesentation.md`: 20 Minuten, das Team stellt TouchGrass einer Familie oder einem Freundeskreis vor, die Redezeit ist etwa hälftig, die Vorführung läuft live mit zwei Handys, und ein eigener Teil stellt den Einsatz von KI dar. Die Folien entstehen als PowerPoint mit Sprechernotizen im Repo, mit Inhaltsverzeichnis und einer Leiste, die auf jeder Folie den laufenden Teil zeigt. Offen sind die Punkte unter „Vor der Präsentation zu klären“, darunter die Aufteilung von Doku und Präsentation in Doku 4.4 (die Anteile an Commits und Code stehen dort schon in Tab. 7), die Folien selbst, die Generalprobe und das Video für Plan B.
+- **Präsentation:** Das Konzept steht in `docs/projektdoku/praesentation.md`: 20 Minuten, das Team stellt TouchGrass einer Familie oder einem Freundeskreis vor, die Redezeit ist etwa hälftig, die Vorführung läuft live mit zwei Handys, und ein eigener Teil stellt den Einsatz von KI dar. Die Folien liegen als `docs/projektdoku/praesentation.pptx` mit Sprechernotizen und als PDF im Repo, gebaut aus `docs/projektdoku/folien/folien.md`, mit Inhaltsverzeichnis und einer Leiste, die auf jeder Folie den laufenden Teil zeigt. Offen sind die Punkte unter „Vor der Präsentation zu klären“, darunter die Aufteilung von Doku und Präsentation in Doku 4.4 (die Anteile an Commits und Code stehen dort schon in Tab. 7), die Platzhalter in den Folien, die Generalprobe und das Video für Plan B.
 - **Branches von Michael:** Auf GitHub liegen zwei Branches vom 24.11. mit je einem Commit, die nicht in `master` sind: `Mic-JoinedTransaction` und `Mic-TabTransition`. Ob sie noch zusammengeführt werden, entscheidet das Team.
 
 ## Nächste Schritte
 
 1. Beide Handys mit der neuen App aktualisieren (das Backend mit M9 läuft seit dem Push vom 02.12.) und den Abschnitt „9. Strecke und Schritte“ der Testcheckliste sowie die Prüfungen von Hand unter „Offene Punkte“ durchgehen.
-2. Präsentation: die Folien nach dem Konzept `docs/projektdoku/praesentation.md` bauen.
+2. Präsentation: die Punkte unter „Vor der Präsentation zu klären“ im Konzept `docs/projektdoku/praesentation.md` abarbeiten, dabei die Platzhalter der Folien füllen, und die Generalprobe machen.
 3. Projektdokumentation bis zur Abgabe ausbauen (laut Teams voraussichtlich am 22.01.2027): Platzhalter füllen, mit der Lehrkraft den KI-Einsatz klären, nach Word und PDF übertragen.
 
 ## Relevante Dateien
@@ -126,12 +126,15 @@ Die Pläne liegen unter `docs/superpowers/plans/`, die Entwürfe unter `docs/sup
 | `docs/superpowers/plans/` | Umsetzungspläne M0 bis M9 |
 | `docs/superpowers/plans/2026-12-01-m9-strecke-schritte.md` | Plan M9 Strecke und Schritte mit allen Entscheidungen dazu, einen eigenen Entwurf gibt es nicht |
 | `docs/superpowers/plans/2026-12-02-m9-nachbesserung.md` | Plan der Nachbesserung M9 nach der Gesamtprüfung |
+| `docs/superpowers/plans/2026-12-08-folien.md` | Plan für die Folien der Präsentation |
 | `docs/api.md` | API-Vertrag zwischen App und Backend |
 | `docs/testcheckliste.md` | Test von Hand mit zwei Handys |
 | `docs/projektdoku/dokumentation.md` | Projektdokumentation für die Berufsschule, gegliedert nach dem Leitfaden |
 | `docs/projektdoku/vorgaben.md` | Vorgaben der Schule: Termine, Umfang, Aufbau, Zitate, Formatierung, Sprache, Bewertung |
 | `docs/projektdoku/projekttagebuch.md` | Projekttagebuch für die Berufsschul-Doku, ein Eintrag pro Arbeitstag |
 | `docs/projektdoku/praesentation.md` | Konzept der Präsentation: Ablauf, Vorführung, Vorbereitung und Plan B |
+| `docs/projektdoku/praesentation.pptx`, `docs/projektdoku/praesentation.pdf` | Folien der Präsentation mit Sprechernotizen, gebaut aus `docs/projektdoku/folien/` |
+| `docs/projektdoku/folien/` | `folien.md` mit Inhalt und Notizen jeder Folie, `bauen.ps1` und `pruefen.ps1` |
 | `README.md` | Starten, Cloud, App auf andere Handys bringen, Datenschutz, Berechtigungen, Bewusste Grenzen |
 | `backend/src/main/kotlin/de/touchgrass/` | Backend: `Application.kt`, `routes/`, je Bereich ein Paket, Rechenregeln in `logic/` |
 | `backend/src/main/resources/db/migration/` | Flyway-Migrationen V1 bis V9 |
@@ -149,4 +152,5 @@ Die Pläne liegen unter `docs/superpowers/plans/`, die Entwürfe unter `docs/sup
 - **Fehler bei Fotos suchen:** Warum ein Foto nicht lesbar war oder das Leeren des Bildzwischenspeichers scheiterte, schreibt die App mit dem Tag `TouchGrass` ins Log von Android, in Android Studio im Fenster Logcat.
 - **Fehler bei der Aufzeichnung suchen:** Kann Android den Hintergrunddienst nicht starten oder die App `track.json` nicht schreiben, steht das ebenfalls mit dem Tag `TouchGrass` im Log. Die laufende Aufzeichnung liegt im Device Explorer von Android Studio unter `/data/data/de.touchgrass/no_backup/track.json`.
 - **Auf Nils’ Rechner:** Gradle läuft dort nur im Terminal-Panel der Claude-App, der Emulator ist unzuverlässig, getestet wird auf einem Samsung Galaxy A34.
+- **Folien der Präsentation:** nach einer Änderung an `docs/projektdoku/folien/folien.md` im Wurzelordner `powershell -NoProfile -ExecutionPolicy Bypass -File docs\projektdoku\folien\bauen.ps1` und danach `pruefen.ps1 -MitDeck` im selben Ordner ausführen, siehe Konzept, Abschnitt „Folien“. `bauen.ps1` braucht das installierte PowerPoint.
 - **Wissensgraph:** `graphify-out/` ist ein lokaler Wissensgraph des Codes, nicht im Git. Neu erzeugen mit `/graphify --update`.
