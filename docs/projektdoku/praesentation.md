@@ -1,6 +1,6 @@
 # Präsentation TouchGrass – Konzept
 
-Stand 08.12.2026. Dieses Konzept legt Ablauf, Inhalte, Vorführung und Vorbereitung der Präsentation fest. Die Folien entstehen danach. Laut Leitfaden stellt die Präsentation Arbeit und Ergebnis dem Kunden vor (siehe `vorgaben.md`).
+Stand 09.12.2026. Dieses Konzept legt Ablauf, Inhalte, Vorführung und Vorbereitung der Präsentation fest, die Folien setzen es um (Abschnitt „Folien“). Laut Leitfaden stellt die Präsentation Arbeit und Ergebnis dem Kunden vor (siehe `vorgaben.md`).
 
 ## Rahmen
 
@@ -10,7 +10,7 @@ Stand 08.12.2026. Dieses Konzept legt Ablauf, Inhalte, Vorführung und Vorbereit
 - **Vorführung:** live mit zwei Handys, die Bilder am Beamer. Eine draußen aufgezeichnete Strecke zeigt das Team gespeichert, im Raum zählt die App nur Schritte. Plan B ist ein Video aus der Generalprobe.
 - **KI-Einsatz:** ein eigener Teil, offen dargestellt.
 - **Folien:** PowerPoint im Format 16:9 mit Sprechernotizen, in den Farben der App. Dazu eine PDF, falls am Beamer kein PowerPoint läuft.
-- **Zahlen:** Stand 02.12.2026. Vor dem Bau der Folien mit der abgegebenen Doku abgleichen.
+- **Zahlen:** Stand 02.12.2026. Vor der Präsentation mit der abgegebenen Doku abgleichen, bei Abweichungen die Folien anpassen und neu bauen.
 
 ## Ablauf
 

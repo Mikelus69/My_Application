@@ -120,7 +120,7 @@ Diesen Versuch verwerfen wir, damit kein Timer weiterläuft.
 Überleitung: Weiter live: Michael erklärt, wie man sich vergleicht und seine Daten schützt.
 
 Regie: Sprecherwechsel: Michael spricht, Nils bedient Handy 1 und Handy 2.
-Quellen: docs/projektdoku/praesentation.md:35; docs/projektdoku/praesentation.md:54-60; docs/projektdoku/praesentation.md:137; docs/projektdoku/praesentation.md:143-146; docs/projektdoku/praesentation.md:148; docs/projektdoku/dokumentation.md:71; docs/projektdoku/dokumentation.md:228; docs/projektdoku/dokumentation.md:631; backend/src/main/resources/db/migration/V1__sport_types.sql:10; backend/src/main/resources/db/migration/V4__achievements.sql:19; app/src/main/java/de/touchgrass/data/Track.kt:10; docs/testcheckliste.md:28-29; docs/testcheckliste.md:89
+Quellen: docs/projektdoku/praesentation.md:35; docs/projektdoku/praesentation.md:54-60; docs/projektdoku/praesentation.md:148; docs/projektdoku/praesentation.md:154-157; docs/projektdoku/praesentation.md:159; docs/projektdoku/dokumentation.md:71; docs/projektdoku/dokumentation.md:228; docs/projektdoku/dokumentation.md:631; backend/src/main/resources/db/migration/V1__sport_types.sql:10; backend/src/main/resources/db/migration/V4__achievements.sql:19; app/src/main/java/de/touchgrass/data/Track.kt:10; docs/testcheckliste.md:28-29; docs/testcheckliste.md:89
 
 ## Folie 6 · vorfuehrung · 3 · Michael
 Titel: Jede Person entscheidet, wer ihre Aktivitäten sieht
@@ -169,7 +169,7 @@ Wer welche Daten sieht, steht links auf der Folie. Das Gewicht sieht nur die Per
 Überleitung: Ich mache weiter mit Plan, Ergebnis und Vorgehen.
 
 Regie: Michael spricht weiter mit Teil 4.
-Quellen: docs/projektdoku/praesentation.md:35; docs/projektdoku/praesentation.md:64-71; docs/projektdoku/praesentation.md:136; docs/projektdoku/praesentation.md:147; docs/projektdoku/praesentation.md:149; docs/testcheckliste.md:17; docs/testcheckliste.md:38; docs/testcheckliste.md:57-64; docs/projektdoku/dokumentation.md:228; docs/projektdoku/dokumentation.md:234-250; docs/projektdoku/dokumentation.md:252; app/src/main/java/de/touchgrass/ui/profile/ProfileScreen.kt:48; app/src/main/java/de/touchgrass/ui/map/Markers.kt:39-42; app/src/main/java/de/touchgrass/ui/map/Markers.kt:51-52; app/src/main/java/de/touchgrass/ui/map/MapScreen.kt:74-75; app/src/main/java/de/touchgrass/ui/map/MapScreen.kt:84-86; backend/src/main/kotlin/de/touchgrass/logic/Calories.kt:8-9; docs/api.md:48
+Quellen: docs/projektdoku/praesentation.md:35; docs/projektdoku/praesentation.md:64-71; docs/projektdoku/praesentation.md:147; docs/projektdoku/praesentation.md:158; docs/projektdoku/praesentation.md:160; docs/testcheckliste.md:17; docs/testcheckliste.md:38; docs/testcheckliste.md:57-64; docs/projektdoku/dokumentation.md:228; docs/projektdoku/dokumentation.md:234-250; docs/projektdoku/dokumentation.md:252; app/src/main/java/de/touchgrass/ui/profile/ProfileScreen.kt:48; app/src/main/java/de/touchgrass/ui/map/Markers.kt:39-42; app/src/main/java/de/touchgrass/ui/map/Markers.kt:51-52; app/src/main/java/de/touchgrass/ui/map/MapScreen.kt:74-75; app/src/main/java/de/touchgrass/ui/map/MapScreen.kt:84-86; backend/src/main/kotlin/de/touchgrass/logic/Calories.kt:8-9; docs/api.md:48
 
 ## Folie 7 · tabelle · 4 · Michael
 Titel: Muss und Wünsche umgesetzt, die Strecke noch ungenau
@@ -262,7 +262,7 @@ Drittens: Die Benachrichtigung von eben gehört zu einem Hintergrunddienst. Ohne
 Warum überhaupt ein eigenes Backend? Eine Datenbank nur in der App hätte keine gemeinsamen Daten für Karte und Leaderboard. Der fertige Dienst Firebase hat kein SQL, die Abfragesprache für Datenbanken, und keine Verknüpfung von Tabellen; Punkte und Leaderboard liefen dann in der App oder in kleinen Programmen bei Firebase, ganz ohne eigenes Backend. Supabase, ebenfalls ein fertiger Dienst, hätte mit Schnittstelle und Anmeldung genau den Teil ersetzt, den wir selbst programmieren wollten.
 
 Überleitung: Ich mache weiter mit dem Einsatz von KI und unserer Prüfung.
-Quellen: docs/projektdoku/praesentation.md:88-92; docs/uebergabe.md:80-81; docs/projektdoku/dokumentation.md:405; docs/projektdoku/dokumentation.md:507-514; docs/projektdoku/dokumentation.md:524
+Quellen: docs/projektdoku/praesentation.md:88-92; docs/uebergabe.md:82-83; docs/projektdoku/dokumentation.md:405; docs/projektdoku/dokumentation.md:507-514; docs/projektdoku/dokumentation.md:524
 
 ## Folie 11 · zwei-spalten · 6 · Nils
 Titel: Großer Anteil der KI, Entscheidungen beim Team
@@ -327,7 +327,7 @@ Michael · 1:05
 Zum Fazit, mit Blick auf die vier Anliegen vom Anfang. Bewegung lässt sich per Timer, nachträglich und mit Strecke und Schritten festhalten, nur liegen die Streckenpunkte noch oft falsch. Kalorien schätzt das Backend über MET-Werte. Freunde vergleichen sich im Leaderboard, und drei Sichtbarkeitsstufen schützen die Daten. Den Test aller Funktionen mit zwei Handys hat die App am 4. November bestanden, den Test der Fotos am 1. Dezember. Strecke und Schritte: [Ergebnis des Tests].
 
 Kritisch sehen wir drei Punkte. Erstens hatten die Meilensteine eine Reihenfolge, aber keine Termine. Den Fortschritt konnten wir deshalb nicht mit einem Plan vergleichen. Zweitens ist der Anteil der KI groß. Wir müssen die Ergebnisse verstehen und prüfen, dazu dienten die Entwürfe, die Tests und die Abnahme auf den Handys. Drittens setzen die kostenlosen Tarife Grenzen, etwa den Ruhezustand des Servers und 1 GB Speicher für die Datenbank.
-Quellen: docs/projektdoku/praesentation.md:114-115; docs/projektdoku/dokumentation.md:611; docs/projektdoku/dokumentation.md:615-619; docs/projektdoku/projekttagebuch.md:131-133
+Quellen: docs/projektdoku/praesentation.md:114-115; docs/projektdoku/dokumentation.md:611; docs/projektdoku/dokumentation.md:615-619; docs/projektdoku/projekttagebuch.md:144-146
 
 ## Folie 14 · abschluss · 7 · Michael
 Titel: Mit Grenzen für Familie und Freundeskreis geeignet
