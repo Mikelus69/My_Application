@@ -90,7 +90,7 @@ Musskriterien bilden das MVP (Minimum Viable Product), den festen Mindestumfang 
 | Muss (seit 27.10.2026) | Betrieb des Backends in der Cloud | umgesetzt |
 | Wunsch | Freunde: Anfragen per Benutzername, Sichtbarkeit „Freunde“, Leaderboard unter Freunden | umgesetzt |
 | Wunsch | Fotos zu Aktivitäten | umgesetzt |
-| Wunsch | GPS-Tracking: Strecke während der Aktivität aufzeichnen | umgesetzt |
+| Wunsch | GPS-Tracking: Strecke während der Aktivität aufzeichnen | umgesetzt, Strecke noch ungenau (siehe 7.1) |
 | Wunsch (seit 01.12.2026) | Schrittzähler: Schritte während der Aktivität zählen | umgesetzt |
 | Abgrenzung | Höhenmeter, Navigation und Routenplanung, Offline-Betrieb, Bearbeiten gespeicherter Aktivitäten außer dem Foto; aus den Entwürfen der Erweiterungen unter anderem Push-Benachrichtigungen (Freunde) und Videos (Fotos) | nicht vorgesehen |
 
@@ -609,7 +609,7 @@ Wie der Einsatz von KI formal anzugeben ist, klärt das Team mit der Betreuungsl
 
 ### 7.1 Fazit
 
-Die Problemstellung verlangte eine App, mit der man sportliche Tätigkeiten einträgt, den Kalorienverbrauch schätzt und sich mit Freunden und Familie vergleicht. TouchGrass erfüllt diese Anforderungen. Aktivitäten lassen sich per Timer oder von Hand eintragen, der Verbrauch wird über MET-Werte geschätzt, und ein eigenes Leaderboard vergleicht Freunde untereinander. Das Backend läuft in der Cloud. Den Test mit zwei Handys bestand die App am 04.11.2026, die Foto-Funktion am 01.12.2026. Strecke und Schritte sind umgesetzt und automatisiert getestet, ihr Test mit zwei Handys steht noch aus.
+Die Problemstellung verlangte eine App, mit der man sportliche Tätigkeiten einträgt, den Kalorienverbrauch schätzt und sich mit Freunden und Familie vergleicht. TouchGrass erfüllt diese Anforderungen. Aktivitäten lassen sich per Timer oder von Hand eintragen, der Verbrauch wird über MET-Werte geschätzt, und ein eigenes Leaderboard vergleicht Freunde untereinander. Das Backend läuft in der Cloud. Den Test mit zwei Handys bestand die App am 04.11.2026, die Foto-Funktion am 01.12.2026. Strecke und Schritte sind umgesetzt und automatisiert getestet, ihr Test mit zwei Handys steht noch aus. Beim ersten Test von Hand am 02.12.2026 wich die aufgezeichnete Strecke stellenweise deutlich vom Weg ab. Seitdem verwirft die App Streckenpunkte mit mehr als 10 m statt 25 m Ungenauigkeit; ob das reicht und woran die Abweichung liegt, ist noch offen.
 
 ### 7.2 Kritische Reflexion
 
