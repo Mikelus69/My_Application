@@ -22,18 +22,19 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TimePicker
 import androidx.compose.material3.rememberDatePickerState
-import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.painter.ColorPainter
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -46,6 +47,7 @@ import de.touchgrass.ui.activities.formatTime
 import de.touchgrass.ui.activities.label
 import de.touchgrass.ui.components.FormField
 import de.touchgrass.ui.components.SportPicker
+import de.touchgrass.ui.components.WheelPicker
 import de.touchgrass.ui.photo.PhotoPickers
 import de.touchgrass.ui.photo.rememberPhotoPickers
 import java.io.File
@@ -221,14 +223,20 @@ private fun DateDialog(initial: LocalDate, onDismiss: () -> Unit, onPicked: (Loc
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun TimeDialog(initial: LocalTime, onDismiss: () -> Unit, onPicked: (LocalTime) -> Unit) {
-    val pickerState = rememberTimePickerState(initialHour = initial.hour, initialMinute = initial.minute, is24Hour = true)
+    var hour by remember { mutableIntStateOf(initial.hour) }
+    var minute by remember { mutableIntStateOf(initial.minute) }
     AlertDialog(
         onDismissRequest = onDismiss,
-        confirmButton = { TextButton(onClick = { onPicked(LocalTime.of(pickerState.hour, pickerState.minute)) }) { Text("OK") } },
+        confirmButton = { TextButton(onClick = { onPicked(LocalTime.of(hour, minute)) }) { Text("OK") } },
         dismissButton = { TextButton(onClick = onDismiss) { Text("Abbrechen") } },
-        text = { TimePicker(state = pickerState) },
+        text = {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
+                WheelPicker(count = 24, initial = initial.hour, label = "Stunde", onChange = { hour = it })
+                Text(":", style = MaterialTheme.typography.displayMedium, modifier = Modifier.clearAndSetSemantics {})
+                WheelPicker(count = 60, initial = initial.minute, label = "Minute", onChange = { minute = it })
+            }
+        },
     )
 }

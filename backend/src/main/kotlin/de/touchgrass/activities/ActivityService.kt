@@ -13,10 +13,14 @@ import de.touchgrass.plugins.validationError
 import de.touchgrass.sports.SportRepository
 import de.touchgrass.users.UserRepository
 import io.ktor.http.HttpStatusCode
+import org.jetbrains.exposed.v1.jdbc.Database
+import org.jetbrains.exposed.v1.jdbc.transactions.transaction
+import java.sql.Connection
 import java.time.Clock
 import java.time.OffsetDateTime
 
 class ActivityService(
+    private val database: Database,
     private val activities: ActivityRepository,
     private val sports: SportRepository,
     private val users: UserRepository,
@@ -24,51 +28,54 @@ class ActivityService(
     private val friendships: FriendshipRepository,
     private val clock: Clock = Clock.systemUTC(),
 ) {
-    fun create(userId: Long, request: CreateActivityRequest): CreateActivityResponse {
-        val user = users.findById(userId) ?: throw ApiException(HttpStatusCode.Unauthorized, "UNAUTHORIZED", "Bitte melde dich an.")
-        val sport = sports.find(request.sportCode) ?: validationError("sportCode", "Unbekannte Sportart.")
-        val startedAt = ActivityValidation.startedAt(request.startedAt, OffsetDateTime.now(clock))
-        ActivityValidation.durationMin(request.durationMin)
-        ActivityValidation.location(request.latitude, request.longitude)
-        val description = request.description?.trim()?.takeIf { it.isNotEmpty() }
-        ActivityValidation.description(description)
-        // Ob die Sportart Strecke oder Schritte aufzeichnet, entscheidet die App beim Start. So bleibt eine spätere Änderung der Zuordnung für ältere Apps unschädlich.
-        ActivityValidation.route(request.route)
-        ActivityValidation.steps(request.steps)
-        val distanceM = request.route?.let(RouteDistance::meters)
+    // Eine Transaktion: Scheitert ein Schritt, bleibt nichts gespeichert. Die Sperre auf die Person lässt ein gleichzeitiges
+    // zweites Anlegen warten, mit READ COMMITTED sieht es danach die erste Aktivität und vergibt keinen Bonus doppelt.
+    fun create(userId: Long, request: CreateActivityRequest): CreateActivityResponse =
+        transaction(database, Connection.TRANSACTION_READ_COMMITTED) {
+            val user = users.findByIdForUpdate(userId) ?: throw ApiException(HttpStatusCode.Unauthorized, "UNAUTHORIZED", "Bitte melde dich an.")
+            val sport = sports.find(request.sportCode) ?: validationError("sportCode", "Unbekannte Sportart.")
+            val startedAt = ActivityValidation.startedAt(request.startedAt, OffsetDateTime.now(clock))
+            ActivityValidation.durationMin(request.durationMin)
+            ActivityValidation.location(request.latitude, request.longitude)
+            val description = request.description?.trim()?.takeIf { it.isNotEmpty() }
+            ActivityValidation.description(description)
+            // Ob die Sportart Strecke oder Schritte aufzeichnet, entscheidet die App beim Start. So bleibt eine spätere Änderung der Zuordnung für ältere Apps unschädlich.
+            ActivityValidation.route(request.route)
+            ActivityValidation.steps(request.steps)
+            val distanceM = request.route?.let(RouteDistance::meters)
 
-        val kcal = Calories.estimate(sport.met, user.weightKg, request.durationMin)
-        val week = activities.inRange(userId, BerlinTime.weekOf(startedAt))
-        val before = WeekTotals(week.sumOf { it.durationMin }, week.size, week.sumOf { it.caloriesKcal })
-        val goalBonus = WeeklyGoal.bonusEarned(
-            user.goalType,
-            user.goalTarget,
-            before,
-            before.plusActivity(request.durationMin, kcal),
-            bonusAlreadyGiven = week.any { it.goalBonus },
-        )
-        val breakdown = Points.calculate(request.durationMin, !activities.hasSport(userId, sport.code), goalBonus)
-
-        val id = activities.insert(
-            NewActivity(
-                userId = userId,
-                sportCode = sport.code,
-                startedAt = startedAt,
-                durationMin = request.durationMin,
-                caloriesKcal = kcal,
-                points = breakdown.total,
-                goalBonus = goalBonus,
-                latitude = request.latitude,
-                longitude = request.longitude,
-                description = description,
-                visibility = request.visibility,
-                distanceM = distanceM,
-                steps = request.steps,
-                route = request.route,
+            val kcal = Calories.estimate(sport.met, user.weightKg, request.durationMin)
+            val week = activities.inRange(userId, BerlinTime.weekOf(startedAt))
+            val before = WeekTotals(week.sumOf { it.durationMin }, week.size, week.sumOf { it.caloriesKcal })
+            val goalBonus = WeeklyGoal.bonusEarned(
+                user.goalType,
+                user.goalTarget,
+                before,
+                before.plusActivity(request.durationMin, kcal),
+                bonusAlreadyGiven = week.any { it.goalBonus },
             )
-        )
-        return CreateActivityResponse(activities.findById(id)!!.toDto(viewerId = userId), breakdown, achievements.unlockNew(userId))
-    }
+            val breakdown = Points.calculate(request.durationMin, !activities.hasSport(userId, sport.code), goalBonus)
+
+            val id = activities.insert(
+                NewActivity(
+                    userId = userId,
+                    sportCode = sport.code,
+                    startedAt = startedAt,
+                    durationMin = request.durationMin,
+                    caloriesKcal = kcal,
+                    points = breakdown.total,
+                    goalBonus = goalBonus,
+                    latitude = request.latitude,
+                    longitude = request.longitude,
+                    description = description,
+                    visibility = request.visibility,
+                    distanceM = distanceM,
+                    steps = request.steps,
+                    route = request.route,
+                )
+            )
+            CreateActivityResponse(activities.findById(id)!!.toDto(viewerId = userId), breakdown, achievements.unlockNew(userId))
+        }
 
     fun list(userId: Long, sportCode: String?, from: String?, to: String?): List<ActivityDto> {
         val fromDate = ActivityValidation.dateFilter(from, "from")

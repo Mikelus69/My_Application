@@ -1,6 +1,12 @@
 package de.touchgrass.ui
 
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
@@ -11,9 +17,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
@@ -67,6 +75,13 @@ private val tabs = listOf(
     Tab(ProfileGraph, "👤", "Profil"),
 )
 
+// Beim Wechsel zeichnet NavHost einige Frames lang beide Screens übereinander. Ohne eigenen Hintergrund scheint dabei der untere durch.
+internal inline fun <reified T : Any> NavGraphBuilder.screen(noinline content: @Composable (NavBackStackEntry) -> Unit) {
+    composable<T> { entry ->
+        Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) { content(entry) }
+    }
+}
+
 @Composable
 fun TouchGrassNavigation(container: AppContainer, openTimer: Boolean = false, onTimerOpened: () -> Unit = {}) {
     val navController = rememberNavController()
@@ -107,23 +122,26 @@ fun TouchGrassNavigation(container: AppContainer, openTimer: Boolean = false, on
             }
         },
     ) { innerPadding ->
+        // Ohne eigene Übergänge blendet Navigation Compose 0,7 Sekunden über, dann liegen beide Screens halb durchsichtig übereinander.
         NavHost(
             navController = navController,
             startDestination = MapRoute,
             modifier = Modifier.padding(innerPadding),
+            enterTransition = { EnterTransition.None },
+            exitTransition = { ExitTransition.None },
         ) {
-            composable<MapRoute> {
+            screen<MapRoute> {
                 MapScreen(viewModel = viewModel { MapViewModel(container.api) })
             }
             navigation<RecordGraph>(startDestination = TimerRoute) {
-                composable<TimerRoute> {
+                screen<TimerRoute> {
                     TimerScreen(
                         viewModel = viewModel { TimerViewModel(container.api, container.timerStore, container.trackStore, container.recorder) },
                         onOpenForm = { navController.navigate(RecordFormRoute(fromTimer = true)) },
                         onRecordManually = { navController.navigate(RecordFormRoute(fromTimer = false)) },
                     )
                 }
-                composable<RecordFormRoute> { entry ->
+                screen<RecordFormRoute> { entry ->
                     val fromTimer = entry.toRoute<RecordFormRoute>().fromTimer
                     RecordScreen(
                         viewModel = viewModel {
@@ -141,11 +159,11 @@ fun TouchGrassNavigation(container: AppContainer, openTimer: Boolean = false, on
                     )
                 }
             }
-            composable<AchievementsRoute> {
+            screen<AchievementsRoute> {
                 AchievementsScreen(viewModel = viewModel { AchievementsViewModel(container.api) })
             }
             navigation<ProfileGraph>(startDestination = ProfileRoute) {
-                composable<ProfileRoute> {
+                screen<ProfileRoute> {
                     ProfileScreen(
                         viewModel = viewModel { ProfileViewModel(container.api) },
                         onOpenFriends = { navController.navigate(FriendsRoute) },
@@ -155,32 +173,32 @@ fun TouchGrassNavigation(container: AppContainer, openTimer: Boolean = false, on
                         extra = { ServerStatusCard(container.api) },
                     )
                 }
-                composable<FriendsRoute> {
+                screen<FriendsRoute> {
                     FriendsScreen(
                         viewModel = viewModel { FriendsViewModel(container.api) },
                         onBack = { navController.popBackStack() },
                     )
                 }
-                composable<StatsRoute> {
+                screen<StatsRoute> {
                     StatsScreen(
                         viewModel = viewModel { StatsViewModel(container.api) },
                         onBack = { navController.popBackStack() },
                     )
                 }
-                composable<SettingsRoute> {
+                screen<SettingsRoute> {
                     SettingsScreen(
                         viewModel = viewModel { SettingsViewModel(container.api, container.session) },
                         onBack = { navController.popBackStack() },
                     )
                 }
-                composable<HistoryRoute> {
+                screen<HistoryRoute> {
                     HistoryScreen(
                         viewModel = viewModel { HistoryViewModel(container.api) },
                         onOpen = { id -> navController.navigate(ActivityDetailRoute(id)) },
                         onBack = { navController.popBackStack() },
                     )
                 }
-                composable<ActivityDetailRoute> { entry ->
+                screen<ActivityDetailRoute> { entry ->
                     val id = entry.toRoute<ActivityDetailRoute>().id
                     ActivityDetailScreen(
                         viewModel = viewModel { ActivityDetailViewModel(container.api, id, container.photoPreparer, container.pendingPhotos) },
