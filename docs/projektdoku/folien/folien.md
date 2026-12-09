@@ -313,13 +313,13 @@ Quellen: docs/projektdoku/praesentation.md:102-108; docs/projektdoku/dokumentati
 ## Folie 13 · zwei-spalten · 7 · Michael
 Titel: Fazit: Anliegen weitgehend erfüllt, drei Schwachstellen
 Spalte: ✅ | Erreicht
-- Bewegung festhalten: Timer, Nachtragen, Strecke und Schritte
+- Bewegung festhalten: per Timer, nachträglich und mit Strecke und Schritten
 - Kalorien schätzen: im Backend über MET-Werte
 - Vergleichen und anspornen: Leaderboard, Achievements, Wochenziel
 - Daten schützen: privat, für Freunde oder öffentlich
 - Tests bis 01.12. bestanden; Strecke, Schritte: [Ergebnis des Tests]
 Spalte: 🔍 | Kritisch gesehen
-- Meilensteine ohne Termine, kein Vergleich mit einem Plan
+- Meilensteine ohne Termine: kein Plan zum Vergleich
 - Großer Anteil der KI: Ergebnisse verstehen und prüfen
 - Kostenlose Tarife: Ruhezustand, 1 GB für die Datenbank
 Notizen:
