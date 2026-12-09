@@ -616,7 +616,7 @@ Nicht verwendet werden `ACCESS_BACKGROUND_LOCATION` (die Aufzeichnung startet nu
 - Unit-Tests der Größenberechnung und der Wahl der JPEG-Qualität für Fotos, Tests der wartenden Fotos mit Dateien in einem Testordner, ViewModel-Tests für das Hochladen nach dem Speichern und für Ändern, Entfernen und erneutes Hochladen in den Details.
 - Unit-Tests der Aufzeichnung ohne Android (Filter für Genauigkeit und Mindestabstand, Abschnitte bei Pause, Schritte auch nach einem Neustart des Zählers, Live-Distanz), Tests des Zwischenspeichers der Aufzeichnung mit einer Datei in einem Testordner, ViewModel-Tests für Timer, Formular, Details und Karten-Fenster mit Strecke und Schritten, Tests der Formate für Kilometer und Schritte. Dienst, Sensoren, Berechtigungen und Benachrichtigung prüft die Test-Checkliste von Hand.
 - Tests des Zwischenspeichers für Sportarten und ViewModel-Tests, dass Profil, Karte, Statistik, Verlauf und Details ihre Anfragen gleichzeitig stellen.
-- Manuelle Test-Checkliste für alle Screens, gleichzeitig Demo-Ablauf für die Präsentation.
+- Manuelle Test-Checkliste für alle Screens, zugleich Grundlage der Vorführung; den Ablauf der Präsentation legt `docs/projektdoku/praesentation.md` fest.
 
 ## 9. Meilensteine
 

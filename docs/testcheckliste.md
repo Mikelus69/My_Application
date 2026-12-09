@@ -1,6 +1,6 @@
 # Test-Checkliste
 
-Von oben nach unten durchgehen, vor jeder Abgabe und vor der Präsentation. Die Abschnitte 1 bis 10 sind zugleich der Ablauf der Vorführung, ohne die Teile „Nur zum Testen“ in den Abschnitten 8 und 9. Abschnitt 11 gehört nicht dazu. Hat ein Handy keinen Schrittzähler, steht im Timer statt der Schritte „Dieses Handy hat keinen Schrittzähler.“, und die Prüfungen der Schritte entfallen auf diesem Handy.
+Von oben nach unten durchgehen, vor jeder Abgabe und vor der Präsentation. Die Abschnitte 1 bis 10 sind Grundlage der Vorführung, ohne die Teile „Nur zum Testen“ in den Abschnitten 8 und 9; den Ablauf legt `docs/projektdoku/praesentation.md` fest. Abschnitt 11 gehört nicht dazu. Hat ein Handy keinen Schrittzähler, steht im Timer statt der Schritte „Dieses Handy hat keinen Schrittzähler.“, und die Prüfungen der Schritte entfallen auf diesem Handy.
 
 ## Vorbereitung
 

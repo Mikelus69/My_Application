@@ -7,7 +7,7 @@ Sport-App für ein Berufsschulprojekt: Aktivitäten erfassen, auf der Karte sehe
 - `app/` – Android-App (Kotlin, Jetpack Compose)
 - `backend/` – REST-API (Kotlin, Ktor, PostgreSQL)
 - `docs/api.md` – API-Vertrag zwischen App und Backend
-- `docs/testcheckliste.md` – Test von Hand für alle Screens, zugleich Ablauf der Präsentation
+- `docs/testcheckliste.md` – Test von Hand für alle Screens, Grundlage der Vorführung (Ablauf in `docs/projektdoku/praesentation.md`)
 - `docs/logo.webp` – Logo, Vorlage für das App-Icon
 - `render.yaml`, `backend/Dockerfile` – Betrieb des Backends in der Cloud bei Render
 - `docs/superpowers/specs/` – Entwurf, `docs/superpowers/plans/` – Umsetzungspläne

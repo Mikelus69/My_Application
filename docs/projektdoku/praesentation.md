@@ -38,7 +38,7 @@ In der Vorführung erklärt immer einer, der andere bedient. Handy 1 gehört dem
 
 Michael, 2 Minuten, 4 Folien.
 
-- **Titelfolie:** „TouchGrass – Standalone-Applikation für sportliche Tätigkeiten“, Nils Appel und Michael Lafutkin, Staatliche Berufsschule Lauingen, ein Bild der App.
+- **Titelfolie:** „TouchGrass – Standalone-Applikation für sportliche Tätigkeiten“, Nils Appel und Michael Lafutkin, Staatliche Berufsschule Lauingen, das Logo der App.
 - **Inhaltsverzeichnis** (siehe Roter Faden): Michael nennt den Weg durch die 20 Minuten, erst das Anliegen, dann zweimal live, danach Soll-Ist, Technik, KI und Fazit.
 - **Kunde und Name:** Es gibt keinen externen Auftraggeber, das Team stellt die App einer Familie oder einem Freundeskreis vor. Der Name greift die englische Redewendung „touch grass“ auf, die jemanden auffordert, nach draußen zu gehen.
 - **Vier Anliegen** aus der Problemstellung (Doku 2.2), in einfachen Worten:
@@ -166,6 +166,6 @@ powershell -NoProfile -ExecutionPolicy Bypass -File docs\projektdoku\folien\prue
 2. Doku 4.4 ergänzen: die Aufteilung von Doku und Präsentation. Danach Teil 4 anpassen; Michaels Änderung vom 01.12. und die Anteile an Commits und Code stehen schon in 4.4 (Tab. 7).
 3. Kosten für Claude Code und Arbeitsstunden je Person (Platzhalter der Doku) für Teil 7.
 4. Mit der Lehrkraft klären, wie der KI-Einsatz anzugeben ist, und Teil 6 anpassen.
-5. Termin der Präsentation und ob die Fragen zu den 20 Minuten zählen.
+5. Termin der Präsentation und ob die Fragen zu den 20 Minuten zählen, außerdem laut Teams Termin und Form der Abgabe der Präsentation (PPTX oder PDF, mit oder ohne Notizen).
 6. Die Platzhalter in eckigen Klammern in `folien/folien.md` füllen, sobald die Punkte 1 bis 5 geklärt sind, dann neu bauen und prüfen (Abschnitt „Folien“).
 7. Generalprobe mit Stoppuhr und Aufnahme des Videos.
