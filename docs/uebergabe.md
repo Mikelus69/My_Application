@@ -21,7 +21,7 @@ Abzugeben sind die laufende App, eine Projektdokumentation und eine Präsentatio
 
 - **Fertig und auf zwei Handys getestet:** das MVP aus Konten, Aktivitäten, Timer und Karte, Erfolgen, Statistik und Betrieb in der Cloud, dazu die Erweiterungen Freunde und Fotos.
 - **Gebaut, erst kurz auf einem Handy getestet:** Strecke und Schritte (M9), zusammengeführt mit Michaels Änderung vom 01.12.: Screens laden ihre Daten gleichzeitig, die Sportarten einmal pro Start.
-- **Zwischen Freunden und Fotos dazugekommen:** Sportart-Auswahl mit Live-Suche, 25 Sportarten, Health-Check mit laufendem Commit, Tests der Wochengrenzen, App-Farben aus dem Logo, Speichern einer Aktivität in einer Transaktion.
+- **Zwischen Freunden und Fotos dazugekommen:** Sportart-Auswahl mit Live-Suche, 25 Sportarten, Health-Check mit laufendem Commit, Tests der Wochengrenzen, App-Farben aus dem Logo. Michaels Speichern einer Aktivität in einer Transaktion vom 24.11. ist seit dem 08.12. per Pull Request in `master`.
 - **Begonnen:** die Projektdokumentation für die Berufsschule und die Präsentation, deren Konzept und Folien stehen.
 - **Tests:** 161 im Backend und 210 in der App, alle grün.
 
@@ -43,7 +43,7 @@ Abzugeben sind die laufende App, eine Projektdokumentation und eine Präsentatio
 | Farben | 18.11. | eigenes Farbschema aus dem Logo statt Vorlagen-Lila | – |
 | Entwurf Fotos | 18.11. | Entwurf fertig und abgestimmt | `specs/2026-11-18-fotos-design.md` |
 | M8 Fotos | 18.11. bis 30.11. | Ein Foto pro Aktivität aus Galerie oder Kamera, verkleinert auf höchstens 512 Pixel, in der Datenbank, sichtbar in Details, Verlauf und Karte; nach der Gesamtprüfung nachgebessert, ein Foto wartet nach Netz- oder Serverfehlern auf „Foto erneut hochladen“ | `plans/2026-11-18-m8-fotos.md`, `plans/2026-11-25-m8-nachbesserung.md` |
-| Transaktion beim Speichern | 23.11. | Anlegen einer Aktivität als eine Transaktion mit Sperre auf die Person: Scheitert ein Schritt, bleibt nichts gespeichert, und kein Bonus wird doppelt vergeben | – |
+| Transaktion beim Speichern | 23.11. (Commit 24.11., in `master` seit 08.12.) | Anlegen einer Aktivität als eine Transaktion mit Sperre auf die Person: Scheitert ein Schritt, bleibt nichts gespeichert, und kein Bonus wird doppelt vergeben | – |
 | M9 Strecke und Schritte | 01.12. bis 02.12. | Strecke per GPS und Schritte per Schrittzähler je nach Sportart in einem Hintergrunddienst mit Benachrichtigung, Migration V9, Distanz und Schritte in Timer, Formular, Details, Karte und Statistik, die Distanz auch im Verlauf, vier neue Achievements; ohne eigenen Entwurf, die Entscheidungen stehen im Plan; nach der Gesamtprüfung nachgebessert: Karten-Fenster gibt die Karte frei, ein verspäteter Start des Dienstes zeichnet nicht weiter, Tests geschärft | `plans/2026-12-01-m9-strecke-schritte.md`, `plans/2026-12-02-m9-nachbesserung.md` |
 
 Die Pläne liegen unter `docs/superpowers/plans/`, die Entwürfe unter `docs/superpowers/specs/`.

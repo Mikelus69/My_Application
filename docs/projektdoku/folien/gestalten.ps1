@@ -22,7 +22,7 @@ $script:Farben = @{
 # Leiste oben auf jeder Folie nach dem Inhaltsverzeichnis: Fuellung, Schrift und wahlweise Rand je Zustand eines Teils.
 $script:Leiste = @{
     hell   = @{ aktiv = @('Gruen', 'Weiss'); erledigt = @('Hellgruen', 'Gruen'); offen = @('Weiss', 'Umriss', 'Umriss') }
-    dunkel = @{ aktiv = @('Limette', 'Dunkel'); erledigt = @('Nachtgruen', 'Hellgruen'); offen = @('Nachtgrau', 'Nachttext') }
+    dunkel = @{ aktiv = @('Limette', 'Dunkel'); erledigt = @('Nachtgruen', 'Hellgruen'); offen = @('Nachtgrau', 'Nachttext', 'Nachttext') }
 }
 $script:Links = 48
 $script:Breite = 864

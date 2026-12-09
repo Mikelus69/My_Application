@@ -186,7 +186,7 @@ Notizen:
 Michael · 0:50
 Regie: Handys zur Seite legen, Handyfenster schließen, Beamer auf Folie 7.
 
-Das ist die Folie vom Anfang, jetzt mit Meilenstein und Datum. Ein Meilenstein ist ein Zwischenziel mit einem vorführbaren Ergebnis. Alle Musskriterien waren bis zum 2. November umgesetzt, zuletzt der Betrieb in der Cloud. Die Wunschkriterien folgten bis zum 2. Dezember. Der Kreis heißt: umgesetzt, aber die Streckenpunkte lagen bei Tests oft falsch, die Ursache ist offen. Das Kreuz in der letzten Zeile ist gewollt, die Abgrenzung gilt weiter.
+Das ist die Folie vom Anfang, jetzt mit Meilenstein und Datum. Ein Meilenstein ist ein Zwischenziel mit einem vorführbaren Ergebnis. Alle Musskriterien waren bis zum 2. November umgesetzt, zuletzt der Betrieb in der Cloud. Die Wunschkriterien folgten bis zum 2. Dezember. Der Kreis heißt: umgesetzt, aber beim ersten Test wich die Strecke stellenweise deutlich vom Weg ab. Ob die neue Grenze von 10 Metern reicht, ist offen. Das Kreuz in der letzten Zeile ist gewollt, die Abgrenzung gilt weiter.
 
 Nicht live gezeigt haben wir das Registrieren mit Fehlermeldungen, das Hochladen eines Fotos, das Ändern des Passworts, das Abmelden und das Löschen des Kontos. Diese Abläufe prüft unsere Testcheckliste im Anhang C der Dokumentation.
 Quellen: docs/projektdoku/praesentation.md:77-78; docs/projektdoku/dokumentation.md:83-97; docs/projektdoku/dokumentation.md:612; docs/projektdoku/dokumentation.md:321; docs/projektdoku/dokumentation.md:664-666; docs/projektdoku/projekttagebuch.md:14; docs/testcheckliste.md:52-53
@@ -224,7 +224,7 @@ Quellen: docs/projektdoku/praesentation.md:79-81; docs/projektdoku/dokumentation
 
 ## Folie 9 · ablauf · 5 · Nils
 Titel: TouchGrass besteht aus App, Backend und Datenbank
-Kasten: 📱 | Android-App | Kotlin mit Jetpack Compose, auf dem Handy
+Kasten: 📱 | Android-App | Kotlin mit Jetpack Compose
 Pfeil: HTTPS · JSON · JWT
 Kasten: ☁️ | Backend bei Render | Ktor im Docker-Container, Frankfurt
 Pfeil: verschlüsselt (SSL)
@@ -290,8 +290,8 @@ Quellen: docs/projektdoku/praesentation.md:99-101; docs/projektdoku/dokumentatio
 ## Folie 12 · zahlen · 6 · Nils
 Titel: So wurde geprüft: automatisch, von Hand, im Ganzen
 Zahl: 364 | automatisierte Tests, Stand 02.12.
-Zahl: 68 | Prüfpunkte von Hand auf 2 Handys
-Zahl: 15 von 23 | absichtliche Fehler bei M8 erkannt
+Zahl: 68 | Prüfpunkte von Hand, zwei Handys
+Zahl: 15 von 23 | eingebauten Fehlern bei M8 erkannt
 Erklärung: Bis zum 04.11., an acht Tagen mit Commits, entstanden App, Backend und 231 Tests. Aber das Team muss jedes Ergebnis verstehen und prüfen.
 Notizen:
 Nils · 1:15
@@ -324,7 +324,7 @@ Spalte: 🔍 | Kritisch gesehen
 - Kostenlose Tarife: Ruhezustand, 1 GB für die Datenbank
 Notizen:
 Michael · 1:05
-Zum Fazit, mit Blick auf die vier Anliegen vom Anfang. Bewegung lässt sich per Timer, nachträglich und mit Strecke und Schritten festhalten, nur liegen die Streckenpunkte noch oft falsch. Kalorien schätzt das Backend über MET-Werte. Freunde vergleichen sich im Leaderboard, und drei Sichtbarkeitsstufen schützen die Daten. Den Test aller Funktionen mit zwei Handys hat die App am 4. November bestanden, den Test der Fotos am 1. Dezember. Strecke und Schritte: [Ergebnis des Tests].
+Zum Fazit, mit Blick auf die vier Anliegen vom Anfang. Bewegung lässt sich per Timer, nachträglich und mit Strecke und Schritten festhalten, nur wich die Strecke beim ersten Test stellenweise deutlich vom Weg ab. Kalorien schätzt das Backend über MET-Werte. Freunde vergleichen sich im Leaderboard, und drei Sichtbarkeitsstufen schützen die Daten. Den Test aller Funktionen mit zwei Handys hat die App am 4. November bestanden, den Test der Fotos am 1. Dezember. Strecke und Schritte: [Ergebnis des Tests].
 
 Kritisch sehen wir drei Punkte. Erstens hatten die Meilensteine eine Reihenfolge, aber keine Termine. Den Fortschritt konnten wir deshalb nicht mit einem Plan vergleichen. Zweitens ist der Anteil der KI groß. Wir müssen die Ergebnisse verstehen und prüfen, dazu dienten die Entwürfe, die Tests und die Abnahme auf den Handys. Drittens setzen die kostenlosen Tarife Grenzen, etwa den Ruhezustand des Servers und 1 GB Speicher für die Datenbank.
 Quellen: docs/projektdoku/praesentation.md:114-115; docs/projektdoku/dokumentation.md:612; docs/projektdoku/dokumentation.md:616-620; docs/projektdoku/projekttagebuch.md:144-146
@@ -443,7 +443,7 @@ Quellen: docs/projektdoku/dokumentation.md:321-353, :385-391, :616-618; docs/pro
 
 ## Folie R6 · ablauf · Reserve · Nils oder Michael
 Titel: Von Eingaben bis Achievements: eine Transaktion
-Kasten: 📱 | App prüft vorab | Sportart gewählt, Dauer eine ganze Zahl?
+Kasten: 📱 | App prüft vorab | Sportart gewählt, Dauer ganzzahlig?
 Pfeil: POST /api/activities
 Kasten: 🔐 | Token prüfen | Sonst 401: Die App meldet die Person ab
 Pfeil: Token gültig
@@ -464,7 +464,7 @@ Quellen: docs/projektdoku/dokumentation.md:303, :381, :444-504, :523; docs/super
 
 ## Folie R7 · karten · Reserve · Nils oder Michael
 Titel: Vier Alternativen zu PostgreSQL hat das Team verworfen
-Karte: 📱 | Datenbank in der App | SQLite/Room: Karte, Leaderboard und Anmeldung brauchen gemeinsame Daten
+Karte: 📱 | Nur in der App | SQLite/Room: Karte, Leaderboard und Anmeldung brauchen gemeinsame Daten
 Karte: 🔥 | Firebase (Firestore) | Kein SQL, keine Verknüpfung von Tabellen; das eigene Backend fiele weg
 Karte: 🧩 | Supabase | Basiert auf PostgreSQL, ersetzt aber den Teil, den das Team selbst programmieren will
 Karte: 🔧 | TiDB | Zu MySQL statt PostgreSQL kompatibel: Migrationen umschreiben, Tests passten nicht mehr
@@ -504,7 +504,7 @@ Zeile: Aktivitäten und Karte | 5 | ✓ | 400, 403 fremde Aktivität, 404
 Zeile: Foto und Strecke | 4 | ✓ | 400, 403, 404, 413 Foto über 200 KB
 Zeile: Erfolge, Leaderboard, Statistik | 4 | ✓ | 400 bei unbekannter Leaderboard-Auswahl
 Zeile: Freunde | 5 | ✓ | 400, 404, 409 schon Freunde oder angefragt
-Quelle: Eigendarstellung nach dem API-Vertrag (Anhang B der Doku)
+Quelle: Eigendarstellung nach Anhang B der Projektdokumentation
 Notizen:
 Nils oder Michael · Reserve
 Ein Endpunkt ist Methode plus Adresse, etwa POST, also „anlegen“, an /api/activities. Außer dem Health-Check, der Statusabfrage, sowie Registrieren und Login brauchen alle das JWT, das signierte Anmeldetoken.
