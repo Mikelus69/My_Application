@@ -222,3 +222,8 @@ Protokoll der Arbeit am Projekt mit Datum. Die Einträge bis zum 18.11.2026 sind
 ## 09.12.2026 – Datumsfilter in der API-Beschreibung
 
 - **Fehler der Datumsfilter in der API-Beschreibung:** `GET /activities` lehnt ein `from` oder `to`, das kein gültiges Datum im Format JJJJ-MM-TT ist, mit `400 VALIDATION_ERROR` und dem Feld `from` bzw. `to` ab; ein Test im Backend prüft das am Beispiel `from=01.10.2026`. In `docs/api.md` fehlte dieser Fehler, jetzt steht er dort mit der Meldung „Datum bitte im Format JJJJ-MM-TT angeben.“
+
+## 09.12.2026 – Messung der Strecke, Entwurf für einen Hinweis zum Energiesparmodus
+
+- **Messung der Strecke:** Eine Messversion der App schrieb auf dem Galaxy A34 die Punkte der App und reine GPS-Punkte getrennt mit. Beim ersten Gang war der Energiesparmodus an: Android schaltete das GPS wenige Sekunden nach dem Start ab, solange der Bildschirm aus war, und die App bekam nur Punkte aus WLAN und Mobilfunk, im Median 30 m ungenau. Nach dem Filter blieben 2 Punkte. Ohne Energiesparmodus blieb das GPS am Schreibtisch und bei einem Gang draußen an, die Punkte der App waren im Median 3,3 m ungenau, und die Strecke folgte dem Weg. Die Messdaten enthalten echte Orte und bleiben außerhalb des Repos.
+- **Entwurf Hinweis zum Energiesparmodus:** `docs/superpowers/specs/2026-12-09-hinweis-energiesparmodus-design.md` beschreibt als Nachtrag zu M9 einen Hinweis im Timer: Wird eine Strecke aufgezeichnet und schränkt der Energiesparmodus den Standort ein, steht dort „Im Energiesparmodus wird die Strecke ungenau, solange der Bildschirm aus ist.“ Der Hinweis erscheint und verschwindet sofort, wenn der Energiesparmodus umgestellt wird.
