@@ -19,7 +19,9 @@ class MainActivity : ComponentActivity() {
     private var openTimer by mutableStateOf(false)
 
     // Die App gibt es nur auf Deutsch. Ohne das zeigen Bausteine von Material 3 wie der Kalender ihre eingebauten Texte und Datumsformate in der Sprache des Handys.
+    // Die Maßstabsleiste der Karte richtet sich nach Locale.getDefault() und zeigt sonst auf einem Handy mit der Region USA Meilen statt Kilometer.
     override fun attachBaseContext(newBase: Context) {
+        Locale.setDefault(Locale.GERMANY)
         val german = Configuration(newBase.resources.configuration).apply { setLocale(Locale.GERMANY) }
         super.attachBaseContext(newBase.createConfigurationContext(german))
     }
