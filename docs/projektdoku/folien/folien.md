@@ -120,7 +120,7 @@ Diesen Versuch verwerfen wir, damit kein Timer weiterläuft.
 Überleitung: Weiter live: Michael erklärt, wie man sich vergleicht und seine Daten schützt.
 
 Regie: Sprecherwechsel: Michael spricht, Nils bedient Handy 1 und Handy 2.
-Quellen: docs/projektdoku/praesentation.md:35; docs/projektdoku/praesentation.md:54-60; docs/projektdoku/praesentation.md:148; docs/projektdoku/praesentation.md:154-157; docs/projektdoku/praesentation.md:159; docs/projektdoku/dokumentation.md:71; docs/projektdoku/dokumentation.md:228; docs/projektdoku/dokumentation.md:631; backend/src/main/resources/db/migration/V1__sport_types.sql:10; backend/src/main/resources/db/migration/V4__achievements.sql:19; app/src/main/java/de/touchgrass/data/Track.kt:10; docs/testcheckliste.md:28-29; docs/testcheckliste.md:89
+Quellen: docs/projektdoku/praesentation.md:35; docs/projektdoku/praesentation.md:54-60; docs/projektdoku/praesentation.md:148; docs/projektdoku/praesentation.md:154-157; docs/projektdoku/praesentation.md:159; docs/projektdoku/dokumentation.md:71; docs/projektdoku/dokumentation.md:228; docs/projektdoku/dokumentation.md:632; backend/src/main/resources/db/migration/V1__sport_types.sql:10; backend/src/main/resources/db/migration/V4__achievements.sql:19; app/src/main/java/de/touchgrass/data/Track.kt:10; docs/testcheckliste.md:28-29; docs/testcheckliste.md:89
 
 ## Folie 6 · vorfuehrung · 3 · Michael
 Titel: Jede Person entscheidet, wer ihre Aktivitäten sieht
@@ -181,7 +181,7 @@ Zeile: Betrieb des Backends in der Cloud | Muss | M6 | 27.10.–02.11. | ✓
 Zeile: Freunde und Fotos | Wunsch | M7, M8 | 02.–03.11., 18.–30.11. | ✓
 Zeile: Strecke und Schritte | Wunsch | M9 | 01.–02.12. | ○
 Zeile: Höhenmeter, Navigation, Offline-Betrieb | Abgrenzung | – | – | ✗
-Quelle: Eigendarstellung nach Tab. 1 und Abb. 3 der Projektdoku
+Quelle: Eigendarstellung nach Tab. 1/Abb. 3 der Projektdokumentation
 Notizen:
 Michael · 0:50
 Regie: Handys zur Seite legen, Handyfenster schließen, Beamer auf Folie 7.
@@ -189,7 +189,7 @@ Regie: Handys zur Seite legen, Handyfenster schließen, Beamer auf Folie 7.
 Das ist die Folie vom Anfang, jetzt mit Meilenstein und Datum. Ein Meilenstein ist ein Zwischenziel mit einem vorführbaren Ergebnis. Alle Musskriterien waren bis zum 2. November umgesetzt, zuletzt der Betrieb in der Cloud. Die Wunschkriterien folgten bis zum 2. Dezember. Der Kreis heißt: umgesetzt, aber die Streckenpunkte lagen bei Tests oft falsch, die Ursache ist offen. Das Kreuz in der letzten Zeile ist gewollt, die Abgrenzung gilt weiter.
 
 Nicht live gezeigt haben wir das Registrieren mit Fehlermeldungen, das Hochladen eines Fotos, das Ändern des Passworts, das Abmelden und das Löschen des Kontos. Diese Abläufe prüft unsere Testcheckliste im Anhang C der Dokumentation.
-Quellen: docs/projektdoku/praesentation.md:77-78; docs/projektdoku/dokumentation.md:83-97; docs/projektdoku/dokumentation.md:321; docs/projektdoku/dokumentation.md:663-665; docs/projektdoku/projekttagebuch.md:14; docs/testcheckliste.md:52-53
+Quellen: docs/projektdoku/praesentation.md:77-78; docs/projektdoku/dokumentation.md:83-97; docs/projektdoku/dokumentation.md:612; docs/projektdoku/dokumentation.md:321; docs/projektdoku/dokumentation.md:664-666; docs/projektdoku/projekttagebuch.md:14; docs/testcheckliste.md:52-53
 
 ## Folie 8 · zeitstrahl · 4 · Michael
 Titel: Zehn Meilensteine, jeder mit vorführbarem Ergebnis
@@ -198,7 +198,7 @@ Punkt: M2 Aktivitäten | 21.10.
 Punkt: M3 Timer und Karte | 21.10.
 Punkt: M4 Erfolge | 26.10.
 Punkt: M5 Statistik | 27.10.
-Punkt: M6 Cloud | 27.10.–2.11.
+Punkt: M6 Cloud | 27.10.–02.11.
 Punkt: M7 Freunde | 02.–03.11.
 Punkt: Abnahmetest | 04.11.
 Punkt: M8 Fotos | 18.–30.11.
@@ -209,7 +209,7 @@ Kennzahl: 67 | davon mit Test zuerst
 Zusatz: Phasen nach DIN 69901: Initialisierung, Definition, Planung, Steuerung, Abschluss
 Notizen:
 Michael · 1:10
-Wie sind wir vorgegangen? Der Leitfaden der Schule nennt die Phasen nach DIN 69901, der Norm zum Projektmanagement. Darin entstand TouchGrass vom 20. Oktober bis 2. Dezember in zehn Meilensteinen. Am 4. November folgte der Abnahmetest, ein Test aller Funktionen mit zwei Handys.
+Wie sind wir vorgegangen? Der Leitfaden der Schule nennt die Phasen nach DIN 69901, der Norm zum Projektmanagement. Darin entstand TouchGrass vom 20. Oktober bis 2. Dezember in zehn Meilensteinen. Nach M7 folgte am 4. November der Abnahmetest, ein Test aller damaligen Funktionen mit zwei Handys.
 
 Vor dem Code stand ein Entwurf. Für jeden Meilenstein gab es einen Umsetzungsplan, dazu zwei zur Nachbesserung, zusammen 12 Pläne mit 84 Aufgaben. Für 67 davon sehen die Pläne vor, erst einen Test zu schreiben, der fehlschlägt, und danach den Code. Eine Aufgabe endete in der Regel mit einem Commit, also einem beschriebenen Änderungsschritt in der Versionsverwaltung Git.
 
@@ -230,7 +230,7 @@ Kasten: ☁️ | Backend bei Render | Ktor im Docker-Container, Frankfurt
 Pfeil: verschlüsselt (SSL)
 Kasten: 🗄️ | Datenbank bei Neon | PostgreSQL, Frankfurt
 Hinweis: 🗺️ | Kartenbilder lädt die App direkt von OpenFreeMap
-Hinweis: 📏 | 26 Endpunkte · 8 Tabellen · 7.434 Zeilen Kotlin ohne Tests
+Hinweis: 📏 | 26 Endpunkte · 8 Tabellen · ~7.400 Zeilen Kotlin ohne Tests
 Hinweis: 🏅 | 25 Sportarten, neue per Migration ohne App-Update
 Notizen:
 Nils · 1:25
@@ -251,7 +251,7 @@ Punkt: 🔔 | Aufzeichnen im Hintergrund | Die Benachrichtigung von eben: Ohne D
 Punkt: ⚖️ | Abgewogen: eigenes Backend | Datenbank im Handy: keine gemeinsamen Daten; Firebase: kein SQL; Supabase: kein eigenes Backend
 Notizen:
 Nils · 1:35
-Hinter der Vorführung stecken drei Entscheidungen.
+Hinter der Vorführung stecken drei Entscheidungen, dazu eine Abwägung.
 
 Erstens: Die rund 480 Kilokalorien von eben hat das Backend gerechnet, nicht die App. Kalorien, Punkte, Achievements und Leaderboard rechnet nur das Backend, so sehen alle Geräte dieselben Werte. Kalorien und Punkte speichert es beim Anlegen. Ein später geändertes Gewicht ändert sie nicht.
 
@@ -262,7 +262,7 @@ Drittens: Die Benachrichtigung von eben gehört zu einem Hintergrunddienst. Ohne
 Warum überhaupt ein eigenes Backend? Eine Datenbank nur in der App hätte keine gemeinsamen Daten für Karte und Leaderboard. Der fertige Dienst Firebase hat kein SQL, die Abfragesprache für Datenbanken, und keine Verknüpfung von Tabellen; Punkte und Leaderboard liefen dann in der App oder in kleinen Programmen bei Firebase, ganz ohne eigenes Backend. Supabase, ebenfalls ein fertiger Dienst, hätte mit Schnittstelle und Anmeldung genau den Teil ersetzt, den wir selbst programmieren wollten.
 
 Überleitung: Ich mache weiter mit dem Einsatz von KI und unserer Prüfung.
-Quellen: docs/projektdoku/praesentation.md:88-92; docs/uebergabe.md:82-83; docs/projektdoku/dokumentation.md:405; docs/projektdoku/dokumentation.md:507-514; docs/projektdoku/dokumentation.md:524
+Quellen: docs/projektdoku/praesentation.md:88-92; docs/uebergabe.md:82-83; docs/projektdoku/dokumentation.md:405; docs/projektdoku/dokumentation.md:508-515; docs/projektdoku/dokumentation.md:525
 
 ## Folie 11 · zwei-spalten · 6 · Nils
 Titel: Großer Anteil der KI, Entscheidungen beim Team
@@ -285,13 +285,13 @@ Wir haben mit Claude Code gearbeitet, dem KI-Assistenten der Firma Anthropic: ic
 Nach unseren Vorgaben schrieb er Entwürfe, Umsetzungspläne, Code und Tests und führte die Tests aus. Er suchte Fehlerursachen, recherchierte Bibliotheken, also fertige Programmbausteine, und Tarifgrenzen und verfasste Texte: die Anleitung README, den API-Vertrag für die Schnittstelle, die Testcheckliste, Doku-Entwürfe, auch Konzept und Folien dieser Präsentation. 138 meiner 144 Commits bis zum 2. Dezember tragen den Vermerk „Co-Authored-By: Claude“, also „mitverfasst von Claude“.
 
 Entschieden haben wir. Claude Code legte Varianten mit Vor- und Nachteilen vor, wir wählten aus, etwa das Farbschema, Anzahl und Größe der Fotos und die Grenze für ungenaue Streckenpunkte: 10 statt 25 Meter nach dem ersten Test draußen. Wir haben Render und Neon eingerichtet, auf zwei Handys mit zwei Konten getestet, Fehler zurückgemeldet und selbst gepusht, also in unsere Code-Ablage bei GitHub hochgeladen.
-Quellen: docs/projektdoku/praesentation.md:99-101; docs/projektdoku/dokumentation.md:385; docs/projektdoku/dokumentation.md:389; docs/projektdoku/dokumentation.md:391; docs/projektdoku/dokumentation.md:597-601
+Quellen: docs/projektdoku/praesentation.md:99-101; docs/projektdoku/dokumentation.md:385; docs/projektdoku/dokumentation.md:389; docs/projektdoku/dokumentation.md:391; docs/projektdoku/dokumentation.md:598-602
 
 ## Folie 12 · zahlen · 6 · Nils
 Titel: So wurde geprüft: automatisch, von Hand, im Ganzen
-Zahl: 364 | automatisierte Tests in Backend und App
-Zahl: 68 | Prüfpunkte von Hand auf zwei Handys
-Zahl: 15 von 23 | absichtlich eingebaute Fehler erkannt
+Zahl: 364 | automatisierte Tests, Stand 02.12.
+Zahl: 68 | Prüfpunkte von Hand auf 2 Handys
+Zahl: 15 von 23 | absichtliche Fehler bei M8 erkannt
 Erklärung: Bis zum 04.11., an acht Tagen mit Commits, entstanden App, Backend und 231 Tests. Aber das Team muss jedes Ergebnis verstehen und prüfen.
 Notizen:
 Nils · 1:15
@@ -308,7 +308,7 @@ Angabe des KI-Einsatzes: [Ergebnis der Klärung mit der Lehrkraft]
 Überleitung: Zum Fazit übergebe ich an Michael.
 
 Regie: Sprecherwechsel: Michael spricht.
-Quellen: docs/projektdoku/praesentation.md:102-108; docs/projektdoku/dokumentation.md:545-549; docs/projektdoku/dokumentation.md:603-605; docs/projektdoku/dokumentation.md:617
+Quellen: docs/projektdoku/praesentation.md:102-108; docs/projektdoku/dokumentation.md:546-550; docs/projektdoku/dokumentation.md:604-606; docs/projektdoku/dokumentation.md:618
 
 ## Folie 13 · zwei-spalten · 7 · Michael
 Titel: Fazit: Anliegen weitgehend erfüllt, drei Schwachstellen
@@ -327,14 +327,14 @@ Michael · 1:05
 Zum Fazit, mit Blick auf die vier Anliegen vom Anfang. Bewegung lässt sich per Timer, nachträglich und mit Strecke und Schritten festhalten, nur liegen die Streckenpunkte noch oft falsch. Kalorien schätzt das Backend über MET-Werte. Freunde vergleichen sich im Leaderboard, und drei Sichtbarkeitsstufen schützen die Daten. Den Test aller Funktionen mit zwei Handys hat die App am 4. November bestanden, den Test der Fotos am 1. Dezember. Strecke und Schritte: [Ergebnis des Tests].
 
 Kritisch sehen wir drei Punkte. Erstens hatten die Meilensteine eine Reihenfolge, aber keine Termine. Den Fortschritt konnten wir deshalb nicht mit einem Plan vergleichen. Zweitens ist der Anteil der KI groß. Wir müssen die Ergebnisse verstehen und prüfen, dazu dienten die Entwürfe, die Tests und die Abnahme auf den Handys. Drittens setzen die kostenlosen Tarife Grenzen, etwa den Ruhezustand des Servers und 1 GB Speicher für die Datenbank.
-Quellen: docs/projektdoku/praesentation.md:114-115; docs/projektdoku/dokumentation.md:611; docs/projektdoku/dokumentation.md:615-619; docs/projektdoku/projekttagebuch.md:144-146
+Quellen: docs/projektdoku/praesentation.md:114-115; docs/projektdoku/dokumentation.md:612; docs/projektdoku/dokumentation.md:616-620; docs/projektdoku/projekttagebuch.md:144-146
 
 ## Folie 14 · abschluss · 7 · Michael
 Titel: Mit Grenzen für Familie und Freundeskreis geeignet
 Botschaft: Empfehlung: so verteilen, für mehr Nutzer ausbauen
 Zeile: Grenzen: kcal geschätzt, keine Plausibilitätsprüfung, Server schläft ein
 Zeile: Kosten: Betrieb 0 €, Claude Code [Kosten und Kostenträger], [Stunden je Person]
-Zeile: Vor mehr Nutzern: bezahlter Tarif, Plausibilitätsprüfung, sperrbare Tokens
+Zeile: Ausbau: bezahlter Tarif, Plausibilitäts- und Bildprüfung, sperrbare Tokens
 Notizen:
 Michael · 1:25
 Was sollten Sie als Familie oder Freundeskreis wissen? Die Kalorien sind geschätzt. Eingaben prüft niemand auf Plausibilität, also darauf, ob sie realistisch sind, auch die eben nachgetragenen 45 Minuten nicht. Nach 15 Minuten ohne Anfrage schläft der Server ein, der erste Aufruf dauert dann etwa eine Minute. Eine Anmeldung gilt 30 Tage und lässt sich nicht vorzeitig sperren. Die Strecke ist nur so genau wie der Standort des Handys. Bei „Öffentlich“ sehen alle angemeldeten Personen die Strecke mit Start und Ziel. Wer an der Wohnung startet, wählt deshalb „Privat“ oder „Freunde“.
@@ -346,7 +346,7 @@ Unsere Empfehlung: Für eine Familie oder einen Freundeskreis kann die App so ve
 Überleitung: Vielen Dank für Ihre Aufmerksamkeit, jetzt freuen wir uns beide auf Ihre Fragen.
 
 Regie: Für die Fragen stehen die Reservefolien bereit.
-Quellen: docs/projektdoku/praesentation.md:116-119; docs/projektdoku/dokumentation.md:107; docs/projektdoku/dokumentation.md:213; docs/projektdoku/dokumentation.md:234; docs/projektdoku/dokumentation.md:252; docs/projektdoku/dokumentation.md:365-373; docs/projektdoku/dokumentation.md:623
+Quellen: docs/projektdoku/praesentation.md:116-119; docs/projektdoku/dokumentation.md:107; docs/projektdoku/dokumentation.md:213; docs/projektdoku/dokumentation.md:234; docs/projektdoku/dokumentation.md:252; docs/projektdoku/dokumentation.md:365-373; docs/projektdoku/dokumentation.md:624
 
 ## Folie R1 · tabelle · Reserve · Nils oder Michael
 Titel: Acht verknüpfte Tabellen aus neun Migrationen
@@ -416,14 +416,14 @@ Nils oder Michael · Reserve
 Neue Aktivitäten sind privat, Ort, Gewicht und Fotos freiwillig. Wer eine Aktivität sieht, regelt eine einzige Bedingung im Backend, die Karte, Details, Fotos und Strecken gemeinsam nutzen.
 
 Das Gewicht sieht nur die Person selbst. Im Leaderboard zählen auch private Aktivitäten, andere sehen nur Benutzername und Summe. Bei „🌎 Öffentlich“ sieht jede angemeldete Person die ganze Strecke mit Start und Ziel. Fotos verlieren beim Verkleinern den Aufnahmeort. „Konto löschen“ entfernt die Daten des Kontos. Server und Datenbank stehen in Frankfurt.
-Quellen: docs/projektdoku/dokumentation.md:234-250, :524
+Quellen: docs/projektdoku/dokumentation.md:234-250, :525
 
 ## Folie R5 · zeitstrahl · Reserve · Nils oder Michael
 Titel: Zehn Meilensteine vom 20.10. bis 02.12.2026
 Punkt: Entwurf, M0 bis M3 | 20.–21.10.
 Punkt: M4 Erfolge | 26.10.
 Punkt: M5 Statistik | 27.10.
-Punkt: M6 Ab in die Cloud | 27.10.–2.11.
+Punkt: M6 Ab in die Cloud | 27.10.–02.11.
 Punkt: M7 Freunde | 02.–03.11.
 Punkt: Abnahmetest | 04.11.
 Punkt: Beginn der Doku | 18.11.
@@ -439,17 +439,17 @@ Nils oder Michael · Reserve
 Ein Meilenstein ist ein Zwischenziel mit vorführbarem Ergebnis, ein Commit eine gespeicherte Änderung am Projekt. Am 20.10. entstanden Hauptentwurf, M0 Grundgerüst und M1 Konten, am 21.10. M2 Aktivitäten und M3 Timer und Karte.
 
 M6 kam am 27.10. als neuer Meilenstein dazu. Freunde, Fotos und Strecke plante der Hauptentwurf als Stretch Goals, also Erweiterungen nach dem Mindestumfang. Vom 02. bis 18.11. entstanden App-Icon, Sportart-Suche, Farben aus dem Logo und der Entwurf für Fotos. Einen Zeitplan mit Terminen gab es nicht, laut Doku eine Schwachstelle. Mehr zeigt Abb. 3 der Doku.
-Quellen: docs/projektdoku/dokumentation.md:321-353, :385-391, :615-617; docs/projektdoku/projekttagebuch.md; git rev-list --count --no-merges --all --until=2026-12-02T23:59:59+01:00 ergibt 148, gezählt am 08.12.2026
+Quellen: docs/projektdoku/dokumentation.md:321-353, :385-391, :616-618; docs/projektdoku/projekttagebuch.md; git rev-list --count --no-merges --all --until=2026-12-02T23:59:59+01:00 ergibt 148, gezählt am 08.12.2026
 
 ## Folie R6 · ablauf · Reserve · Nils oder Michael
-Titel: Beim Speichern prüft und rechnet das Backend
+Titel: Von Eingaben bis Achievements: eine Transaktion
 Kasten: 📱 | App prüft vorab | Sportart gewählt, Dauer eine ganze Zahl?
 Pfeil: POST /api/activities
 Kasten: 🔐 | Token prüfen | Sonst 401: Die App meldet die Person ab
 Pfeil: Token gültig
 Kasten: ✅ | Eingaben prüfen | Sonst 400 mit dem Feldnamen an die App
 Pfeil: Eingaben gültig
-Kasten: 🧮 | Rechnen, speichern | kcal, Bonus, Punkte, Distanz; eine Transaktion
+Kasten: 🧮 | Rechnen, speichern | kcal, Bonus, Punkte, Distanz
 Pfeil: gespeichert
 Kasten: 🏆 | Achievements | Regeln prüfen, neue eintragen, Antwort 201
 Hinweis: 📍 | Vom Timer gehen Strecke und Schritte mit
@@ -459,8 +459,8 @@ Notizen:
 Nils oder Michael · Reserve
 Abb. 5 zeigt den Weg von „Speichern“ bis zum Dialog. Die App prüft nur Sportart und ganze Minuten und schickt die Aktivität per POST, also zum Anlegen, ans Backend.
 
-Die Antwort trägt einen Statuscode: 401 heißt „nicht angemeldet“, 400 „Eingabe ungültig“, 201 „angelegt“. Aktivität und Strecke speichert das Backend in einer Transaktion, also ganz oder gar nicht. Michaels Änderung vom 24.11., die das ganze Anlegen darin bündelt, ist noch nicht übernommen. Ein Foto lädt die App danach hoch; scheitert das an Netz oder Server, wartet es auf „Foto erneut hochladen“.
-Quellen: docs/projektdoku/dokumentation.md:303, :381, :444-503, :522; docs/api.md:24, :34, :164-215
+Die Antwort trägt einen Statuscode: 401 heißt „nicht angemeldet“, 400 „Eingabe ungültig“, 201 „angelegt“. Vom Sperren der Person bis zu den neuen Achievements läuft im Backend alles in einer Transaktion, also ganz oder gar nicht. Ein gleichzeitiges zweites Anlegen wartet, damit kein Bonus doppelt vergeben wird. Das hat Michael gebaut, seit dem 08.12. ist es im Hauptzweig. Ein Foto lädt die App danach hoch; scheitert das an Netz oder Server, wartet es auf „Foto erneut hochladen“.
+Quellen: docs/projektdoku/dokumentation.md:303, :381, :444-504, :523; docs/superpowers/specs/2026-10-20-touchgrass-design.md:299-301; backend/src/main/kotlin/de/touchgrass/activities/ActivityService.kt:31-78; docs/api.md:24, :34, :164-215
 
 ## Folie R7 · karten · Reserve · Nils oder Michael
 Titel: Vier Alternativen zu PostgreSQL hat das Team verworfen
@@ -474,7 +474,7 @@ Nils oder Michael · Reserve
 Die Daten hängen eng zusammen: Aktivitäten gehören zu Person und Sportart, und Wochenziel, Leaderboard und Statistik sind Summen über Wochen und Monate. Dafür ist eine relationale Datenbank ausgelegt, eine mit verknüpften Tabellen und der Abfragesprache SQL.
 
 Würde die App eine Datenbank im Internet direkt ansprechen, stünde deren Passwort in der App. Bei Firebase liefen Punkte und Leaderboard in der App oder in Zusatzprogrammen beim Anbieter. Supabase bringt Schnittstelle und Anmeldung fertig mit. TiDB passt zur Datenbank MySQL, nicht zu PostgreSQL. Eingebettet heißt: Beim Entwickeln startet das Backend PostgreSQL selbst.
-Quellen: docs/projektdoku/dokumentation.md:442, :505-514; README.md:96-105
+Quellen: docs/projektdoku/dokumentation.md:442, :506-515; README.md:96-105
 
 ## Folie R8 · tabelle · Reserve · Nils oder Michael
 Titel: 364 automatisierte Tests, dazu 68 Prüfpunkte von Hand
@@ -492,7 +492,7 @@ Nils oder Michael · Reserve
 Stand 02.12.2026 hat das Backend 159 automatisierte Tests und die App 205, die letzten Läufe endeten ohne Fehlschlag. API-Tests schicken Anfragen an die Endpunkte, dafür startet je Testlauf ein eingebettetes PostgreSQL. ViewModels halten den Zustand einer Bildschirmseite, die Datenschicht holt und speichert die Daten. Fake-API und der Testserver MockWebServer liefern vorbereitete Antworten.
 
 Die Oberfläche testet das Team nur von Hand nach der Testcheckliste mit zwei Handys: am 04.11. alle Funktionen, am 01.12. die Fotos, [Datum] Strecke und Schritte: [Ergebnis des Tests].
-Quellen: docs/projektdoku/dokumentation.md:405-407, :534-551; docs/projektdoku/praesentation.md (offene Punkte zum Test von Strecke und Schritten)
+Quellen: docs/projektdoku/dokumentation.md:405-407, :535-552; docs/projektdoku/praesentation.md (offene Punkte zum Test von Strecke und Schritten)
 
 ## Folie R9 · tabelle · Reserve · Nils oder Michael
 Titel: 26 Endpunkte, 401 nur bei Token- oder Login-Fehler
@@ -510,4 +510,4 @@ Nils oder Michael · Reserve
 Ein Endpunkt ist Methode plus Adresse, etwa POST, also „anlegen“, an /api/activities. Außer dem Health-Check, der Statusabfrage, sowie Registrieren und Login brauchen alle das JWT, das signierte Anmeldetoken.
 
 Jede Antwort trägt einen Statuscode: 400 heißt „Eingabe ungültig“, 403 „verboten“, 404 „nicht gefunden“. Bei 401 meldet die App die Person ab. Deshalb gibt es 401 nur bei fehlendem oder ungültigem Token und beim falschen Login, ein falsches altes Passwort ergibt 400. Was man nicht sehen darf, ergibt beim Abrufen 404. Jeder Fehler nennt Kennung, Meldung und bei Eingabefehlern das Feld.
-Quellen: docs/api.md; docs/projektdoku/dokumentation.md:297-303, :522, :659-661
+Quellen: docs/api.md; docs/projektdoku/dokumentation.md:297-303, :523, :660-662

@@ -5,6 +5,7 @@ $script:Farben = @{
     Dunkel      = '131F00'
     Text        = '1A1C15'
     Grau        = '45483D'
+    Umriss      = '75786C'
     Gruen       = '4F6628'
     Limette     = 'ADF224'
     Petrol      = '396661'
@@ -18,9 +19,9 @@ $script:Farben = @{
     Nachtgrau   = '263314'
     Nachttext   = '9AA68A'
 }
-# Leiste oben auf jeder Folie nach dem Inhaltsverzeichnis: Fuellung und Schrift je Zustand eines Teils.
+# Leiste oben auf jeder Folie nach dem Inhaltsverzeichnis: Fuellung, Schrift und wahlweise Rand je Zustand eines Teils.
 $script:Leiste = @{
-    hell   = @{ aktiv = @('Gruen', 'Weiss'); erledigt = @('Hellgruen', 'Gruen'); offen = @('Karte', 'Grau') }
+    hell   = @{ aktiv = @('Gruen', 'Weiss'); erledigt = @('Hellgruen', 'Gruen'); offen = @('Weiss', 'Umriss', 'Umriss') }
     dunkel = @{ aktiv = @('Limette', 'Dunkel'); erledigt = @('Nachtgruen', 'Hellgruen'); offen = @('Nachtgrau', 'Nachttext') }
 }
 $script:Links = 48
@@ -143,6 +144,11 @@ function Add-Navigation($Folie, [string]$Teil, [switch]$Dunkel) {
         $zustand = if ($i -lt $aktiv) { 'erledigt' } elseif ($i -eq $aktiv) { 'aktiv' } else { 'offen' }
         $form = Add-Flaeche $Folie ($script:Links + $i * ($b + $abstand)) 24 $b 20 $stil[$zustand][0]
         $form.Name = if ($zustand -eq 'aktiv') { 'Navigation aktiv' } else { 'Navigation' }
+        if ($stil[$zustand].Count -gt 2) {
+            $form.Line.Visible = -1
+            $form.Line.ForeColor.RGB = Get-Rgb $stil[$zustand][2]
+            $form.Line.Weight = 0.75
+        }
         Set-Textrahmen $form 'mitte'
         $form.TextFrame.WordWrap = 0
         Set-Text $form.TextFrame (Get-Marke $script:Kapitel[$i]) 12 $stil[$zustand][1] $true 'mitte'

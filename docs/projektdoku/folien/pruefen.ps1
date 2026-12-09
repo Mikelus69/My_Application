@@ -22,7 +22,7 @@ $script:Regeln = @{
     'zahlen'       = 'Zahl=1-3=10|40; Formel=0-1=70; Erklaerung=0-1=140'
     'tabelle'      = 'Spalten=1-1=*; Zeile=1-7=*; Quelle=0-1=60'
     'zwei-spalten' = 'Spalte=2-2=E|24; Spaltenpunkt=6-10=75'
-    'zeitstrahl'   = 'Punkt=4-10=18|12; Kennzahl=0-3=6|30; Zusatz=0-1=120'
+    'zeitstrahl'   = 'Punkt=4-10=18|13; Kennzahl=0-3=6|30; Zusatz=0-1=120'
     'ablauf'       = 'Kasten=3-5=E|18|50; Pfeil=2-4=20; Hinweis=0-3=E|60'
     'liste'        = 'Punkt=3-5=E|30|110'
     'vorfuehrung'  = 'Punkt=2-4=E|32|90; Handy=1-2=E|10|20'
