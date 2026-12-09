@@ -1,6 +1,8 @@
 package de.touchgrass
 
+import android.content.Context
 import android.content.Intent
+import android.content.res.Configuration
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -11,9 +13,16 @@ import androidx.compose.runtime.setValue
 import de.touchgrass.recording.EXTRA_OPEN_TIMER
 import de.touchgrass.ui.TouchGrassRoot
 import de.touchgrass.ui.theme.TouchGrassTheme
+import java.util.Locale
 
 class MainActivity : ComponentActivity() {
     private var openTimer by mutableStateOf(false)
+
+    // Die App gibt es nur auf Deutsch. Ohne das zeigen Bausteine von Material 3 wie der Kalender ihre eingebauten Texte und Datumsformate in der Sprache des Handys.
+    override fun attachBaseContext(newBase: Context) {
+        val german = Configuration(newBase.resources.configuration).apply { setLocale(Locale.GERMANY) }
+        super.attachBaseContext(newBase.createConfigurationContext(german))
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
