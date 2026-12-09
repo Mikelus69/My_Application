@@ -221,7 +221,7 @@ Eigener Verlauf, neueste zuerst. Alle Parameter optional:
 - `sport=RUNNING`
 - `from=2026-10-01`, `to=2026-10-31` (beide einschließlich)
 
-`200`: Liste von `Activity`.
+`200`: Liste von `Activity`. Fehler: `400 VALIDATION_ERROR` mit `field` `from` oder `to`, wenn der Wert kein gültiges Datum im Format `JJJJ-MM-TT` ist: „Datum bitte im Format JJJJ-MM-TT angeben.“
 
 ### GET /activities/{id}
 
