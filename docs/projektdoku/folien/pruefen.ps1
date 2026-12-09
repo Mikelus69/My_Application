@@ -1,4 +1,4 @@
-# Prueft folien.md gegen das Konzept (docs/projektdoku/praesentation.md) und, wenn vorhanden, die gebaute PPTX.
+# Prueft folien.md gegen das Konzept (docs/projektdoku/praesentation.md) und, wenn vorhanden, die gebaute PPTX samt PDF.
 # Jeder Fehler erscheint als "FEHLER: ..."; dann endet das Skript mit Exitcode 1, sonst mit "Alles in Ordnung.".
 param(
     [string]$Inhalt = (Join-Path $PSScriptRoot 'folien.md'),
@@ -84,7 +84,7 @@ function Test-Teil([string]$Wo, [string]$Name, [string]$Wert, [string]$Regel) {
 }
 
 function Test-Tabelle([string]$Wo, $Folie) {
-    $kopf = @(Get-Feld $Folie 'Spalten')
+    $kopf = Get-Feld $Folie 'Spalten'
     if ($kopf.Count -ne 1) { return }
     $spalten = $kopf[0].Werte.Count
     if ($spalten -lt 2 -or $spalten -gt 5) { Add-Fehler "${Wo}: $spalten Spalten, erlaubt 2 bis 5" }
@@ -241,14 +241,14 @@ function Test-Deck($Praes, $Folien) {
         $folie = $Praes.Slides.Item($i)
         $daten = $Folien[$i - 1]
         $wo = "Folie $($daten.Nr)"
-        if ($folie.Shapes.Title.TextFrame.TextRange.Text -ne $daten.Titel) { Add-Fehler "${wo}: Titel in der PPTX weicht von folien.md ab" }
+        if ($folie.Shapes.Title.TextFrame.TextRange.Text -cne $daten.Titel) { Add-Fehler "${wo}: Titel in der PPTX weicht von folien.md ab" }
         $notizen = @($folie.NotesPage.Shapes.Placeholders | Where-Object { $_.PlaceholderFormat.Type -eq 2 } | ForEach-Object { $_.TextFrame.TextRange.Text })
-        if ($notizen.Count -ne 1 -or $notizen[0] -ne ($daten.Notizen -join "`r")) { Add-Fehler "${wo}: Notizen in der PPTX weichen von folien.md ab" }
+        if ($notizen.Count -ne 1 -or $notizen[0] -cne ($daten.Notizen -join "`r")) { Add-Fehler "${wo}: Notizen in der PPTX weichen von folien.md ab" }
         if ($daten.Typ -notin 'titel', 'inhalt') {
             $leiste = @($folie.Shapes | Where-Object { $_.Name -like 'Navigation*' })
             $aktiv = @($leiste | Where-Object { $_.Name -eq 'Navigation aktiv' })
             $marke = @($kapitel | Where-Object { $_.Teil -eq $daten.Teil } | ForEach-Object { $_.Marke })
-            if ($leiste.Count -ne $kapitel.Count -or $aktiv.Count -ne 1 -or $marke.Count -ne 1 -or $aktiv[0].TextFrame.TextRange.Text -ne $marke[0]) { Add-Fehler "${wo}: Die Leiste oben zeigt nicht '$($marke -join '')' als aktuellen Teil" }
+            if ($leiste.Count -ne $kapitel.Count -or $aktiv.Count -ne 1 -or $marke.Count -ne 1 -or $aktiv[0].TextFrame.TextRange.Text -cne $marke[0]) { Add-Fehler "${wo}: Die Leiste oben zeigt nicht '$($marke -join '')' als aktuellen Teil" }
         }
         foreach ($form in $folie.Shapes) { Test-Form $wo $form }
     }
@@ -267,6 +267,9 @@ if (Test-Path $Deck) {
     $quellen = @($Inhalt) + @('lesen.ps1', 'gestalten.ps1', 'bauen.ps1' | ForEach-Object { Join-Path $PSScriptRoot $_ } | Where-Object { Test-Path $_ })
     $neuer = @(Get-Item $quellen | Where-Object { $_.LastWriteTime -gt $stand } | ForEach-Object { $_.Name })
     if ($neuer.Count -gt 0) { "Hinweis: $($neuer -join ', ') ist neuer als die PPTX, bauen.ps1 erneut ausfuehren." }
+    $pdf = [System.IO.Path]::ChangeExtension($Deck, '.pdf')
+    if (-not (Test-Path $pdf)) { Add-Fehler "$pdf fehlt, bauen.ps1 erneut ausfuehren" }
+    elseif ((Get-Item $pdf).LastWriteTime -lt $stand.AddMinutes(-5)) { "Hinweis: Die PDF ist mehr als fuenf Minuten aelter als die PPTX, bauen.ps1 erneut ausfuehren." }
     $lief = [bool](Get-Process POWERPNT -ErrorAction SilentlyContinue)
     $app = New-Object -ComObject PowerPoint.Application
     $praes = $app.Presentations.Open($Deck, -1, 0, 0)
@@ -281,7 +284,7 @@ elseif ($MitDeck) { Add-Fehler "$Deck fehlt, zuerst bauen.ps1 ausfuehren" }
 else { "Hinweis: $Deck fehlt, die PPTX wurde nicht geprueft." }
 
 if ($script:Fehler.Count -gt 0) {
-    foreach ($fehler in $script:Fehler) { "FEHLER: $fehler" }
+    foreach ($meldung in $script:Fehler) { "FEHLER: $meldung" }
     exit 1
 }
 'Alles in Ordnung.'

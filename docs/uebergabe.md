@@ -134,7 +134,7 @@ Die Pläne liegen unter `docs/superpowers/plans/`, die Entwürfe unter `docs/sup
 | `docs/projektdoku/projekttagebuch.md` | Projekttagebuch für die Berufsschul-Doku, ein Eintrag pro Arbeitstag |
 | `docs/projektdoku/praesentation.md` | Konzept der Präsentation: Ablauf, Vorführung, Vorbereitung und Plan B |
 | `docs/projektdoku/praesentation.pptx`, `docs/projektdoku/praesentation.pdf` | Folien der Präsentation mit Sprechernotizen, gebaut aus `docs/projektdoku/folien/` |
-| `docs/projektdoku/folien/` | `folien.md` mit Inhalt und Notizen jeder Folie, `bauen.ps1` und `pruefen.ps1` |
+| `docs/projektdoku/folien/` | `folien.md` mit Inhalt und Notizen jeder Folie, dazu die Skripte `lesen.ps1`, `pruefen.ps1`, `gestalten.ps1` und `bauen.ps1` |
 | `README.md` | Starten, Cloud, App auf andere Handys bringen, Datenschutz, Berechtigungen, Bewusste Grenzen |
 | `backend/src/main/kotlin/de/touchgrass/` | Backend: `Application.kt`, `routes/`, je Bereich ein Paket, Rechenregeln in `logic/` |
 | `backend/src/main/resources/db/migration/` | Flyway-Migrationen V1 bis V9 |
@@ -152,5 +152,5 @@ Die Pläne liegen unter `docs/superpowers/plans/`, die Entwürfe unter `docs/sup
 - **Fehler bei Fotos suchen:** Warum ein Foto nicht lesbar war oder das Leeren des Bildzwischenspeichers scheiterte, schreibt die App mit dem Tag `TouchGrass` ins Log von Android, in Android Studio im Fenster Logcat.
 - **Fehler bei der Aufzeichnung suchen:** Kann Android den Hintergrunddienst nicht starten oder die App `track.json` nicht schreiben, steht das ebenfalls mit dem Tag `TouchGrass` im Log. Die laufende Aufzeichnung liegt im Device Explorer von Android Studio unter `/data/data/de.touchgrass/no_backup/track.json`.
 - **Auf Nils’ Rechner:** Gradle läuft dort nur im Terminal-Panel der Claude-App, der Emulator ist unzuverlässig, getestet wird auf einem Samsung Galaxy A34.
-- **Folien der Präsentation:** nach einer Änderung an `docs/projektdoku/folien/folien.md` im Wurzelordner `powershell -NoProfile -ExecutionPolicy Bypass -File docs\projektdoku\folien\bauen.ps1` und danach `pruefen.ps1 -MitDeck` im selben Ordner ausführen, siehe Konzept, Abschnitt „Folien“. `bauen.ps1` braucht das installierte PowerPoint.
+- **Folien der Präsentation:** nach einer Änderung an `docs/projektdoku/folien/folien.md` im Wurzelordner `powershell -NoProfile -ExecutionPolicy Bypass -File docs\projektdoku\folien\bauen.ps1` und danach `powershell -NoProfile -ExecutionPolicy Bypass -File docs\projektdoku\folien\pruefen.ps1 -MitDeck` ausführen, siehe Konzept, Abschnitt „Folien“. Beide Skripte brauchen das installierte PowerPoint, `pruefen.ps1` öffnet die PPTX, sobald sie existiert.
 - **Wissensgraph:** `graphify-out/` ist ein lokaler Wissensgraph des Codes, nicht im Git. Neu erzeugen mit `/graphify --update`.

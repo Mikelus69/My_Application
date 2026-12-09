@@ -131,7 +131,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File docs\projektdoku\folien\baue
 powershell -NoProfile -ExecutionPolicy Bypass -File docs\projektdoku\folien\pruefen.ps1 -MitDeck
 ```
 
-`bauen.ps1` braucht das installierte PowerPoint, die PPTX darf dabei nicht geöffnet sein. `pruefen.ps1` prüft `folien.md` gegen dieses Konzept (Folge der Teile, Sprecher, Minuten, Überleitungen, Länge der Texte) und die PPTX gegen `folien.md` (Titel, Notizen, Leiste, Ränder, Schriftgrößen, Text passt in seinen Rahmen und bricht nicht mitten im Wort um) und listet die Platzhalter in eckigen Klammern auf. Ändert sich der Ablauf oben, zuerst die Tabelle `$script:Teile` in `pruefen.ps1` anpassen.
+`bauen.ps1` und `pruefen.ps1` brauchen das installierte PowerPoint: `bauen.ps1` baut damit PPTX und PDF, die PPTX darf dabei nicht geöffnet sein, und `pruefen.ps1` öffnet die PPTX, sobald sie existiert. `bauen.ps1` baut auf der Standardvorlage von PowerPoint. Ein eigenes Standarddesign mit Logo oder Bild im Folienmaster erschiene auf jeder Folie, deshalb nur mit der leeren Standardvorlage bauen. `pruefen.ps1` prüft `folien.md` gegen dieses Konzept (Folge der Teile, Sprecher, Minuten, Überleitungen, Länge der Texte) und die PPTX gegen `folien.md` (Titel, Notizen, Leiste, Ränder, Schriftgrößen, Text passt in seinen Rahmen und bricht nicht mitten im Wort um), meldet eine fehlende PDF als Fehler und eine deutlich ältere PDF als Hinweis und listet die Platzhalter in eckigen Klammern auf. Ändert sich der Ablauf oben, zuerst die Tabelle `$script:Teile` in `pruefen.ps1` anpassen.
 
 ## Vorbereitung
 

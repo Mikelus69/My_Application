@@ -32,7 +32,7 @@ try {
     $deck.SaveAs($pptx, 24)
     $deck.SaveAs($pdf, 32)
     if ($Vorschau) {
-        $null = New-Item -ItemType Directory -Force $Vorschau
+        $Vorschau = (New-Item -ItemType Directory -Force $Vorschau).FullName
         foreach ($folie in $deck.Slides) {
             $folie.Export((Join-Path $Vorschau ('folie-{0:D2}.png' -f $folie.SlideIndex)), 'PNG', 1600, 900)
         }
