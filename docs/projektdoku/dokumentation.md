@@ -378,7 +378,7 @@ Die Planung des Projekts erarbeiteten Nils Appel und Michael Lafutkin gemeinsam.
 
 Die übrigen Commits bis zum 18.11.2026 stammen von Nils Appel, zwei davon unter dem GitHub-Konto „NilsSahur“. Dazu gehören die Commits mit Hauptentwurf und Umsetzungsplänen. Backend, App und den Betrieb bei Render und Neon setzte Nils Appel mit dem KI-Assistenten Claude Code um (siehe 6.2). Außerdem testete er die App auf den Handys. Recherche, Zeitplanung und Präsentation hatte das Team bis zum 18.11.2026 noch nicht geplant. [Aufteilung von Projektdokumentation und Präsentation]
 
-Ab dem 24.11.2026 schrieb auch Michael Lafutkin Code. Seit dem 01.12.2026 laden die Screens ihre Daten gleichzeitig, und die App holt die Sportarten nur einmal pro Start; die Änderung kam über einen Pull Request in den Hauptzweig. Zwei weitere Änderungen vom 24.11.2026 sind noch nicht übernommen: das Speichern einer Aktivität in einer Transaktion im Backend und der Wechsel der Screens ohne Überblendung. Tab. 7 zeigt die Anteile an Commits und Code bis zum 02.12.2026.
+Ab dem 24.11.2026 schrieb auch Michael Lafutkin Code. Seit dem 01.12.2026 laden die Screens ihre Daten gleichzeitig, und die App holt die Sportarten nur einmal pro Start; die Änderung kam über einen Pull Request in den Hauptzweig. Am 08.12.2026 kamen über drei weitere Pull Requests zwei Änderungen vom 24.11.2026 und eine neue dazu: Das Backend speichert eine Aktivität samt Strecke, Punkten und neuen Achievements in einer Transaktion, die Screens wechseln ohne Überblendung, und die Uhrzeit im Formular stellt man mit Scrollrädern statt am Zifferblatt ein. Seit dem 09.12.2026 zeigen auch die Bausteine von Material 3, etwa der Kalender, ihre eingebauten Texte auf Deutsch, unabhängig von der Sprache des Handys. Tab. 7 zeigt die Anteile an Commits und Code bis zum 02.12.2026.
 
 | | Nils Appel | Michael Lafutkin | Gesamt |
 |---|---|---|---|
@@ -441,7 +441,7 @@ Abb. 4: Architektur von TouchGrass im Betrieb (Eigendarstellung)
 
 Für die Entwicklung auf dem eigenen Rechner ersetzte das Team noch am 20.10.2026 das zunächst vorgesehene Docker durch ein eingebettetes PostgreSQL (Tab. 2). Umgebungsvariablen sind benannte Werte, die ein Programm beim Start von außen erhält. Ist die Umgebungsvariable `DB_URL` gesetzt, verbindet sich derselbe Code mit einer Datenbank auf einem Server, im Betrieb mit Neon.
 
-Abb. 5 zeigt den Programmablauf vom Antippen von „Speichern“ bis zum Dialog für ein neues Achievement. Die App prüft vorab nur, ob eine Sportart gewählt und die Dauer eine ganze Zahl ist. Die übrigen Prüfungen und die Berechnungen übernimmt das Backend.
+Abb. 5 zeigt den Programmablauf vom Antippen von „Speichern“ bis zum Dialog für ein neues Achievement. Die App prüft vorab nur, ob eine Sportart gewählt und die Dauer eine ganze Zahl ist. Die übrigen Prüfungen und die Berechnungen übernimmt das Backend. Im Backend läuft alles vom Sperren der Person bis zu den neuen Achievements in einer Transaktion: Scheitert ein Schritt, bleibt nichts gespeichert, und ein gleichzeitiges zweites Anlegen derselben Person wartet, damit kein Bonus doppelt vergeben wird.
 
 ```mermaid
 sequenceDiagram
@@ -460,22 +460,23 @@ sequenceDiagram
     API->>R: POST /api/activities mit JSON und JWT
     R->>R: JWT prüfen
     R->>AS: create(userId, request)
-    AS->>DB: Person und Sportart lesen
+    AS->>DB: Transaktion beginnen, Person sperren und lesen, Sportart lesen
     AS->>AS: Eingaben prüfen
     alt Eingabe ungültig
-        AS-->>R: Prüffehler mit Feldname
+        AS-->>R: Prüffehler mit Feldname, nichts gespeichert
         R-->>API: 400 VALIDATION_ERROR mit field
         API-->>VM: ApiException mit Feldname
         VM-->>S: Meldung am Eingabefeld
     else Eingabe gültig
         AS->>DB: Aktivitäten der Woche und bisherige Sportarten lesen
         AS->>AS: kcal, Wochenziel-Bonus, Punkte und Distanz berechnen
-        AS->>DB: Aktivität mit kcal und Punkten, dazu die Strecke, in einer Transaktion speichern
+        AS->>DB: Aktivität mit kcal, Punkten und Strecke speichern
         AS->>ACH: unlockNew(userId)
         ACH->>DB: Aktivitäten und Achievements lesen
         ACH->>ACH: Regeln prüfen
         ACH->>DB: neue Achievements eintragen
         ACH-->>AS: neu freigeschaltete Achievements
+        AS->>DB: Transaktion abschließen
         AS-->>R: Aktivität, Punkte, Achievements
         R-->>API: 201 mit activity, pointsBreakdown, newAchievements
         API-->>VM: Antwortobjekt
