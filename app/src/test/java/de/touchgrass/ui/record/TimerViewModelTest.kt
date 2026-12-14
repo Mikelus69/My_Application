@@ -181,6 +181,24 @@ class TimerViewModelTest {
     }
 
     @Test
+    fun `Energiesparmodus erscheint als Hinweis und verschwindet, wenn das Neuprüfen ihn nicht mehr findet`() {
+        recorder.granted = recorder.granted.copy(batterySaver = true)
+        val viewModel = TimerViewModel(recordingApi, FakeTimerStore(), tracks, recorder, clock)
+
+        viewModel.onSportChange("RUNNING")
+        viewModel.start()
+        assertEquals(listOf(BATTERY_SAVER), viewModel.state.value.hints)
+
+        recorder.granted = recorder.granted.copy(batterySaver = false)
+        viewModel.refreshAccess()
+        assertEquals(emptyList<String>(), viewModel.state.value.hints)
+
+        recorder.granted = recorder.granted.copy(batterySaver = true)
+        viewModel.refreshAccess()
+        assertEquals(listOf(BATTERY_SAVER), viewModel.state.value.hints)
+    }
+
+    @Test
     fun `Pause beendet den Dienst und vergisst den Zählerstand, Weiter hebt die Pause auf und startet ihn neu`() {
         val store = FakeTimerStore()
         val pausedWhenSaved = mutableListOf<Boolean?>()

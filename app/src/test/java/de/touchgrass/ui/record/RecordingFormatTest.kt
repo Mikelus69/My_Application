@@ -42,4 +42,43 @@ class RecordingFormatTest {
         assertEquals(emptyList<String>(), recordingHints(cycling, all.copy(activityRecognition = false, stepCounter = false)))
         assertEquals(listOf(NO_FINE_LOCATION), recordingHints(cycling, RecordingAccess()))
     }
+
+    @Test
+    fun `Energiesparmodus erscheint als Hinweis, wenn eine Strecke aufgezeichnet wird`() {
+        val running = Track("🏃 Joggen", tracksRoute = true, countsSteps = true)
+        val cycling = Track("🚴 Radfahren", tracksRoute = true, countsSteps = false)
+        val all = RecordingAccess(fineLocation = true, activityRecognition = true, notifications = true, stepCounter = true)
+
+        assertEquals(
+            listOf("Im Energiesparmodus wird die Strecke ungenau, solange der Bildschirm aus ist."),
+            recordingHints(cycling, all.copy(batterySaver = true)),
+        )
+        assertEquals(listOf(BATTERY_SAVER), recordingHints(running, all.copy(batterySaver = true)))
+        assertEquals(emptyList<String>(), recordingHints(cycling, all))
+    }
+
+    @Test
+    fun `ohne Strecke kein Hinweis zum Energiesparmodus`() {
+        val stepsOnly = Track("👣 Nur Schritte", tracksRoute = false, countsSteps = true)
+        val cycling = Track("🚴 Radfahren", tracksRoute = true, countsSteps = false)
+        val all = RecordingAccess(fineLocation = true, activityRecognition = true, notifications = true, stepCounter = true, batterySaver = true)
+
+        assertEquals(emptyList<String>(), recordingHints(stepsOnly, all))
+        assertEquals(listOf(NO_FINE_LOCATION), recordingHints(cycling, all.copy(fineLocation = false)))
+    }
+
+    @Test
+    fun `Hinweis zum Energiesparmodus steht vor denen zu Schritten und Benachrichtigungen`() {
+        val running = Track("🏃 Joggen", tracksRoute = true, countsSteps = true)
+        val all = RecordingAccess(fineLocation = true, activityRecognition = true, notifications = true, stepCounter = true, batterySaver = true)
+
+        assertEquals(
+            listOf(BATTERY_SAVER, NO_STEP_COUNTER, NO_NOTIFICATIONS),
+            recordingHints(running, all.copy(stepCounter = false, notifications = false)),
+        )
+        assertEquals(
+            listOf(BATTERY_SAVER, NO_ACTIVITY_RECOGNITION, NO_NOTIFICATIONS),
+            recordingHints(running, all.copy(activityRecognition = false, notifications = false)),
+        )
+    }
 }
