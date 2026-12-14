@@ -172,7 +172,7 @@ Regie: Michael spricht weiter mit Teil 4.
 Quellen: docs/projektdoku/praesentation.md:35; docs/projektdoku/praesentation.md:64-71; docs/projektdoku/praesentation.md:147; docs/projektdoku/praesentation.md:158; docs/projektdoku/praesentation.md:160; docs/testcheckliste.md:17; docs/testcheckliste.md:38; docs/testcheckliste.md:57-64; docs/projektdoku/dokumentation.md:228; docs/projektdoku/dokumentation.md:234-250; docs/projektdoku/dokumentation.md:252; app/src/main/java/de/touchgrass/ui/profile/ProfileScreen.kt:48; app/src/main/java/de/touchgrass/ui/map/Markers.kt:39-42; app/src/main/java/de/touchgrass/ui/map/Markers.kt:51-52; app/src/main/java/de/touchgrass/ui/map/MapScreen.kt:74-75; app/src/main/java/de/touchgrass/ui/map/MapScreen.kt:84-86; backend/src/main/kotlin/de/touchgrass/logic/Calories.kt:8-9; docs/api.md:48
 
 ## Folie 7 · tabelle · 4 · Michael
-Titel: Muss und Wünsche umgesetzt, die Strecke noch ungenau
+Titel: Umgesetzt, im Energiesparmodus wird die Strecke ungenau
 Spalten: Kriterium | Art | Meilenstein | Datum | Umgesetzt
 Zeile: Konto: registrieren, anmelden, löschen | Muss | M1 | 20.10. | ✓
 Zeile: Aktivitäten mit kcal, Timer, Karte, Verlauf | Muss | M2, M3 | 21.10. | ✓
@@ -186,10 +186,10 @@ Notizen:
 Michael · 0:50
 Regie: Handys zur Seite legen, Handyfenster schließen, Beamer auf Folie 7.
 
-Das ist die Folie vom Anfang, jetzt mit Meilenstein und Datum. Ein Meilenstein ist ein Zwischenziel mit einem vorführbaren Ergebnis. Alle Musskriterien waren bis zum 2. November umgesetzt, zuletzt der Betrieb in der Cloud. Die Wunschkriterien folgten bis zum 2. Dezember. Der Kreis heißt: umgesetzt, aber beim ersten Test wich die Strecke stellenweise deutlich vom Weg ab. Ob die neue Grenze von 10 Metern reicht, ist offen. Das Kreuz in der letzten Zeile ist gewollt, die Abgrenzung gilt weiter.
+Das ist die Folie vom Anfang, jetzt mit Meilenstein und Datum. Ein Meilenstein ist ein Zwischenziel mit einem vorführbaren Ergebnis. Alle Musskriterien waren bis zum 2. November umgesetzt, zuletzt der Betrieb in der Cloud. Die Wunschkriterien folgten bis zum 2. Dezember. Der Kreis heißt: umgesetzt, aber im Energiesparmodus wird die Strecke ungenau, weil Android dann das GPS abschalten kann, solange der Bildschirm aus ist. Darauf weist jetzt der Timer hin. Das Kreuz in der letzten Zeile ist gewollt, die Abgrenzung gilt weiter.
 
 Nicht live gezeigt haben wir das Registrieren mit Fehlermeldungen, das Hochladen eines Fotos, das Ändern des Passworts, das Abmelden und das Löschen des Kontos. Diese Abläufe prüft unsere Testcheckliste im Anhang C der Dokumentation.
-Quellen: docs/projektdoku/praesentation.md:77-78; docs/projektdoku/dokumentation.md:83-97; docs/projektdoku/dokumentation.md:612; docs/projektdoku/dokumentation.md:321; docs/projektdoku/dokumentation.md:664-666; docs/projektdoku/projekttagebuch.md:14; docs/testcheckliste.md:52-53
+Quellen: docs/projektdoku/praesentation.md:77-78; docs/projektdoku/dokumentation.md:83-97; docs/projektdoku/dokumentation.md:612; docs/projektdoku/dokumentation.md:321; docs/projektdoku/dokumentation.md:664-666; docs/projektdoku/projekttagebuch.md:14; docs/projektdoku/projekttagebuch.md:228; docs/testcheckliste.md:52-53; docs/superpowers/specs/2026-12-09-hinweis-energiesparmodus-design.md:17; docs/superpowers/specs/2026-12-09-hinweis-energiesparmodus-design.md:25-26
 
 ## Folie 8 · zeitstrahl · 4 · Michael
 Titel: Zehn Meilensteine, jeder mit vorführbarem Ergebnis
@@ -203,15 +203,15 @@ Punkt: M7 Freunde | 02.–03.11.
 Punkt: Abnahmetest | 04.11.
 Punkt: M8 Fotos | 18.–30.11.
 Punkt: M9 Strecke | 01.–02.12.
-Kennzahl: 12 | Umsetzungspläne
-Kennzahl: 84 | Aufgaben in den Plänen
-Kennzahl: 67 | davon mit Test zuerst
+Kennzahl: 13 | Umsetzungspläne
+Kennzahl: 89 | Aufgaben in den Plänen
+Kennzahl: 69 | davon mit Test zuerst
 Zusatz: Phasen nach DIN 69901: Initialisierung, Definition, Planung, Steuerung, Abschluss
 Notizen:
 Michael · 1:10
 Wie sind wir vorgegangen? Der Leitfaden der Schule nennt die Phasen nach DIN 69901, der Norm zum Projektmanagement. Darin entstand TouchGrass vom 20. Oktober bis 2. Dezember in zehn Meilensteinen. Nach M7 folgte am 4. November der Abnahmetest, ein Test aller damaligen Funktionen mit zwei Handys.
 
-Vor dem Code stand ein Entwurf. Für jeden Meilenstein gab es einen Umsetzungsplan, dazu zwei zur Nachbesserung, zusammen 12 Pläne mit 84 Aufgaben. Für 67 davon sehen die Pläne vor, erst einen Test zu schreiben, der fehlschlägt, und danach den Code. Eine Aufgabe endete in der Regel mit einem Commit, also einem beschriebenen Änderungsschritt in der Versionsverwaltung Git.
+Vor dem Code stand ein Entwurf. Für jeden Meilenstein gab es einen Umsetzungsplan, dazu zwei zur Nachbesserung und einen für den Hinweis zum Energiesparmodus, zusammen 13 Pläne mit 89 Aufgaben. Für 69 davon sehen die Pläne vor, erst einen Test zu schreiben, der fehlschlägt, und danach den Code. Eine Aufgabe endete in der Regel mit einem Commit, also einem beschriebenen Änderungsschritt in der Versionsverwaltung Git.
 
 Offen gesagt: Einen Zeitplan mit Terminen gab es nicht.
 
@@ -262,7 +262,7 @@ Drittens: Die Benachrichtigung von eben gehört zu einem Hintergrunddienst. Ohne
 Warum überhaupt ein eigenes Backend? Eine Datenbank nur in der App hätte keine gemeinsamen Daten für Karte und Leaderboard. Der fertige Dienst Firebase hat kein SQL, die Abfragesprache für Datenbanken, und keine Verknüpfung von Tabellen; Punkte und Leaderboard liefen dann in der App oder in kleinen Programmen bei Firebase, ganz ohne eigenes Backend. Supabase, ebenfalls ein fertiger Dienst, hätte mit Schnittstelle und Anmeldung genau den Teil ersetzt, den wir selbst programmieren wollten.
 
 Überleitung: Ich mache weiter mit dem Einsatz von KI und unserer Prüfung.
-Quellen: docs/projektdoku/praesentation.md:88-92; docs/uebergabe.md:82-83; docs/projektdoku/dokumentation.md:405; docs/projektdoku/dokumentation.md:508-515; docs/projektdoku/dokumentation.md:525
+Quellen: docs/projektdoku/praesentation.md:88-92; docs/uebergabe.md:84-85; docs/projektdoku/dokumentation.md:405; docs/projektdoku/dokumentation.md:508-515; docs/projektdoku/dokumentation.md:525
 
 ## Folie 11 · zwei-spalten · 6 · Nils
 Titel: Großer Anteil der KI, Entscheidungen beim Team
@@ -290,14 +290,14 @@ Quellen: docs/projektdoku/praesentation.md:99-101; docs/projektdoku/dokumentatio
 ## Folie 12 · zahlen · 6 · Nils
 Titel: So wurde geprüft: automatisch, von Hand, im Ganzen
 Zahl: 364 | automatisierte Tests, Stand 02.12.
-Zahl: 68 | Prüfpunkte von Hand, zwei Handys
+Zahl: 69 | Prüfpunkte von Hand, zwei Handys
 Zahl: 15 von 23 | eingebauten Fehlern bei M8 erkannt
 Erklärung: Bis zum 04.11., an acht Tagen mit Commits, entstanden App, Backend und 231 Tests. Aber das Team muss jedes Ergebnis verstehen und prüfen.
 Notizen:
 Nils · 1:15
 Geprüft wurde auf mehreren Wegen. Erstens mit automatisierten Tests, also Programmen, die den Code prüfen: 159 im Backend und 205 in der App. Die Pläne sehen vor jedem Commit einen Testlauf vor, außer bei reinen Doku-Aufgaben. Die letzten Läufe am 2. Dezember endeten ohne Fehlschlag.
 
-Zweitens von Hand mit zwei Handys nach der Testcheckliste, die heute 68 Prüfpunkte hat: am 4. November alle Funktionen, am 1. Dezember die Fotos, [Datum] Strecke und Schritte.
+Zweitens von Hand mit zwei Handys nach der Testcheckliste, die heute 69 Prüfpunkte hat: am 4. November alle Funktionen, am 1. Dezember die Fotos, [Datum] Strecke und Schritte.
 
 Drittens mit Gesamtprüfungen, also Prüfungen ganzer Meilensteine. Bei M8 wurden in einer Kopie des Codes 23 Fehler absichtlich eingebaut, die Tests fanden 15. Die fehlenden Tests kamen dazu. Bei M9 fand die Gesamtprüfung zwei Fehler im Code, die danach behoben wurden. Außerdem haben wir die Dokumentation mit Commits, Plänen und Entwürfen abgeglichen.
 
@@ -324,10 +324,10 @@ Spalte: 🔍 | Kritisch gesehen
 - Kostenlose Tarife: Ruhezustand, 1 GB für die Datenbank
 Notizen:
 Michael · 1:05
-Zum Fazit, mit Blick auf die vier Anliegen vom Anfang. Bewegung lässt sich per Timer, nachträglich und mit Strecke und Schritten festhalten, nur wich die Strecke beim ersten Test stellenweise deutlich vom Weg ab. Kalorien schätzt das Backend über MET-Werte. Freunde vergleichen sich im Leaderboard, und drei Sichtbarkeitsstufen schützen die Daten. Den Test aller Funktionen mit zwei Handys hat die App am 4. November bestanden, den Test der Fotos am 1. Dezember. Strecke und Schritte: [Ergebnis des Tests].
+Zum Fazit, mit Blick auf die vier Anliegen vom Anfang. Bewegung lässt sich per Timer, nachträglich und mit Strecke und Schritten festhalten, nur wird die Strecke im Energiesparmodus ungenau, und der Timer weist darauf hin. Kalorien schätzt das Backend über MET-Werte. Freunde vergleichen sich im Leaderboard, und drei Sichtbarkeitsstufen schützen die Daten. Den Test aller Funktionen mit zwei Handys hat die App am 4. November bestanden, den Test der Fotos am 1. Dezember. Strecke und Schritte: [Ergebnis des Tests].
 
 Kritisch sehen wir drei Punkte. Erstens hatten die Meilensteine eine Reihenfolge, aber keine Termine. Den Fortschritt konnten wir deshalb nicht mit einem Plan vergleichen. Zweitens ist der Anteil der KI groß. Wir müssen die Ergebnisse verstehen und prüfen, dazu dienten die Entwürfe, die Tests und die Abnahme auf den Handys. Drittens setzen die kostenlosen Tarife Grenzen, etwa den Ruhezustand des Servers und 1 GB Speicher für die Datenbank.
-Quellen: docs/projektdoku/praesentation.md:114-115; docs/projektdoku/dokumentation.md:612; docs/projektdoku/dokumentation.md:616-620; docs/projektdoku/projekttagebuch.md:144-146
+Quellen: docs/projektdoku/praesentation.md:114-115; docs/projektdoku/dokumentation.md:612; docs/projektdoku/dokumentation.md:616-620; docs/projektdoku/projekttagebuch.md:144-146; docs/superpowers/specs/2026-12-09-hinweis-energiesparmodus-design.md:17; docs/superpowers/specs/2026-12-09-hinweis-energiesparmodus-design.md:25-26
 
 ## Folie 14 · abschluss · 7 · Michael
 Titel: Mit Grenzen für Familie und Freundeskreis geeignet
@@ -378,7 +378,7 @@ Nils oder Michael · Reserve
 Abb. 2 in Doku 3.7 zeigt die Navigationsstruktur. Ohne gespeichertes Anmeldetoken, den Ausweis der App nach der Anmeldung, startet sie mit „Anmelden“. Von dort führt „Noch kein Konto? Registrieren“ zum neuen Konto, danach öffnet sie die Karte.
 
 Unten liegen vier Tabs, also Reiter. Ein Tipp auf die Benachrichtigung einer laufenden Aufzeichnung öffnet den Timer. Im Profil stehen Freunde, Statistik, Verlauf und Einstellungen. Aus dem Verlauf geht es zu den Details mit „Aktivität löschen“. Bearbeiten lässt sich nach dem Speichern nur das Foto.
-Quellen: docs/projektdoku/dokumentation.md:262-293; app/src/main/java/de/touchgrass/ui/Navigation.kt; app/src/main/java/de/touchgrass/ui/record/TimerScreen.kt:86-98
+Quellen: docs/projektdoku/dokumentation.md:262-293; app/src/main/java/de/touchgrass/ui/Navigation.kt; app/src/main/java/de/touchgrass/ui/record/TimerScreen.kt:103-115
 
 ## Folie R3 · tabelle · Reserve · Nils oder Michael
 Titel: Feste Regeln im Backend, gleiche Werte auf jedem Handy
@@ -477,7 +477,7 @@ Würde die App eine Datenbank im Internet direkt ansprechen, stünde deren Passw
 Quellen: docs/projektdoku/dokumentation.md:442, :506-515; README.md:96-105
 
 ## Folie R8 · tabelle · Reserve · Nils oder Michael
-Titel: 364 automatisierte Tests, dazu 68 Prüfpunkte von Hand
+Titel: 364 automatisierte Tests, dazu 69 Prüfpunkte von Hand
 Spalten: Teil | Art der Tests | Werkzeuge | Anzahl
 Zeile: Backend | API-Tests der Endpunkte | Ktor-Testumgebung, eingebettetes PostgreSQL | 93
 Zeile: Backend | Rechenregeln | kotlin.test | 35

@@ -1,6 +1,6 @@
 # Präsentation TouchGrass – Konzept
 
-Stand 09.12.2026. Dieses Konzept legt Ablauf, Inhalte, Vorführung und Vorbereitung der Präsentation fest, die Folien setzen es um (Abschnitt „Folien“). Laut Leitfaden stellt die Präsentation Arbeit und Ergebnis dem Kunden vor (siehe `vorgaben.md`).
+Stand 14.12.2026. Dieses Konzept legt Ablauf, Inhalte, Vorführung und Vorbereitung der Präsentation fest, die Folien setzen es um (Abschnitt „Folien“). Laut Leitfaden stellt die Präsentation Arbeit und Ergebnis dem Kunden vor (siehe `vorgaben.md`).
 
 ## Rahmen
 
@@ -10,7 +10,7 @@ Stand 09.12.2026. Dieses Konzept legt Ablauf, Inhalte, Vorführung und Vorbereit
 - **Vorführung:** live mit zwei Handys, die Bilder am Beamer. Eine draußen aufgezeichnete Strecke zeigt das Team gespeichert, im Raum zählt die App nur Schritte. Plan B ist ein Video aus der Generalprobe.
 - **KI-Einsatz:** ein eigener Teil, offen dargestellt.
 - **Folien:** PowerPoint im Format 16:9 mit Sprechernotizen, in den Farben der App. Dazu eine PDF, falls am Beamer kein PowerPoint läuft.
-- **Zahlen:** Stand 02.12.2026. Vor der Präsentation mit der abgegebenen Doku abgleichen, bei Abweichungen die Folien anpassen und neu bauen.
+- **Zahlen:** Stand 02.12.2026, bei Plänen, Aufgaben und Prüfpunkten Stand 14.12.2026. Vor der Präsentation mit der abgegebenen Doku abgleichen, bei Abweichungen die Folien anpassen und neu bauen.
 
 ## Ablauf
 
@@ -74,9 +74,9 @@ Michael spricht, Nils bedient Handy 1 und 2. 4 Minuten, darin 0,5 Minuten Puffer
 
 Michael, 2 Minuten, 2 Folien.
 
-- **Soll-Ist:** Die Folie „Lieferumfang“ aus Teil 1 kommt mit Haken wieder, jedes Kriterium mit Meilenstein und Datum: M1 Konten (20.10.), M2 Aktivitäten und M3 Timer und Karte (21.10.), M4 Erfolge (26.10.), M5 Statistik (27.10.), M6 Betrieb in der Cloud (27.10. bis 02.11.), M7 Freunde (02. bis 03.11.), M8 Fotos (18. bis 30.11.), M9 Strecke und Schritte (01. bis 02.12.). Strecke und Schritte bekommen einen Kreis statt eines Hakens: Umgesetzt sind sie, aber beim ersten Test wich die Strecke stellenweise deutlich vom Weg ab, und ob die neue Grenze von 10 m reicht, ist noch offen.
+- **Soll-Ist:** Die Folie „Lieferumfang“ aus Teil 1 kommt mit Haken wieder, jedes Kriterium mit Meilenstein und Datum: M1 Konten (20.10.), M2 Aktivitäten und M3 Timer und Karte (21.10.), M4 Erfolge (26.10.), M5 Statistik (27.10.), M6 Betrieb in der Cloud (27.10. bis 02.11.), M7 Freunde (02. bis 03.11.), M8 Fotos (18. bis 30.11.), M9 Strecke und Schritte (01. bis 02.12.). Strecke und Schritte bekommen einen Kreis statt eines Hakens: Umgesetzt sind sie, aber im Energiesparmodus wird die Strecke ungenau. Beim ersten Test wich sie stellenweise deutlich vom Weg ab. Eine Messung am 09.12. auf dem Galaxy A34 zeigte die Ursache: Im Energiesparmodus schaltete Android das GPS ab, solange der Bildschirm aus war, und die App bekam nur Standorte aus WLAN und Mobilfunk, im Median 30 m ungenau. Ohne Energiesparmodus folgte die Strecke dem Weg. Seit einem Nachtrag zu M9 zeigt der Timer deshalb bei einer Aufzeichnung mit Strecke einen Hinweis, wenn der Energiesparmodus den Standort einschränkt: „Im Energiesparmodus wird die Strecke ungenau, solange der Bildschirm aus ist.“
 - **Nicht live gezeigt:** Registrieren mit Fehlermeldungen, Foto hochladen, Passwort ändern, Abmelden und Konto löschen. Diese Abläufe prüft die Testcheckliste (Doku, Anhang C).
-- **Vorgehen:** Phasen nach DIN 69901, wie der Leitfaden sie nennt (Tab. 5). Das Produkt entstand vom 20.10. bis 02.12.2026 in den Meilensteinen M0 bis M9, jeder mit einem vorführbaren Ergebnis (Zeitstrahl Abb. 3). Vor dem Code stand ein Entwurf, je Meilenstein ein Umsetzungsplan, zusammen 12 Pläne mit 84 Aufgaben. Für 67 Aufgaben sehen die Pläne vor, erst einen Test zu schreiben, der fehlschlägt, und danach den Code. Eine Aufgabe endete in der Regel mit einem Commit.
+- **Vorgehen:** Phasen nach DIN 69901, wie der Leitfaden sie nennt (Tab. 5). Das Produkt entstand vom 20.10. bis 02.12.2026 in den Meilensteinen M0 bis M9, jeder mit einem vorführbaren Ergebnis (Zeitstrahl Abb. 3). Vor dem Code stand ein Entwurf, je Meilenstein ein Umsetzungsplan, dazu zwei zur Nachbesserung und einer für den Hinweis zum Energiesparmodus, zusammen 13 Pläne mit 89 Aufgaben. Für 69 Aufgaben sehen die Pläne vor, erst einen Test zu schreiben, der fehlschlägt, und danach den Code. Eine Aufgabe endete in der Regel mit einem Commit.
 - **Offen gesagt:** Einen Zeitplan mit Terminen gab es nicht (siehe Teil 7).
 - **Aufgabenverteilung:** [nach der Ergänzung von Doku 4.4 einsetzen, mit Michaels Änderung vom 01.12.: Die Screens laden ihre Daten gleichzeitig.]
 
@@ -101,7 +101,7 @@ Nils, 2,5 Minuten, 2 Folien.
   - *Das Team* entschied aus Varianten mit Vor- und Nachteilen, etwa über das Farbschema aus drei Varianten, Anzahl und Größe der Fotos und die Grenze für ungenaue Streckenpunkte (10 statt 25 m nach dem ersten Test draußen). Es richtete Render und Neon ein, testete auf zwei Handys mit zwei Konten, meldete gefundene Fehler zurück und pushte selbst.
 - **Folie „So wurde geprüft“:**
   - Automatisierte Tests: 159 im Backend und 205 in der App. Die Pläne sehen vor dem Commit einer Aufgabe einen Testlauf vor, außer bei reinen Doku-Aufgaben. Die letzten Läufe am 02.12.2026 endeten ohne Fehlschlag.
-  - Tests von Hand auf zwei Handys nach der Testcheckliste, die heute 68 Prüfpunkte hat: am 04.11. alle Funktionen, am 01.12. die Fotos, [Datum] Strecke und Schritte.
+  - Tests von Hand auf zwei Handys nach der Testcheckliste, die heute 69 Prüfpunkte hat: am 04.11. alle Funktionen, am 01.12. die Fotos, [Datum] Strecke und Schritte.
   - Gesamtprüfungen: Bei M8 liefen 23 absichtlich eingebaute Fehler gegen die Tests, 15 fielen auf, die fehlenden Tests kamen dazu. Bei M9 fand die Gesamtprüfung zwei Fehler im Code, die danach behoben wurden.
   - Die Doku wurde mit Commits, Plänen und Entwürfen abgeglichen.
 - **Einordnung:** Einerseits lagen so nach acht Tagen mit Commits App, Backend und 231 Tests vor. Andererseits muss das Team jedes Ergebnis verstehen und prüfen.
@@ -111,7 +111,7 @@ Nils, 2,5 Minuten, 2 Folien.
 
 Michael, 2,5 Minuten, 2 Folien.
 
-- **Fazit** mit Bezug zu den vier Anliegen: Bewegung lässt sich per Timer, nachträglich und mit Strecke und Schritten festhalten, Kalorien schätzt das Backend über MET-Werte, Freunde vergleichen sich im Leaderboard, und drei Sichtbarkeitsstufen schützen die Daten, nur wich die Strecke beim ersten Test stellenweise deutlich vom Weg ab. Den Test aller Funktionen am 04.11. und den der Fotos am 01.12. hat die App auf zwei Handys bestanden, Strecke und Schritte: [Ergebnis des Tests].
+- **Fazit** mit Bezug zu den vier Anliegen: Bewegung lässt sich per Timer, nachträglich und mit Strecke und Schritten festhalten, Kalorien schätzt das Backend über MET-Werte, Freunde vergleichen sich im Leaderboard, und drei Sichtbarkeitsstufen schützen die Daten, nur wird die Strecke im Energiesparmodus ungenau, und der Timer weist darauf hin. Den Test aller Funktionen am 04.11. und den der Fotos am 01.12. hat die App auf zwei Handys bestanden, Strecke und Schritte: [Ergebnis des Tests].
 - **Kritische Reflexion** (Doku 7.2): Die Meilensteine hatten keine Termine. Der Anteil der KI ist groß, das Team muss die Ergebnisse verstehen und prüfen. Die kostenlosen Tarife setzen Grenzen.
 - **Grenzen für den Kunden:** kcal sind geschätzt. Eingaben prüft niemand auf Plausibilität, auch die eben nachgetragenen 45 Minuten nicht. Nach 15 Minuten ohne Anfrage dauert der erste Aufruf etwa eine Minute. Eine Anmeldung gilt 30 Tage und lässt sich nicht vorzeitig sperren. Die Strecke ist nur so genau wie der Standort des Handys. Wer an der Wohnung startet, wählt „Privat“ oder „Freunde“.
 - **Kosten:** Der Betrieb kostet 0 € im kostenlosen Tarif von Render und Neon. Claude Code: [Kosten und Kostenträger]. Arbeitszeit: [Stunden je Person].
@@ -140,7 +140,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File docs\projektdoku\folien\prue
 - Generalprobe im Raum mit Stoppuhr, beiden Handys und Beamer. Dabei das Video für Plan B aufnehmen.
 - Nach der Generalprobe auf Handy 1 ein neues Vorführkonto anlegen: Gewicht 80 kg, Wochenziel 45 Minuten, keine Aktivität, eine E-Mail-Adresse, die am Beamer zu sehen sein darf. Ein Konto aus der Generalprobe taugt nicht, denn Achievements bleiben auch nach dem Löschen einer Aktivität freigeschaltet, und „Neues Achievement!“ käme nicht mehr. Die Freundschaft mit `lisa_k` aus der Generalprobe beenden.
 - Auf Handy 2 mit `lisa_k` draußen einen Spaziergang mit „🚶 Gehen“ und „🌎 Öffentlich“ aufzeichnen: im Umkreis von 1 bis 2 km um die Schule, nicht an einer Wohnung beginnend, in derselben Kalenderwoche wie die Präsentation (Montag bis Sonntag) und spätestens am Vortag. Sonst fehlt Lisa im Leaderboard der Woche, das nur Personen mit Aktivität im Zeitraum zeigt. Dazu in der Nähe eine Aktivität mit Ort und „👥 Freunde“ und eine öffentliche Wanderung mit Foto. Liegt Lisas Anmeldung fast 30 Tage zurück, ab- und wieder anmelden.
-- Auf beiden Handys die aktuelle App und alle Berechtigungen von TouchGrass erteilt (Standort „Genau“, Benachrichtigungen, Körperliche Aktivität), damit live kein Dialog erscheint.
+- Auf beiden Handys die aktuelle App und alle Berechtigungen von TouchGrass erteilt (Standort „Genau“, Benachrichtigungen, Körperliche Aktivität), damit live kein Dialog erscheint. Energiesparmodus aus auf beiden Handys, schon bei Lisas Spaziergang: Mit ihm wird die Strecke ungenau, solange der Bildschirm aus ist, und in der Vorführung zeigt der Timer einen Hinweis.
 
 **Am Tag der Präsentation**
 

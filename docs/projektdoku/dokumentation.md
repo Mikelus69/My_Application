@@ -90,11 +90,11 @@ Musskriterien bilden das MVP (Minimum Viable Product), den festen Mindestumfang 
 | Muss (seit 27.10.2026) | Betrieb des Backends in der Cloud | umgesetzt |
 | Wunsch | Freunde: Anfragen per Benutzername, Sichtbarkeit „Freunde“, Leaderboard unter Freunden | umgesetzt |
 | Wunsch | Fotos zu Aktivitäten | umgesetzt |
-| Wunsch | GPS-Tracking: Strecke während der Aktivität aufzeichnen | umgesetzt, Strecke noch ungenau (siehe 7.1) |
+| Wunsch | GPS-Tracking: Strecke während der Aktivität aufzeichnen | umgesetzt, Strecke im Energiesparmodus ungenau, Hinweis im Timer (siehe 7.1) |
 | Wunsch (seit 01.12.2026) | Schrittzähler: Schritte während der Aktivität zählen | umgesetzt |
 | Abgrenzung | Höhenmeter, Navigation und Routenplanung, Offline-Betrieb, Bearbeiten gespeicherter Aktivitäten außer dem Foto; aus den Entwürfen der Erweiterungen unter anderem Push-Benachrichtigungen (Freunde) und Videos (Fotos) | nicht vorgesehen |
 
-Tab. 1: Zielbestimmung, Stand 02.12.2026 (Eigendarstellung)
+Tab. 1: Zielbestimmung, Stand 14.12.2026 (Eigendarstellung)
 
 Durch den Cloud-Betrieb braucht die App kein lokal gestartetes Backend und lässt sich an andere Personen weitergeben.
 
@@ -311,14 +311,14 @@ Der Leitfaden der Schule nennt für die Projektarbeit die Phasen nach DIN 69901,
 | Phase | Umsetzung bei TouchGrass |
 |---|---|
 | Initialisierung | Anmeldung des Themas [Datum der Anmeldung]; Repository am 20.10.2026 auf GitHub angelegt |
-| Definition | Hauptentwurf vom 20.10.2026 mit MVP, Erweiterungen, Abgrenzung, Architektur, Datenmodell und Schnittstelle; eigene Entwürfe für Freunde (02.11.2026) und Fotos (18.11.2026); Entscheidungen zu Strecke und Schritten im Umsetzungsplan (01.12.2026) |
-| Planung | je Meilenstein ein Umsetzungsplan, für die Fotos und für Strecke und Schritte je einer zur Nachbesserung, insgesamt 12 Pläne mit 84 Aufgaben |
+| Definition | Hauptentwurf vom 20.10.2026 mit MVP, Erweiterungen, Abgrenzung, Architektur, Datenmodell und Schnittstelle; eigene Entwürfe für Freunde (02.11.2026) und Fotos (18.11.2026); Entscheidungen zu Strecke und Schritten im Umsetzungsplan (01.12.2026); Entwurf für den Hinweis zum Energiesparmodus (09.12.2026) |
+| Planung | je Meilenstein ein Umsetzungsplan, für die Fotos und für Strecke und Schritte je einer zur Nachbesserung, dazu einer für den Hinweis zum Energiesparmodus, insgesamt 13 Pläne mit 89 Aufgaben |
 | Steuerung | Umsetzung Aufgabe für Aufgabe, Kontrolle durch automatisierte Tests und eine Testcheckliste, Anpassung der Meilensteine (siehe 4.2) |
 | Abschluss | Abnahmetest mit zwei Handys am 04.11.2026, Projektdokumentation seit 18.11.2026, Test der Fotos am 01.12.2026; vorgesehen: Abgabe von App, Dokumentation und Präsentation |
 
 Tab. 5: Phasen nach DIN 69901 im Projekt TouchGrass (Eigendarstellung)
 
-Innerhalb dieser Phasen entstand das Produkt schrittweise in Meilensteinen (inkrementelles Vorgehen). Ein Meilenstein ist ein Zwischenziel, das laut Hauptentwurf mit einem vorführbaren Ergebnis endet. Sein Umsetzungsplan zerlegt die Arbeit in Aufgaben mit festen Arbeitsschritten. Für 67 der 84 Aufgaben sehen die Pläne testgetriebenes Vorgehen vor: Zuerst entsteht ein automatisierter Test, der anfangs fehlschlagen muss. Danach wird Programmcode ergänzt, bis der Test besteht. Abgeschlossen wird eine Aufgabe in der Regel mit einem Commit, einem beschriebenen Änderungsschritt in der Versionsverwaltung Git. So bleiben die Schritte einzeln nachvollziehbar.
+Innerhalb dieser Phasen entstand das Produkt schrittweise in Meilensteinen (inkrementelles Vorgehen). Ein Meilenstein ist ein Zwischenziel, das laut Hauptentwurf mit einem vorführbaren Ergebnis endet. Sein Umsetzungsplan zerlegt die Arbeit in Aufgaben mit festen Arbeitsschritten. Für 69 der 89 Aufgaben sehen die Pläne testgetriebenes Vorgehen vor: Zuerst entsteht ein automatisierter Test, der anfangs fehlschlagen muss. Danach wird Programmcode ergänzt, bis der Test besteht. Abgeschlossen wird eine Aufgabe in der Regel mit einem Commit, einem beschriebenen Änderungsschritt in der Versionsverwaltung Git. So bleiben die Schritte einzeln nachvollziehbar.
 
 ### 4.2 Zeitplanung
 
@@ -398,7 +398,7 @@ Die Anforderungen hielt das Team in Entwürfen fest, die vor der Umsetzung entst
 
 Je Meilenstein verfeinerte ein Umsetzungsplan die Anforderungen und ergänzte etwa Prüfregeln für Eingaben und genaue Fehlertexte (siehe 4.1). Änderungen an der Schnittstelle trägt das Team zuerst in den API-Vertrag ein (siehe 3.7).
 
-Im Projektverlauf kamen die Meilensteine M6 bis M9 hinzu (siehe 4.2). Die Stretch Goals „Freunde“ (02.11.2026) und „Fotos“ (18.11.2026) erhielten wie vorgesehen eigene Entwürfe. Für Strecke und Schritte hielt das Team die Entscheidungen am 01.12.2026 direkt im Umsetzungsplan fest.
+Im Projektverlauf kamen die Meilensteine M6 bis M9 hinzu (siehe 4.2). Die Stretch Goals „Freunde“ (02.11.2026) und „Fotos“ (18.11.2026) erhielten wie vorgesehen eigene Entwürfe. Für Strecke und Schritte hielt das Team die Entscheidungen am 01.12.2026 direkt im Umsetzungsplan fest, für den Hinweis zum Energiesparmodus am 09.12.2026 in einem eigenen Entwurf.
 
 ### 5.2 Entwurf
 
@@ -543,9 +543,9 @@ Tab. 9 fasst die Tests zusammen. API-Tests schicken Anfragen an die Endpunkte un
 | App: ViewModels | JUnit 4, Fake-API | 102 |
 | App: Datenschicht | JUnit 4, teils MockWebServer | 47 |
 | App: Rechen- und Anzeigeregeln | JUnit 4 | 56 |
-| Von Hand: Testcheckliste | zwei Handys, zwei Konten | 68 Prüfpunkte |
+| Von Hand: Testcheckliste | zwei Handys, zwei Konten | 69 Prüfpunkte |
 
-Tab. 9: Tests nach Art, Stand 02.12.2026 (Eigendarstellung)
+Tab. 9: Tests nach Art, automatisierte Tests mit Stand 02.12.2026 (Eigendarstellung)
 
 Zusammen sind es 159 automatisierte Tests im Backend und 205 in der App. Laut den Testberichten des Build-Werkzeugs Gradle endeten die letzten Läufe beider Teile am 02.12.2026 ohne Fehlschlag.
 
@@ -609,7 +609,7 @@ Wie der Einsatz von KI formal anzugeben ist, klärt das Team mit der Betreuungsl
 
 ### 7.1 Fazit
 
-Die Problemstellung verlangte eine App, mit der man sportliche Tätigkeiten einträgt, den Kalorienverbrauch schätzt und sich mit Freunden und Familie vergleicht. TouchGrass erfüllt diese Anforderungen. Aktivitäten lassen sich per Timer oder von Hand eintragen, der Verbrauch wird über MET-Werte geschätzt, und ein eigenes Leaderboard vergleicht Freunde untereinander. Das Backend läuft in der Cloud. Den Test mit zwei Handys bestand die App am 04.11.2026, die Foto-Funktion am 01.12.2026. Strecke und Schritte sind umgesetzt und automatisiert getestet, ihr Test mit zwei Handys steht noch aus. Beim ersten kurzen Test auf einem Handy am 02.12.2026 wich die aufgezeichnete Strecke stellenweise deutlich vom Weg ab. Seitdem verwirft die App Streckenpunkte mit mehr als 10 m statt 25 m Ungenauigkeit; ob das reicht und woran die Abweichung liegt, ist noch offen.
+Die Problemstellung verlangte eine App, mit der man sportliche Tätigkeiten einträgt, den Kalorienverbrauch schätzt und sich mit Freunden und Familie vergleicht. TouchGrass erfüllt diese Anforderungen. Aktivitäten lassen sich per Timer oder von Hand eintragen, der Verbrauch wird über MET-Werte geschätzt, und ein eigenes Leaderboard vergleicht Freunde untereinander. Das Backend läuft in der Cloud. Den Test mit zwei Handys bestand die App am 04.11.2026, die Foto-Funktion am 01.12.2026. Strecke und Schritte sind umgesetzt und automatisiert getestet, ihr Test mit zwei Handys steht noch aus. Beim ersten kurzen Test auf einem Handy am 02.12.2026 wich die aufgezeichnete Strecke stellenweise deutlich vom Weg ab. Seitdem verwirft die App Streckenpunkte mit mehr als 10 m statt 25 m Ungenauigkeit. Eine Messung auf dem Galaxy A34 am 09.12.2026 zeigte die Ursache der ungenauen Strecke: Im Energiesparmodus schaltete Android das GPS ab, solange der Bildschirm aus war. Bei einem Gang ohne Energiesparmodus folgte die Strecke dem Weg. Der Timer weist deshalb bei einer Aufzeichnung mit Strecke darauf hin, wenn der Energiesparmodus den Standort einschränkt.
 
 ### 7.2 Kritische Reflexion
 
