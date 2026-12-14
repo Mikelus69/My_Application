@@ -3,6 +3,7 @@ package de.touchgrass.recording
 import android.Manifest
 import android.content.pm.ServiceInfo
 import android.os.Build
+import android.os.PowerManager
 import de.touchgrass.data.TimerState
 import de.touchgrass.data.Track
 import de.touchgrass.data.dto.SportDto
@@ -12,6 +13,7 @@ data class RecordingAccess(
     val activityRecognition: Boolean = false,
     val notifications: Boolean = false,
     val stepCounter: Boolean = false,
+    val batterySaver: Boolean = false,
 )
 
 data class RecordingParts(val route: Boolean, val steps: Boolean) {
@@ -45,5 +47,17 @@ fun recordingPermissions(sport: SportDto?, stepCounter: Boolean, sdkInt: Int): L
         }
         if (steps && sdkInt >= Build.VERSION_CODES.Q) add(Manifest.permission.ACTIVITY_RECOGNITION)
         if ((sport.tracksRoute || steps) && sdkInt >= Build.VERSION_CODES.TIRAMISU) add(Manifest.permission.POST_NOTIFICATIONS)
+    }
+}
+
+fun batterySaverLimitsLocation(powerSaveMode: Boolean, locationPowerSaveMode: Int, sdkInt: Int): Boolean {
+    if (!powerSaveMode) return false
+    if (sdkInt < Build.VERSION_CODES.P) return true
+    // LOCATION_MODE_FOREGROUND_ONLY zählt nicht: Die Aufzeichnung läuft als Vordergrunddienst und behält damit den Standort.
+    return when (locationPowerSaveMode) {
+        PowerManager.LOCATION_MODE_GPS_DISABLED_WHEN_SCREEN_OFF,
+        PowerManager.LOCATION_MODE_ALL_DISABLED_WHEN_SCREEN_OFF,
+        PowerManager.LOCATION_MODE_THROTTLE_REQUESTS_WHEN_SCREEN_OFF -> true
+        else -> false
     }
 }

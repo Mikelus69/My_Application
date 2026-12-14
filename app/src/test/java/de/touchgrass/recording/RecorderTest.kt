@@ -1,5 +1,10 @@
 package de.touchgrass.recording
 
+import android.os.PowerManager.LOCATION_MODE_ALL_DISABLED_WHEN_SCREEN_OFF
+import android.os.PowerManager.LOCATION_MODE_FOREGROUND_ONLY
+import android.os.PowerManager.LOCATION_MODE_GPS_DISABLED_WHEN_SCREEN_OFF
+import android.os.PowerManager.LOCATION_MODE_NO_CHANGE
+import android.os.PowerManager.LOCATION_MODE_THROTTLE_REQUESTS_WHEN_SCREEN_OFF
 import de.touchgrass.data.Track
 import de.touchgrass.data.dto.SportDto
 import de.touchgrass.testing.recordingSports
@@ -53,5 +58,27 @@ class RecorderTest {
         assertEquals(emptyList<String>(), recordingPermissions(stepsOnly, stepCounter = false, sdkInt = 33))
         assertEquals(emptyList<String>(), recordingPermissions(yoga, stepCounter = true, sdkInt = 33))
         assertEquals(emptyList<String>(), recordingPermissions(null, stepCounter = true, sdkInt = 33))
+    }
+
+    @Test
+    fun `Energiesparmodus schränkt den Standort ein, wenn er ihn bei ausgeschaltetem Bildschirm abschaltet oder drosselt`() {
+        assertTrue(batterySaverLimitsLocation(powerSaveMode = true, locationPowerSaveMode = LOCATION_MODE_GPS_DISABLED_WHEN_SCREEN_OFF, sdkInt = 35))
+        assertTrue(batterySaverLimitsLocation(powerSaveMode = true, locationPowerSaveMode = LOCATION_MODE_ALL_DISABLED_WHEN_SCREEN_OFF, sdkInt = 35))
+        assertTrue(batterySaverLimitsLocation(powerSaveMode = true, locationPowerSaveMode = LOCATION_MODE_THROTTLE_REQUESTS_WHEN_SCREEN_OFF, sdkInt = 35))
+    }
+
+    @Test
+    fun `ohne Energiesparmodus, ohne Einschränkung oder mit Sperre nur im Hintergrund zählt er nicht`() {
+        assertFalse(batterySaverLimitsLocation(powerSaveMode = false, locationPowerSaveMode = LOCATION_MODE_GPS_DISABLED_WHEN_SCREEN_OFF, sdkInt = 35))
+        assertFalse(batterySaverLimitsLocation(powerSaveMode = true, locationPowerSaveMode = LOCATION_MODE_NO_CHANGE, sdkInt = 35))
+        assertFalse(batterySaverLimitsLocation(powerSaveMode = true, locationPowerSaveMode = LOCATION_MODE_FOREGROUND_ONLY, sdkInt = 35))
+        assertFalse(batterySaverLimitsLocation(powerSaveMode = true, locationPowerSaveMode = LOCATION_MODE_NO_CHANGE, sdkInt = 28))
+    }
+
+    @Test
+    fun `auf Android 8 zählt jeder Energiesparmodus`() {
+        assertTrue(batterySaverLimitsLocation(powerSaveMode = true, locationPowerSaveMode = LOCATION_MODE_NO_CHANGE, sdkInt = 27))
+        assertTrue(batterySaverLimitsLocation(powerSaveMode = true, locationPowerSaveMode = LOCATION_MODE_FOREGROUND_ONLY, sdkInt = 26))
+        assertFalse(batterySaverLimitsLocation(powerSaveMode = false, locationPowerSaveMode = LOCATION_MODE_NO_CHANGE, sdkInt = 27))
     }
 }
