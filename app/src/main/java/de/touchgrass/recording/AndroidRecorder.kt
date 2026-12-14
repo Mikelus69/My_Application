@@ -7,6 +7,7 @@ import android.content.pm.PackageManager
 import android.hardware.Sensor
 import android.hardware.SensorManager
 import android.os.Build
+import android.os.PowerManager
 import android.util.Log
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
@@ -19,6 +20,7 @@ class AndroidRecorder(private val context: Context, private val tracks: TrackSto
         activityRecognition = Build.VERSION.SDK_INT < Build.VERSION_CODES.Q || granted(Manifest.permission.ACTIVITY_RECOGNITION),
         notifications = NotificationManagerCompat.from(context).areNotificationsEnabled(),
         stepCounter = context.getSystemService(SensorManager::class.java)?.getDefaultSensor(Sensor.TYPE_STEP_COUNTER) != null,
+        batterySaver = batterySaver(),
     )
 
     override fun start(timer: TimerState) {
@@ -42,4 +44,10 @@ class AndroidRecorder(private val context: Context, private val tracks: TrackSto
 
     private fun granted(permission: String): Boolean =
         ContextCompat.checkSelfPermission(context, permission) == PackageManager.PERMISSION_GRANTED
+
+    private fun batterySaver(): Boolean {
+        val power = context.getSystemService(PowerManager::class.java) ?: return false
+        val mode = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) power.locationPowerSaveMode else PowerManager.LOCATION_MODE_NO_CHANGE
+        return batterySaverLimitsLocation(power.isPowerSaveMode, mode, Build.VERSION.SDK_INT)
+    }
 }

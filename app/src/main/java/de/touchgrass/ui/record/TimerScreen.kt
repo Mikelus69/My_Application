@@ -1,6 +1,11 @@
 package de.touchgrass.ui.record
 
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.os.Build
+import android.os.PowerManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
@@ -19,10 +24,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
+import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import de.touchgrass.ui.activities.formatKm
 import de.touchgrass.ui.activities.stepsLabel
@@ -38,6 +46,15 @@ fun TimerScreen(viewModel: TimerViewModel, onOpenForm: () -> Unit, onRecordManua
     val requestPermissions = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { viewModel.start() }
     // Zurück aus den Einstellungen: Hinweise und Live-Werte passen sofort, den Dienst startet MainActivity.onResume mit den neuen Berechtigungen.
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { viewModel.refreshAccess() }
+    val context = LocalContext.current
+    // Den Energiesparmodus stellt man meist über die Schnellleiste um, dabei kommt kein ON_RESUME.
+    LifecycleStartEffect(context, viewModel) {
+        val receiver = object : BroadcastReceiver() {
+            override fun onReceive(receiverContext: Context, intent: Intent) = viewModel.refreshAccess()
+        }
+        ContextCompat.registerReceiver(context, receiver, IntentFilter(PowerManager.ACTION_POWER_SAVE_MODE_CHANGED), ContextCompat.RECEIVER_NOT_EXPORTED)
+        onStopOrDispose { context.unregisterReceiver(receiver) }
+    }
     LaunchedEffect(state.openForm) {
         if (state.openForm) {
             viewModel.onFormOpened()
