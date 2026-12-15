@@ -311,14 +311,14 @@ Der Leitfaden der Schule nennt für die Projektarbeit die Phasen nach DIN 69901,
 | Phase | Umsetzung bei TouchGrass |
 |---|---|
 | Initialisierung | Anmeldung des Themas [Datum der Anmeldung]; Repository am 20.10.2026 auf GitHub angelegt |
-| Definition | Hauptentwurf vom 20.10.2026 mit MVP, Erweiterungen, Abgrenzung, Architektur, Datenmodell und Schnittstelle; eigene Entwürfe für Freunde (02.11.2026) und Fotos (18.11.2026); Entscheidungen zu Strecke und Schritten im Umsetzungsplan (01.12.2026); Entwurf für den Hinweis zum Energiesparmodus (09.12.2026) |
-| Planung | je Meilenstein ein Umsetzungsplan, für die Fotos und für Strecke und Schritte je einer zur Nachbesserung, dazu einer für den Hinweis zum Energiesparmodus, insgesamt 13 Pläne mit 89 Aufgaben |
+| Definition | Hauptentwurf vom 20.10.2026 mit MVP, Erweiterungen, Abgrenzung, Architektur, Datenmodell und Schnittstelle; eigene Entwürfe für Freunde (02.11.2026) und Fotos (18.11.2026); Entscheidungen zu Strecke und Schritten im Umsetzungsplan (01.12.2026); Entwurf für den Hinweis zum Energiesparmodus (09.12.2026); Entwurf für die Einstellungen mit Unterseiten (15.12.2026) |
+| Planung | je Meilenstein ein Umsetzungsplan, für die Fotos und für Strecke und Schritte je einer zur Nachbesserung, dazu einer für den Hinweis zum Energiesparmodus und einer für die Einstellungen mit Unterseiten, insgesamt 14 Pläne mit 93 Aufgaben |
 | Steuerung | Umsetzung Aufgabe für Aufgabe, Kontrolle durch automatisierte Tests und eine Testcheckliste, Anpassung der Meilensteine (siehe 4.2) |
 | Abschluss | Abnahmetest mit zwei Handys am 04.11.2026, Projektdokumentation seit 18.11.2026, Test der Fotos am 01.12.2026; vorgesehen: Abgabe von App, Dokumentation und Präsentation |
 
 Tab. 5: Phasen nach DIN 69901 im Projekt TouchGrass (Eigendarstellung)
 
-Innerhalb dieser Phasen entstand das Produkt schrittweise in Meilensteinen (inkrementelles Vorgehen). Ein Meilenstein ist ein Zwischenziel, das laut Hauptentwurf mit einem vorführbaren Ergebnis endet. Sein Umsetzungsplan zerlegt die Arbeit in Aufgaben mit festen Arbeitsschritten. Für 69 der 89 Aufgaben sehen die Pläne testgetriebenes Vorgehen vor: Zuerst entsteht ein automatisierter Test, der anfangs fehlschlagen muss. Danach wird Programmcode ergänzt, bis der Test besteht. Abgeschlossen wird eine Aufgabe in der Regel mit einem Commit, einem beschriebenen Änderungsschritt in der Versionsverwaltung Git. So bleiben die Schritte einzeln nachvollziehbar.
+Innerhalb dieser Phasen entstand das Produkt schrittweise in Meilensteinen (inkrementelles Vorgehen). Ein Meilenstein ist ein Zwischenziel, das laut Hauptentwurf mit einem vorführbaren Ergebnis endet. Sein Umsetzungsplan zerlegt die Arbeit in Aufgaben mit festen Arbeitsschritten. Für 70 der 93 Aufgaben sehen die Pläne testgetriebenes Vorgehen vor: Zuerst entsteht ein automatisierter Test, der anfangs fehlschlagen muss. Danach wird Programmcode ergänzt, bis der Test besteht. Abgeschlossen wird eine Aufgabe in der Regel mit einem Commit, einem beschriebenen Änderungsschritt in der Versionsverwaltung Git. So bleiben die Schritte einzeln nachvollziehbar.
 
 ### 4.2 Zeitplanung
 

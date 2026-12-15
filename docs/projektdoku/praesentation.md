@@ -10,7 +10,7 @@ Stand 14.12.2026. Dieses Konzept legt Ablauf, Inhalte, Vorführung und Vorbereit
 - **Vorführung:** live mit zwei Handys, die Bilder am Beamer. Eine draußen aufgezeichnete Strecke zeigt das Team gespeichert, im Raum zählt die App nur Schritte. Plan B ist ein Video aus der Generalprobe.
 - **KI-Einsatz:** ein eigener Teil, offen dargestellt.
 - **Folien:** PowerPoint im Format 16:9 mit Sprechernotizen, in den Farben der App. Dazu eine PDF, falls am Beamer kein PowerPoint läuft.
-- **Zahlen:** Stand 02.12.2026, bei Plänen, Aufgaben und Prüfpunkten Stand 14.12.2026. Vor der Präsentation mit der abgegebenen Doku abgleichen, bei Abweichungen die Folien anpassen und neu bauen.
+- **Zahlen:** Stand 02.12.2026, bei Plänen, Aufgaben und Prüfpunkten Stand 15.12.2026. Vor der Präsentation mit der abgegebenen Doku abgleichen, bei Abweichungen die Folien anpassen und neu bauen.
 
 ## Ablauf
 
@@ -76,7 +76,7 @@ Michael, 2 Minuten, 2 Folien.
 
 - **Soll-Ist:** Die Folie „Lieferumfang“ aus Teil 1 kommt mit Haken wieder, jedes Kriterium mit Meilenstein und Datum: M1 Konten (20.10.), M2 Aktivitäten und M3 Timer und Karte (21.10.), M4 Erfolge (26.10.), M5 Statistik (27.10.), M6 Betrieb in der Cloud (27.10. bis 02.11.), M7 Freunde (02. bis 03.11.), M8 Fotos (18. bis 30.11.), M9 Strecke und Schritte (01. bis 02.12.). Strecke und Schritte bekommen einen Kreis statt eines Hakens: Umgesetzt sind sie, aber im Energiesparmodus wird die Strecke ungenau. Beim ersten Test auf dem Galaxy A34 wich sie stellenweise deutlich vom Weg ab. Eine Messung am 09.12. auf demselben Handy zeigte die Ursache: Im Energiesparmodus schaltete Android das GPS ab, solange der Bildschirm aus war, und die App bekam nur Standorte aus WLAN und Mobilfunk, im Median 30 m ungenau. Ohne Energiesparmodus folgte die Strecke dem Weg. Seit einem Nachtrag zu M9 zeigt der Timer deshalb bei einer Aufzeichnung mit Strecke einen Hinweis, wenn der Energiesparmodus den Standort einschränkt: „Im Energiesparmodus wird die Strecke ungenau, solange der Bildschirm aus ist.“
 - **Nicht live gezeigt:** Registrieren mit Fehlermeldungen, Foto hochladen, Passwort ändern, Abmelden und Konto löschen. Diese Abläufe prüft die Testcheckliste (Doku, Anhang C).
-- **Vorgehen:** Phasen nach DIN 69901, wie der Leitfaden sie nennt (Tab. 5). Das Produkt entstand vom 20.10. bis 02.12.2026 in den Meilensteinen M0 bis M9, jeder mit einem vorführbaren Ergebnis (Zeitstrahl Abb. 3). Vor dem Code stand ein Entwurf, je Meilenstein ein Umsetzungsplan, dazu zwei zur Nachbesserung und einer für den Hinweis zum Energiesparmodus, zusammen 13 Pläne mit 89 Aufgaben. Für 69 Aufgaben sehen die Pläne vor, erst einen Test zu schreiben, der fehlschlägt, und danach den Code. Eine Aufgabe endete in der Regel mit einem Commit.
+- **Vorgehen:** Phasen nach DIN 69901, wie der Leitfaden sie nennt (Tab. 5). Das Produkt entstand vom 20.10. bis 02.12.2026 in den Meilensteinen M0 bis M9, jeder mit einem vorführbaren Ergebnis (Zeitstrahl Abb. 3). Vor dem Code stand ein Entwurf, je Meilenstein ein Umsetzungsplan, dazu zwei zur Nachbesserung, einer für den Hinweis zum Energiesparmodus und einer für die Einstellungen, zusammen 14 Pläne mit 93 Aufgaben. Für 70 Aufgaben sehen die Pläne vor, erst einen Test zu schreiben, der fehlschlägt, und danach den Code. Eine Aufgabe endete in der Regel mit einem Commit.
 - **Offen gesagt:** Einen Zeitplan mit Terminen gab es nicht (siehe Teil 7).
 - **Aufgabenverteilung:** [nach der Ergänzung von Doku 4.4 einsetzen, mit Michaels Änderung vom 01.12.: Die Screens laden ihre Daten gleichzeitig.]
 

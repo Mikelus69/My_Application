@@ -203,15 +203,15 @@ Punkt: M7 Freunde | 02.–03.11.
 Punkt: Abnahmetest | 04.11.
 Punkt: M8 Fotos | 18.–30.11.
 Punkt: M9 Strecke | 01.–02.12.
-Kennzahl: 13 | Umsetzungspläne
-Kennzahl: 89 | Aufgaben in den Plänen
-Kennzahl: 69 | davon mit Test zuerst
+Kennzahl: 14 | Umsetzungspläne
+Kennzahl: 93 | Aufgaben in den Plänen
+Kennzahl: 70 | davon mit Test zuerst
 Zusatz: Phasen nach DIN 69901: Initialisierung, Definition, Planung, Steuerung, Abschluss
 Notizen:
 Michael · 1:10
 Wie sind wir vorgegangen? Der Leitfaden der Schule nennt die Phasen nach DIN 69901, der Norm zum Projektmanagement. Darin entstand TouchGrass vom 20. Oktober bis 2. Dezember in zehn Meilensteinen. Nach M7 folgte am 4. November der Abnahmetest, ein Test aller damaligen Funktionen mit zwei Handys.
 
-Vor dem Code stand ein Entwurf. Für jeden Meilenstein gab es einen Umsetzungsplan, dazu zwei zur Nachbesserung und einen für den Hinweis zum Energiesparmodus, zusammen 13 Pläne mit 89 Aufgaben. Für 69 davon sehen die Pläne vor, erst einen Test zu schreiben, der fehlschlägt, und danach den Code. Eine Aufgabe endete in der Regel mit einem Commit, also einem beschriebenen Änderungsschritt in der Versionsverwaltung Git.
+Vor dem Code stand ein Entwurf. Für jeden Meilenstein gab es einen Umsetzungsplan, dazu zwei zur Nachbesserung, einen für den Hinweis zum Energiesparmodus und einen für die Einstellungen, zusammen 14 Pläne mit 93 Aufgaben. Für 70 davon sehen die Pläne vor, erst einen Test zu schreiben, der fehlschlägt, und danach den Code. Eine Aufgabe endete in der Regel mit einem Commit, also einem beschriebenen Änderungsschritt in der Versionsverwaltung Git.
 
 Offen gesagt: Einen Zeitplan mit Terminen gab es nicht.
 
