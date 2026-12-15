@@ -27,6 +27,8 @@ data class SettingsUiState(
     val fieldErrors: Map<String, String> = emptyMap(),
     val message: String? = null,
     val error: String? = null,
+    val saved: UserDto? = null,
+    val done: Boolean = false,
 )
 
 class SettingsViewModel(private val api: SportApi, private val session: AuthSession) : ViewModel() {
@@ -75,12 +77,35 @@ class SettingsViewModel(private val api: SportApi, private val session: AuthSess
         }
     }
 
+    fun startEditing() {
+        val user = _state.value.saved ?: return
+        showProfile(user)
+        _state.update { it.copy(oldPassword = "", newPassword = "", fieldErrors = emptyMap(), message = null, error = null, done = false) }
+    }
+
+    fun saveGoal() {
+        val current = _state.value
+        val target = current.goalTarget.trim().toIntOrNull()
+            ?: return showFieldError("goalTarget", "Bitte eine ganze Zahl eingeben.")
+        saveAndClose(UpdateMeRequest(goalType = current.goalType, goalTarget = target))
+    }
+
+    fun saveWeight() {
+        val weightText = _state.value.weight.trim()
+        if (weightText.isEmpty()) return _state.update { it.copy(done = true) }
+        val weight = weightText.replace(',', '.').toDoubleOrNull()
+            ?: return showFieldError("weightKg", "Bitte eine Zahl eingeben, z. B. 78,5.")
+        saveAndClose(UpdateMeRequest(weightKg = weight))
+    }
+
+    fun onDoneHandled() = _state.update { it.copy(done = false) }
+
     fun changePassword() {
         val current = _state.value
         viewModelScope.launch {
             try {
                 apiCall { api.changePassword(ChangePasswordRequest(current.oldPassword, current.newPassword)) }
-                _state.update { it.copy(oldPassword = "", newPassword = "", message = "Passwort geändert.") }
+                _state.update { it.copy(oldPassword = "", newPassword = "", message = "Passwort geändert.", done = true) }
             } catch (e: ApiException) {
                 showError(e)
             }
@@ -102,8 +127,20 @@ class SettingsViewModel(private val api: SportApi, private val session: AuthSess
         }
     }
 
+    private fun saveAndClose(request: UpdateMeRequest) {
+        viewModelScope.launch {
+            try {
+                showProfile(apiCall { api.updateMe(request) })
+                _state.update { it.copy(message = "Gespeichert.", done = true) }
+            } catch (e: ApiException) {
+                showError(e)
+            }
+        }
+    }
+
     private fun showProfile(user: UserDto) = _state.update {
         it.copy(
+            saved = user,
             loading = false,
             weight = user.weightKg?.let(::formatWeight) ?: "",
             goalType = user.goalType,

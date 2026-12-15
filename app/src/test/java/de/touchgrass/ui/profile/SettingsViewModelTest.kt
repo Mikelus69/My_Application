@@ -15,6 +15,7 @@ import kotlinx.coroutines.CoroutineScope
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import java.io.IOException
@@ -30,7 +31,7 @@ class SettingsViewModelTest {
         override suspend fun me() = user
         override suspend fun updateMe(body: UpdateMeRequest): UserDto {
             sentUpdate = body
-            return user.copy(weightKg = body.weightKg, goalType = body.goalType ?: user.goalType, goalTarget = body.goalTarget ?: user.goalTarget)
+            return user.copy(weightKg = body.weightKg ?: user.weightKg, goalType = body.goalType ?: user.goalType, goalTarget = body.goalTarget ?: user.goalTarget)
         }
     }
 
@@ -41,6 +42,7 @@ class SettingsViewModelTest {
         val state = viewModel.state.value
         assertFalse(state.loading)
         assertEquals("78,5", state.weight)
+        assertEquals(78.5, state.saved?.weightKg)
         assertEquals(GoalType.ACTIVITIES, state.goalType)
         assertEquals("4", state.goalTarget)
     }
@@ -75,10 +77,11 @@ class SettingsViewModelTest {
         val viewModel = SettingsViewModel(api, session)
 
         viewModel.onWeightChange("viel")
-        viewModel.saveProfile()
+        viewModel.saveWeight()
 
         assertEquals("Bitte eine Zahl eingeben, z. B. 78,5.", viewModel.state.value.fieldErrors["weightKg"])
         assertNull(api.sentUpdate)
+        assertFalse(viewModel.state.value.done)
     }
 
     @Test
@@ -94,6 +97,7 @@ class SettingsViewModelTest {
         viewModel.changePassword()
 
         assertEquals("Das bisherige Passwort ist falsch.", viewModel.state.value.fieldErrors["oldPassword"])
+        assertFalse(viewModel.state.value.done)
     }
 
     @Test
@@ -121,5 +125,141 @@ class SettingsViewModelTest {
 
         assertNull(viewModel.state.value.loadError)
         assertEquals("200", viewModel.state.value.goalTarget)
+    }
+
+    @Test
+    fun `Gewicht speichern schickt nur das Gewicht mit Punkt statt Komma`() {
+        val api = Api()
+        val viewModel = SettingsViewModel(api, session)
+
+        viewModel.onWeightChange("80,5")
+        viewModel.saveWeight()
+
+        assertEquals(UpdateMeRequest(weightKg = 80.5), api.sentUpdate)
+        val state = viewModel.state.value
+        assertEquals(80.5, state.saved?.weightKg)
+        assertEquals("Gespeichert.", state.message)
+        assertTrue(state.done)
+    }
+
+    @Test
+    fun `Wochenziel speichern schickt nur Zielart und Zahl`() {
+        val api = Api()
+        val viewModel = SettingsViewModel(api, session)
+
+        viewModel.onGoalTypeChange(GoalType.ACTIVITIES)
+        viewModel.onGoalTargetChange("4")
+        viewModel.saveGoal()
+
+        assertEquals(UpdateMeRequest(goalType = GoalType.ACTIVITIES, goalTarget = 4), api.sentUpdate)
+        val state = viewModel.state.value
+        assertEquals(4, state.saved?.goalTarget)
+        assertEquals("Gespeichert.", state.message)
+        assertTrue(state.done)
+    }
+
+    @Test
+    fun `leeres Gewicht schickt nichts und schließt die Unterseite`() {
+        val api = Api()
+        val viewModel = SettingsViewModel(api, session)
+
+        viewModel.saveWeight()
+
+        assertNull(api.sentUpdate)
+        assertNull(viewModel.state.value.message)
+        assertTrue(viewModel.state.value.done)
+    }
+
+    @Test
+    fun `Wochenziel ohne ganze Zahl ergibt einen Feldfehler ohne Serveraufruf`() {
+        val api = Api()
+        val viewModel = SettingsViewModel(api, session)
+
+        viewModel.onGoalTargetChange("viel")
+        viewModel.saveGoal()
+
+        assertEquals("Bitte eine ganze Zahl eingeben.", viewModel.state.value.fieldErrors["goalTarget"])
+        assertNull(api.sentUpdate)
+        assertFalse(viewModel.state.value.done)
+    }
+
+    @Test
+    fun `Fehler beim Speichern lässt die Unterseite offen`() {
+        val offline = object : Api() {
+            override suspend fun updateMe(body: UpdateMeRequest): UserDto = throw IOException("offline")
+        }
+        val viewModel = SettingsViewModel(offline, session)
+
+        viewModel.onGoalTargetChange("200")
+        viewModel.saveGoal()
+
+        assertEquals("Server nicht erreichbar", viewModel.state.value.error)
+        assertFalse(viewModel.state.value.done)
+    }
+
+    @Test
+    fun `Öffnen einer Unterseite verwirft nicht gespeicherte Eingaben`() {
+        val viewModel = SettingsViewModel(Api(testUser.copy(weightKg = 78.5)), session)
+        viewModel.onWeightChange("")
+        viewModel.saveWeight()
+        assertTrue(viewModel.state.value.done)
+        viewModel.onWeightChange("viel")
+        viewModel.saveWeight()
+        viewModel.onGoalTargetChange("300")
+        viewModel.onOldPasswordChange("geheim123")
+        viewModel.onNewPasswordChange("nochgeheimer456")
+
+        viewModel.startEditing()
+
+        val state = viewModel.state.value
+        assertEquals("78,5", state.weight)
+        assertEquals("150", state.goalTarget)
+        assertEquals("", state.oldPassword)
+        assertEquals("", state.newPassword)
+        assertEquals(emptyMap<String, String>(), state.fieldErrors)
+        assertNull(state.message)
+        assertNull(state.error)
+        assertFalse(state.done)
+    }
+
+    @Test
+    fun `geändertes Passwort leert die Felder und schließt die Unterseite`() {
+        val api = object : Api() {
+            override suspend fun changePassword(body: ChangePasswordRequest) = Unit
+        }
+        val viewModel = SettingsViewModel(api, session)
+        viewModel.onOldPasswordChange("geheim123")
+        viewModel.onNewPasswordChange("nochgeheimer456")
+
+        viewModel.changePassword()
+
+        val state = viewModel.state.value
+        assertEquals("", state.oldPassword)
+        assertEquals("", state.newPassword)
+        assertEquals("Passwort geändert.", state.message)
+        assertTrue(state.done)
+    }
+
+    @Test
+    fun `das Signal zum Schließen gilt nur einmal`() {
+        val viewModel = SettingsViewModel(Api(), session)
+        viewModel.saveWeight()
+
+        viewModel.onDoneHandled()
+
+        assertFalse(viewModel.state.value.done)
+    }
+
+    @Test
+    fun `Wochenziel in der Übersicht`() {
+        assertEquals("150 Minuten pro Woche", goalSummary(GoalType.MINUTES, 150))
+        assertEquals("4 Aktivitäten pro Woche", goalSummary(GoalType.ACTIVITIES, 4))
+        assertEquals("2000 kcal pro Woche", goalSummary(GoalType.KCAL, 2000))
+    }
+
+    @Test
+    fun `Gewicht in der Übersicht`() {
+        assertEquals("78,5 kg", weightSummary(78.5))
+        assertEquals("Nicht angegeben", weightSummary(null))
     }
 }
