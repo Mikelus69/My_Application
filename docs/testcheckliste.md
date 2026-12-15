@@ -15,7 +15,7 @@ Von oben nach unten durchgehen, vor jeder Abgabe und vor der Präsentation. Die 
 - [ ] „Noch kein Konto? Registrieren“: Benutzername `lisa_k` mit sonst gültigen Angaben → „Dieser Benutzername ist schon vergeben.“ am Feld. Eigener Benutzername, aber Passwort mit weniger als 8 Zeichen → Fehlermeldung am Passwortfeld.
 - [ ] Mit gültigen Angaben „Konto anlegen“ → die App öffnet die 🗺️ Karte.
 - [ ] 👤 Profil: Benutzername, E-Mail, „Diese Woche: 0 Aktivitäten · 0 min · ~0 kcal“, „Gewicht: nicht angegeben – …“, „Wochenziel: 150 Minuten“ und „✅ Server erreichbar …“.
-- [ ] ⚙️ Einstellungen: Gewicht `78,5`, Wochenziel `60` Minuten, „Speichern“ → „Gespeichert.“ Zurück im Profil stehen „Gewicht: 78,5 kg“ und „Wochenziel: 60 Minuten“.
+- [ ] ⚙️ Einstellungen: Unter „Training“ stehen „150 Minuten pro Woche“ und „Nicht angegeben“. „Körpergewicht“ → `78,5` → „Speichern“ → zurück in der Übersicht stehen „Gespeichert.“ und „78,5 kg“. „Wochenziel“ → `60` → „Speichern“ → „60 Minuten pro Woche“. Zurück im Profil stehen „Gewicht: 78,5 kg“ und „Wochenziel: 60 Minuten“.
 
 ## 2. Aktivität mit Timer
 
@@ -105,7 +105,7 @@ Zum Durchgehen ist das erste Handy etwa zehn Minuten draußen, sein Standort ist
 
 ## 10. Passwort, Abmelden, Konto löschen
 
-- [ ] ⚙️ Einstellungen: „Passwort ändern“ mit falschem bisherigen Passwort → „Das bisherige Passwort ist falsch.“ am Feld. Mit dem richtigen → „Passwort geändert.“
+- [ ] ⚙️ Einstellungen → „Passwort ändern“ mit falschem bisherigen Passwort → „Das bisherige Passwort ist falsch.“ am Feld, die Seite bleibt offen. Mit dem richtigen → zurück in der Übersicht steht „Passwort geändert.“
 - [ ] „Abmelden“ → „Anmelden“. Mit dem neuen Passwort anmelden → klappt.
 - [ ] „Konto löschen“ → Rückfrage „Konto löschen?“ → „Löschen“ → zurück bei „Anmelden“. Anmelden mit den alten Daten → „Benutzername/E-Mail oder Passwort ist falsch.“
 

@@ -1,6 +1,6 @@
 # TouchGrass – Übergabe
 
-Stand: 14.12.2026. Diese Datei fasst zusammen, was jemand braucht, um in einem neuen Chat oder als neue Person nahtlos weiterzumachen. Sie wird bei jedem größeren Schritt aktualisiert.
+Stand: 15.12.2026. Diese Datei fasst zusammen, was jemand braucht, um in einem neuen Chat oder als neue Person nahtlos weiterzumachen. Sie wird bei jedem größeren Schritt aktualisiert.
 
 **Für einen neuen Chat:** „Wir arbeiten an TouchGrass weiter. Lies zuerst `CLAUDE.md` und `docs/uebergabe.md`, dann machen wir mit dem ersten Punkt unter ‚Nächste Schritte‘ weiter.“
 
@@ -22,9 +22,10 @@ Abzugeben sind die laufende App, eine Projektdokumentation und eine Präsentatio
 - **Fertig und auf zwei Handys getestet:** das MVP aus Konten, Aktivitäten, Timer und Karte, Erfolgen, Statistik und Betrieb in der Cloud, dazu die Erweiterungen Freunde und Fotos.
 - **Gebaut, erst kurz auf einem Handy getestet:** Strecke und Schritte (M9), zusammengeführt mit Michaels Änderung vom 01.12.: Screens laden ihre Daten gleichzeitig, die Sportarten einmal pro Start.
 - **Gebaut, noch nicht auf den Handys getestet:** als Nachtrag zu M9 ein Hinweis im Timer, wenn der Energiesparmodus den Standort einschränkt. Laut einer Messung am 09.12. auf dem A34 war der Energiesparmodus die Ursache der ungenauen Strecke.
+- **Gebaut, im Emulator geprüft:** Die Einstellungen sind eine Übersicht mit Unterseiten für Wochenziel, Körpergewicht und Passwort.
 - **Zwischen Freunden und Fotos dazugekommen:** Sportart-Auswahl mit Live-Suche, 25 Sportarten, Health-Check mit laufendem Commit, Tests der Wochengrenzen, App-Farben aus dem Logo. Michaels Speichern einer Aktivität in einer Transaktion vom 24.11. ist seit dem 08.12. per Pull Request in `master`.
 - **Begonnen:** die Projektdokumentation für die Berufsschule und die Präsentation, deren Konzept und Folien stehen.
-- **Tests:** 161 im Backend und 217 in der App, alle grün.
+- **Tests:** 161 im Backend und 226 in der App, alle grün.
 
 ## Erledigt
 
@@ -47,6 +48,7 @@ Abzugeben sind die laufende App, eine Projektdokumentation und eine Präsentatio
 | Transaktion beim Speichern | 23.11. (Commit 24.11., in `master` seit 08.12.) | Anlegen einer Aktivität als eine Transaktion mit Sperre auf die Person: Scheitert ein Schritt, bleibt nichts gespeichert, und kein Bonus wird doppelt vergeben | – |
 | M9 Strecke und Schritte | 01.12. bis 02.12. | Strecke per GPS und Schritte per Schrittzähler je nach Sportart in einem Hintergrunddienst mit Benachrichtigung, Migration V9, Distanz und Schritte in Timer, Formular, Details, Karte und Statistik, die Distanz auch im Verlauf, vier neue Achievements; ohne eigenen Entwurf, die Entscheidungen stehen im Plan; nach der Gesamtprüfung nachgebessert: Karten-Fenster gibt die Karte frei, ein verspäteter Start des Dienstes zeichnet nicht weiter, Tests geschärft | `plans/2026-12-01-m9-strecke-schritte.md`, `plans/2026-12-02-m9-nachbesserung.md` |
 | Hinweis zum Energiesparmodus | 09.12. bis 14.12. | Nachtrag zu M9 nach der Messung vom 09.12.: Schränkt der Energiesparmodus den Standort ein, zeigt der Timer bei einer Aufzeichnung mit Strecke „Im Energiesparmodus wird die Strecke ungenau, solange der Bildschirm aus ist.“ Beim Umschalten des Energiesparmodus erscheint und verschwindet der Hinweis sofort, solange der Timer zu sehen ist; Backend und API bleiben unverändert | `specs/2026-12-09-hinweis-energiesparmodus-design.md`, `plans/2026-12-09-m9-hinweis-energiesparmodus.md` |
+| Einstellungen mit Unterseiten | 15.12. | Übersicht mit den gespeicherten Werten in den Abschnitten Training und Konto, eigene Unterseiten für Wochenziel, Körpergewicht und Passwort, keine Emojis | `plans/2026-12-15-einstellungen-unterseiten.md` |
 
 Die Pläne liegen unter `docs/superpowers/plans/`, die Entwürfe unter `docs/superpowers/specs/`.
 
@@ -131,11 +133,13 @@ Die Pläne liegen unter `docs/superpowers/plans/`, die Entwürfe unter `docs/sup
 | `docs/superpowers/specs/2026-11-02-freunde-design.md` | Entwurf Freunde |
 | `docs/superpowers/specs/2026-11-18-fotos-design.md` | Entwurf Fotos |
 | `docs/superpowers/specs/2026-12-09-hinweis-energiesparmodus-design.md` | Entwurf Hinweis zum Energiesparmodus, Nachtrag zu M9, mit dem Befund der Messung vom 09.12. |
+| `docs/superpowers/specs/2026-12-15-einstellungen-unterseiten-design.md` | Entwurf Einstellungen mit Unterseiten |
 | `docs/superpowers/plans/` | Umsetzungspläne M0 bis M9 |
 | `docs/superpowers/plans/2026-12-01-m9-strecke-schritte.md` | Plan M9 Strecke und Schritte mit allen Entscheidungen dazu, einen eigenen Entwurf gibt es nicht |
 | `docs/superpowers/plans/2026-12-02-m9-nachbesserung.md` | Plan der Nachbesserung M9 nach der Gesamtprüfung |
 | `docs/superpowers/plans/2026-12-08-folien.md` | Plan für die Folien der Präsentation |
 | `docs/superpowers/plans/2026-12-09-m9-hinweis-energiesparmodus.md` | Plan Hinweis zum Energiesparmodus, Nachtrag zu M9 |
+| `docs/superpowers/plans/2026-12-15-einstellungen-unterseiten.md` | Plan Einstellungen mit Unterseiten |
 | `docs/api.md` | API-Vertrag zwischen App und Backend |
 | `docs/testcheckliste.md` | Test von Hand mit zwei Handys |
 | `docs/projektdoku/dokumentation.md` | Projektdokumentation für die Berufsschule, gegliedert nach dem Leitfaden |
