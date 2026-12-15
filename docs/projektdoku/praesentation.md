@@ -1,6 +1,6 @@
 # Präsentation TouchGrass – Konzept
 
-Stand 14.12.2026. Dieses Konzept legt Ablauf, Inhalte, Vorführung und Vorbereitung der Präsentation fest, die Folien setzen es um (Abschnitt „Folien“). Laut Leitfaden stellt die Präsentation Arbeit und Ergebnis dem Kunden vor (siehe `vorgaben.md`).
+Stand 15.12.2026. Dieses Konzept legt Ablauf, Inhalte, Vorführung und Vorbereitung der Präsentation fest, die Folien setzen es um (Abschnitt „Folien“). Laut Leitfaden stellt die Präsentation Arbeit und Ergebnis dem Kunden vor (siehe `vorgaben.md`).
 
 ## Rahmen
 

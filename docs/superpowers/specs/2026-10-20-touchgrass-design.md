@@ -71,7 +71,7 @@ Die JSON-Datenklassen existieren in App und Backend je einmal. Verbindlich ist `
 | Sprache/UI | Kotlin, Jetpack Compose, Material 3 |
 | Paket / Name | `de.touchgrass`, App-Name „TouchGrass“ |
 | Navigation | Navigation Compose, Bottom-Bar mit 4 Tabs |
-| Zustand | Ein ViewModel je Screen, Zustand als `StateFlow` |
+| Zustand | Ein ViewModel je Screen, Zustand als `StateFlow`; Übersicht und Unterseiten der Einstellungen teilen sich eines |
 | Abhängigkeiten | Kein DI-Framework, ein `AppContainer` erzeugt OkHttp-Client, API-Client, Bildlader, `TokenStore`, `TimerStore`, `TrackStore` und `Recorder` einmal |
 | HTTP | Retrofit + kotlinx.serialization, ein OkHttp-Interceptor setzt `Authorization: Bearer <JWT>` |
 | Laden | Braucht ein Screen mehrere Antworten, stellt er die Anfragen gleichzeitig. Die Sportarten holt die App einmal pro Start und behält sie im Speicher, eine neue Sportart und geänderte Kennzeichen für Strecke und Schritte erscheinen also nach dem nächsten Start |
