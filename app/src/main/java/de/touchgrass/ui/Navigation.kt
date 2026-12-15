@@ -14,10 +14,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavBackStackEntry
+import androidx.navigation.NavController
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -39,10 +41,13 @@ import de.touchgrass.ui.friends.FriendsScreen
 import de.touchgrass.ui.friends.FriendsViewModel
 import de.touchgrass.ui.map.MapScreen
 import de.touchgrass.ui.map.MapViewModel
+import de.touchgrass.ui.profile.PasswordScreen
 import de.touchgrass.ui.profile.ProfileScreen
 import de.touchgrass.ui.profile.ProfileViewModel
 import de.touchgrass.ui.profile.SettingsScreen
 import de.touchgrass.ui.profile.SettingsViewModel
+import de.touchgrass.ui.profile.WeeklyGoalScreen
+import de.touchgrass.ui.profile.WeightScreen
 import de.touchgrass.ui.record.RecordScreen
 import de.touchgrass.ui.record.RecordViewModel
 import de.touchgrass.ui.record.TimerScreen
@@ -61,7 +66,11 @@ import kotlinx.serialization.Serializable
 @Serializable object ProfileGraph
 @Serializable object ProfileRoute
 @Serializable object FriendsRoute
+@Serializable object SettingsGraph
 @Serializable object SettingsRoute
+@Serializable object WeeklyGoalRoute
+@Serializable object WeightRoute
+@Serializable object PasswordRoute
 @Serializable object StatsRoute
 @Serializable object HistoryRoute
 @Serializable data class ActivityDetailRoute(val id: Long)
@@ -80,6 +89,13 @@ internal inline fun <reified T : Any> NavGraphBuilder.screen(noinline content: @
     composable<T> { entry ->
         Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) { content(entry) }
     }
+}
+
+// Übersicht und Unterseiten teilen sich ein ViewModel am Eintrag des Graphen: Die Übersicht zeigt gespeicherte Werte ohne neues Laden.
+@Composable
+private fun settingsViewModel(navController: NavController, container: AppContainer, entry: NavBackStackEntry): SettingsViewModel {
+    val graphEntry = remember(entry) { navController.getBackStackEntry<SettingsGraph>() }
+    return viewModel(graphEntry) { SettingsViewModel(container.api, container.session) }
 }
 
 @Composable
@@ -169,7 +185,7 @@ fun TouchGrassNavigation(container: AppContainer, openTimer: Boolean = false, on
                         onOpenFriends = { navController.navigate(FriendsRoute) },
                         onOpenStats = { navController.navigate(StatsRoute) },
                         onOpenHistory = { navController.navigate(HistoryRoute) },
-                        onOpenSettings = { navController.navigate(SettingsRoute) },
+                        onOpenSettings = { navController.navigate(SettingsGraph) },
                         extra = { ServerStatusCard(container.api) },
                     )
                 }
@@ -185,11 +201,34 @@ fun TouchGrassNavigation(container: AppContainer, openTimer: Boolean = false, on
                         onBack = { navController.popBackStack() },
                     )
                 }
-                screen<SettingsRoute> {
-                    SettingsScreen(
-                        viewModel = viewModel { SettingsViewModel(container.api, container.session) },
-                        onBack = { navController.popBackStack() },
-                    )
+                navigation<SettingsGraph>(startDestination = SettingsRoute) {
+                    screen<SettingsRoute> { entry ->
+                        SettingsScreen(
+                            viewModel = settingsViewModel(navController, container, entry),
+                            onBack = { navController.popBackStack() },
+                            onOpenGoal = { navController.navigate(WeeklyGoalRoute) },
+                            onOpenWeight = { navController.navigate(WeightRoute) },
+                            onOpenPassword = { navController.navigate(PasswordRoute) },
+                        )
+                    }
+                    screen<WeeklyGoalRoute> { entry ->
+                        WeeklyGoalScreen(
+                            viewModel = settingsViewModel(navController, container, entry),
+                            onBack = { navController.popBackStack() },
+                        )
+                    }
+                    screen<WeightRoute> { entry ->
+                        WeightScreen(
+                            viewModel = settingsViewModel(navController, container, entry),
+                            onBack = { navController.popBackStack() },
+                        )
+                    }
+                    screen<PasswordRoute> { entry ->
+                        PasswordScreen(
+                            viewModel = settingsViewModel(navController, container, entry),
+                            onBack = { navController.popBackStack() },
+                        )
+                    }
                 }
                 screen<HistoryRoute> {
                     HistoryScreen(

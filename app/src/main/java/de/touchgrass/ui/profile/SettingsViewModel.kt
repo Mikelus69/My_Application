@@ -10,6 +10,7 @@ import de.touchgrass.data.dto.ChangePasswordRequest
 import de.touchgrass.data.dto.GoalType
 import de.touchgrass.data.dto.UpdateMeRequest
 import de.touchgrass.data.dto.UserDto
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -34,6 +35,7 @@ data class SettingsUiState(
 class SettingsViewModel(private val api: SportApi, private val session: AuthSession) : ViewModel() {
     private val _state = MutableStateFlow(SettingsUiState())
     val state: StateFlow<SettingsUiState> = _state.asStateFlow()
+    private var request: Job? = null
 
     init {
         load()
@@ -60,23 +62,6 @@ class SettingsViewModel(private val api: SportApi, private val session: AuthSess
 
     fun onNewPasswordChange(value: String) = edit("newPassword") { copy(newPassword = value) }
 
-    fun saveProfile() {
-        val current = _state.value
-        val weightText = current.weight.trim()
-        val weight = if (weightText.isEmpty()) null else weightText.replace(',', '.').toDoubleOrNull()
-            ?: return showFieldError("weightKg", "Bitte eine Zahl eingeben, z. B. 78,5.")
-        val target = current.goalTarget.trim().toIntOrNull()
-            ?: return showFieldError("goalTarget", "Bitte eine ganze Zahl eingeben.")
-        viewModelScope.launch {
-            try {
-                showProfile(apiCall { api.updateMe(UpdateMeRequest(weight, current.goalType, target)) })
-                _state.update { it.copy(message = "Gespeichert.") }
-            } catch (e: ApiException) {
-                showError(e)
-            }
-        }
-    }
-
     fun startEditing() {
         val user = _state.value.saved ?: return
         showProfile(user)
@@ -101,8 +86,9 @@ class SettingsViewModel(private val api: SportApi, private val session: AuthSess
     fun onDoneHandled() = _state.update { it.copy(done = false) }
 
     fun changePassword() {
+        if (request?.isActive == true) return
         val current = _state.value
-        viewModelScope.launch {
+        request = viewModelScope.launch {
             try {
                 apiCall { api.changePassword(ChangePasswordRequest(current.oldPassword, current.newPassword)) }
                 _state.update { it.copy(oldPassword = "", newPassword = "", message = "Passwort geändert.", done = true) }
@@ -127,10 +113,11 @@ class SettingsViewModel(private val api: SportApi, private val session: AuthSess
         }
     }
 
-    private fun saveAndClose(request: UpdateMeRequest) {
-        viewModelScope.launch {
+    private fun saveAndClose(body: UpdateMeRequest) {
+        if (request?.isActive == true) return
+        request = viewModelScope.launch {
             try {
-                showProfile(apiCall { api.updateMe(request) })
+                showProfile(apiCall { api.updateMe(body) })
                 _state.update { it.copy(message = "Gespeichert.", done = true) }
             } catch (e: ApiException) {
                 showError(e)

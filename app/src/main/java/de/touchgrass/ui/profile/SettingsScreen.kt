@@ -1,20 +1,17 @@
 package de.touchgrass.ui.profile
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -23,15 +20,18 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import de.touchgrass.data.dto.GoalType
-import de.touchgrass.ui.components.FormField
 import de.touchgrass.ui.components.LoadingIndicator
 
 @Composable
-fun SettingsScreen(viewModel: SettingsViewModel, onBack: () -> Unit) {
+fun SettingsScreen(
+    viewModel: SettingsViewModel,
+    onBack: () -> Unit,
+    onOpenGoal: () -> Unit,
+    onOpenWeight: () -> Unit,
+    onOpenPassword: () -> Unit,
+) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     var confirmDelete by remember { mutableStateOf(false) }
 
@@ -53,34 +53,47 @@ fun SettingsScreen(viewModel: SettingsViewModel, onBack: () -> Unit) {
         state.message?.let { Text(it, color = MaterialTheme.colorScheme.primary) }
         state.error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
 
-        Text("Profil", style = MaterialTheme.typography.titleMedium)
-        FormField(state.weight, viewModel::onWeightChange, "Körpergewicht in kg (freiwillig)", state.fieldErrors["weightKg"], KeyboardType.Decimal)
-        Text("Wochenziel")
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            GoalType.entries.forEach { type ->
-                FilterChip(
-                    selected = state.goalType == type,
-                    onClick = { viewModel.onGoalTypeChange(type) },
-                    label = { Text(type.label()) },
-                )
-            }
+        state.saved?.let { saved ->
+            Text("Training", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
+            ListItem(
+                headlineContent = { Text("Wochenziel") },
+                supportingContent = { Text(goalSummary(saved.goalType, saved.goalTarget)) },
+                trailingContent = { Text("›") },
+                modifier = Modifier.clickable {
+                    viewModel.startEditing()
+                    onOpenGoal()
+                },
+            )
+            ListItem(
+                headlineContent = { Text("Körpergewicht") },
+                supportingContent = { Text(weightSummary(saved.weightKg)) },
+                trailingContent = { Text("›") },
+                modifier = Modifier.clickable {
+                    viewModel.startEditing()
+                    onOpenWeight()
+                },
+            )
+
+            Text("Konto", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
+            ListItem(
+                headlineContent = { Text("Passwort ändern") },
+                trailingContent = { Text("›") },
+                modifier = Modifier.clickable {
+                    viewModel.startEditing()
+                    onOpenPassword()
+                },
+            )
+            ListItem(
+                headlineContent = { Text("Abmelden") },
+                modifier = Modifier.clickable(onClick = viewModel::logOut),
+            )
+
+            Spacer(Modifier.height(16.dp))
+            ListItem(
+                headlineContent = { Text("Konto löschen", color = MaterialTheme.colorScheme.error) },
+                modifier = Modifier.clickable { confirmDelete = true },
+            )
         }
-        FormField(state.goalTarget, viewModel::onGoalTargetChange, "${state.goalType.label()} pro Woche", state.fieldErrors["goalTarget"], KeyboardType.Number)
-        Button(onClick = viewModel::saveProfile, modifier = Modifier.fillMaxWidth()) { Text("Speichern") }
-
-        HorizontalDivider()
-        Text("Passwort ändern", style = MaterialTheme.typography.titleMedium)
-        FormField(state.oldPassword, viewModel::onOldPasswordChange, "Bisheriges Passwort", state.fieldErrors["oldPassword"], isPassword = true)
-        FormField(state.newPassword, viewModel::onNewPasswordChange, "Neues Passwort (mind. 8 Zeichen)", state.fieldErrors["newPassword"], isPassword = true)
-        Button(onClick = viewModel::changePassword, modifier = Modifier.fillMaxWidth()) { Text("Passwort ändern") }
-
-        HorizontalDivider()
-        OutlinedButton(onClick = viewModel::logOut, modifier = Modifier.fillMaxWidth()) { Text("Abmelden") }
-        TextButton(
-            onClick = { confirmDelete = true },
-            colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
-            modifier = Modifier.fillMaxWidth(),
-        ) { Text("Konto löschen") }
     }
 
     if (confirmDelete) {

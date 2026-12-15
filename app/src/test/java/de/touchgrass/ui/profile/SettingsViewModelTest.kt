@@ -11,6 +11,7 @@ import de.touchgrass.testing.FakeTokenStore
 import de.touchgrass.testing.MainDispatcherRule
 import de.touchgrass.testing.httpError
 import de.touchgrass.testing.testUser
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -45,30 +46,6 @@ class SettingsViewModelTest {
         assertEquals(78.5, state.saved?.weightKg)
         assertEquals(GoalType.ACTIVITIES, state.goalType)
         assertEquals("4", state.goalTarget)
-    }
-
-    @Test
-    fun `Speichern wandelt Komma in Punkt und Ziel in eine Zahl`() {
-        val api = Api()
-        val viewModel = SettingsViewModel(api, session)
-
-        viewModel.onWeightChange("80,5")
-        viewModel.onGoalTargetChange("200")
-        viewModel.saveProfile()
-
-        assertEquals(UpdateMeRequest(80.5, GoalType.MINUTES, 200), api.sentUpdate)
-        assertEquals("Gespeichert.", viewModel.state.value.message)
-    }
-
-    @Test
-    fun `leeres Gewicht wird nicht mitgeschickt`() {
-        val api = Api()
-        val viewModel = SettingsViewModel(api, session)
-
-        viewModel.saveProfile()
-
-        assertNull(api.sentUpdate?.weightKg)
-        assertEquals(150, api.sentUpdate?.goalTarget)
     }
 
     @Test
@@ -261,5 +238,30 @@ class SettingsViewModelTest {
     fun `Gewicht in der Übersicht`() {
         assertEquals("78,5 kg", weightSummary(78.5))
         assertEquals("Nicht angegeben", weightSummary(null))
+    }
+
+    @Test
+    fun `zweites Speichern während einer laufenden Anfrage schickt nichts`() {
+        val release = CompletableDeferred<Unit>()
+        var calls = 0
+        val api = object : Api() {
+            override suspend fun updateMe(body: UpdateMeRequest): UserDto {
+                calls++
+                release.await()
+                return super.updateMe(body)
+            }
+        }
+        val viewModel = SettingsViewModel(api, session)
+
+        viewModel.onGoalTargetChange("200")
+        viewModel.saveGoal()
+        viewModel.saveGoal()
+
+        assertEquals(1, calls)
+
+        release.complete(Unit)
+
+        assertTrue(viewModel.state.value.done)
+        assertEquals(1, calls)
     }
 }
