@@ -181,24 +181,70 @@ class TimerViewModelTest {
     }
 
     @Test
-    fun `Energiesparmodus erscheint als Hinweis, bleibt in der Pause und verschwindet, wenn das Neuprüfen ihn nicht mehr findet`() {
+    fun `Energiesparmodus öffnet ein Popup, das beim Ausschalten verschwindet und beim Einschalten wiederkommt`() {
         recorder.granted = recorder.granted.copy(batterySaver = true)
         val viewModel = TimerViewModel(recordingApi, FakeTimerStore(), tracks, recorder, clock)
 
         viewModel.onSportChange("RUNNING")
+        assertFalse(viewModel.state.value.batterySaverWarning)
         viewModel.start()
-        assertEquals(listOf(BATTERY_SAVER), viewModel.state.value.hints)
-
-        viewModel.pause()
-        assertEquals(listOf(BATTERY_SAVER), viewModel.state.value.hints)
+        assertTrue(viewModel.state.value.batterySaverWarning)
 
         recorder.granted = recorder.granted.copy(batterySaver = false)
         viewModel.refreshAccess()
-        assertEquals(emptyList<String>(), viewModel.state.value.hints)
+        assertFalse(viewModel.state.value.batterySaverWarning)
 
         recorder.granted = recorder.granted.copy(batterySaver = true)
         viewModel.refreshAccess()
-        assertEquals(listOf(BATTERY_SAVER), viewModel.state.value.hints)
+        assertTrue(viewModel.state.value.batterySaverWarning)
+    }
+
+    @Test
+    fun `ein bestätigtes Popup bleibt weg, bis der Energiesparmodus neu eingeschaltet wird`() {
+        recorder.granted = recorder.granted.copy(batterySaver = true)
+        val viewModel = TimerViewModel(recordingApi, FakeTimerStore(), tracks, recorder, clock)
+        viewModel.onSportChange("RUNNING")
+        viewModel.start()
+
+        viewModel.onBatterySaverSeen()
+        assertFalse(viewModel.state.value.batterySaverWarning)
+        viewModel.refreshAccess()
+        viewModel.pause()
+        viewModel.resume()
+        assertFalse(viewModel.state.value.batterySaverWarning)
+
+        recorder.granted = recorder.granted.copy(batterySaver = false)
+        viewModel.refreshAccess()
+        recorder.granted = recorder.granted.copy(batterySaver = true)
+        viewModel.refreshAccess()
+        assertTrue(viewModel.state.value.batterySaverWarning)
+    }
+
+    @Test
+    fun `die nächste Aufzeichnung zeigt das bestätigte Popup wieder`() {
+        recorder.granted = recorder.granted.copy(batterySaver = true)
+        val store = FakeTimerStore()
+        val viewModel = TimerViewModel(recordingApi, store, tracks, recorder, clock)
+        viewModel.onSportChange("RUNNING")
+        viewModel.start()
+        viewModel.onBatterySaverSeen()
+
+        store.current.value = null
+        tracks.clear()
+        viewModel.start()
+
+        assertTrue(viewModel.state.value.batterySaverWarning)
+    }
+
+    @Test
+    fun `ohne aufgezeichnete Strecke kein Popup zum Energiesparmodus`() {
+        recorder.granted = recorder.granted.copy(batterySaver = true, fineLocation = false)
+        val viewModel = TimerViewModel(recordingApi, FakeTimerStore(), tracks, recorder, clock)
+
+        viewModel.onSportChange("RUNNING")
+        viewModel.start()
+
+        assertFalse(viewModel.state.value.batterySaverWarning)
     }
 
     @Test

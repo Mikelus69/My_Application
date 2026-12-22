@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -113,5 +114,15 @@ fun TimerScreen(viewModel: TimerViewModel, onOpenForm: () -> Unit, onRecordManua
         }
 
         TextButton(onClick = onRecordManually) { Text("Ohne Timer nachtragen") }
+    }
+
+    if (state.batterySaverWarning) {
+        AlertDialog(
+            onDismissRequest = viewModel::onBatterySaverSeen,
+            title = { Text("Energiesparmodus ist an") },
+            text = { Text(BATTERY_SAVER) },
+            confirmButton = { TextButton(onClick = viewModel::onBatterySaverSeen) { Text("OK") } },
+            titleContentColor = MaterialTheme.colorScheme.error,
+        )
     }
 }

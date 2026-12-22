@@ -32,10 +32,12 @@ data class TimerUiState(
     val openForm: Boolean = false,
     val track: Track? = null,
     val access: RecordingAccess = RecordingAccess(),
+    val batterySaverSeen: Boolean = false,
 ) {
     val recordingLabel: String? get() = if (timer != null) null else sports.firstOrNull { it.code == sportCode }?.recordingLabel()
     val parts: RecordingParts? get() = track?.let { recordingParts(it, access) }
     val hints: List<String> get() = track?.let { recordingHints(it, access) }.orEmpty()
+    val batterySaverWarning: Boolean get() = access.batterySaver && !batterySaverSeen && parts?.route == true
 }
 
 class TimerViewModel(
@@ -81,14 +83,19 @@ class TimerViewModel(
         return recordingPermissions(current.sports.firstOrNull { it.code == current.sportCode }, recorder.access().stepCounter, sdkInt)
     }
 
-    fun refreshAccess() = _state.update { it.copy(access = recorder.access()) }
+    fun refreshAccess() {
+        val access = recorder.access()
+        _state.update { it.copy(access = access, batterySaverSeen = it.batterySaverSeen && access.batterySaver) }
+    }
+
+    fun onBatterySaverSeen() = _state.update { it.copy(batterySaverSeen = true) }
 
     fun start() {
         val current = _state.value
         if (current.timer != null) return
         val sportCode = current.sportCode ?: return _state.update { it.copy(error = "Bitte eine Sportart wählen.") }
         val recordingSport = current.sports.firstOrNull { it.code == sportCode }?.takeIf { it.tracksRoute || it.countsSteps }
-        _state.update { it.copy(access = recorder.access()) }
+        _state.update { it.copy(access = recorder.access(), batterySaverSeen = false) }
         if (recordingSport != null) {
             tracks.start(Track(sportLabel = recordingSport.label(), tracksRoute = recordingSport.tracksRoute, countsSteps = recordingSport.countsSteps))
         } else {
@@ -111,7 +118,7 @@ class TimerViewModel(
     fun resume() {
         if (stopping) return
         val timer = _state.value.timer?.resume(clock.instant()) ?: return
-        _state.update { it.copy(access = recorder.access()) }
+        refreshAccess()
         tracks.update(Track::resume)
         viewModelScope.launch {
             timerStore.save(timer)
