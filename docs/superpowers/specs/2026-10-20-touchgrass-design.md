@@ -467,6 +467,11 @@ Alle Screens wechseln sofort, ohne Überblendung: zwischen den Tabs, zu Untersei
 - Nach Wahl der Sportart steht vor dem Start, was aufgezeichnet wird: „📍 Strecke und 👟 Schritte werden aufgezeichnet“, „📍 Strecke wird aufgezeichnet“ oder „👟 Schritte werden aufgezeichnet“, sonst nichts. Während der Aufzeichnung stehen unter der Zeit „📍 2,43 km“ und „👟 3.120 Schritte“, vor dem ersten Wert „📍 0,00 km“ und „👟 0 Schritte“. In der Pause stehen sie still. Darunter erscheinen bei Bedarf die Hinweise aus „Strecke und Schritte“.
 - Link „Ohne Timer nachtragen“ öffnet das Formular leer.
 - Läuft der Timer, zeigt der ➕-Tab die laufende Zeit an.
+- Ein Griff mit Pfeil sitzt mittig über der Tab-Leiste. Antippen oder Hochziehen schiebt den Verlauf über den Timer, derselbe Griff sitzt dann oben und schließt ihn wieder, ebenso „Zurück“. Der Timer läuft dabei weiter. Ein Tipp auf einen Tab oder auf die Benachrichtigung schließt den Verlauf.
+
+**Verlauf**
+
+Liste mit Filtern (Sportart-Auswahl mit „Alle Sportarten“, Zeitraum), Aktivitäten mit Foto haben links ein kleines quadratisches Vorschaubild. Die Zusammenfassung nennt eine Distanz mit einer Nachkommastelle, Schritte nicht: „45 min · 2,4 km · ~480 kcal · 75 Punkte“. Tippen öffnet die Details mit dem Foto, unbeschnitten in einem Rahmen 4:3 über die volle Breite, darunter bei einer Strecke die starre Karte mit der Strecke. Nach „… Minuten“ stehen dann Distanz und Schritte („2,43 km“, „3.120 Schritte“). Dort gibt es „Foto hinzufügen“, mit Foto „Foto ändern“ und „Foto entfernen“ (Rückfrage „Foto entfernen?“ mit „Entfernen“ und „Abbrechen“), außerdem Löschen mit Rückfrage. Wartet noch ein Foto auf das Hochladen, steht dort zusätzlich „Foto erneut hochladen“. Das wartende Foto zeigen die Details nicht an. Ein neues Foto ersetzt es, „Foto entfernen“ betrifft nur das Foto auf dem Server. Löschen der Aktivität auf demselben Handy löscht auch das wartende Foto, wenn man in den Details die Antwort des Servers abwartet.
 
 **Timer-Logik (nur App)**
 
@@ -501,11 +506,10 @@ Drei Tabs:
 
 ### 👤 Profil
 
-Kopf mit Benutzername und den Zahlen dieser Woche, darunter vier Einträge:
+Kopf mit Benutzername und den Zahlen dieser Woche, darunter drei Einträge:
 
 - **Freunde:** Anfragen senden, annehmen und ablehnen, Freundschaften beenden. Bei offenen Anfragen steht ihre Zahl unter dem Eintrag.
 - **Statistik:** die Zahlen der laufenden Woche als Text, dazu fünf Säulendiagramme mit Vico (Minuten pro Woche, Aktivitäten je Sportart, kcal pro Monat, Kilometer pro Woche mit einer Nachkommastelle, Schritte pro Woche; die Wochen wie bei den Minuten mit „KW nn“). Ohne Strecken bzw. Schritte steht dort „Noch keine Strecken.“ bzw. „Noch keine Schritte.“
-- **Verlauf:** Liste mit Filtern (Sportart-Auswahl mit „Alle Sportarten“, Zeitraum), Aktivitäten mit Foto haben links ein kleines quadratisches Vorschaubild. Die Zusammenfassung nennt eine Distanz mit einer Nachkommastelle, Schritte nicht: „45 min · 2,4 km · ~480 kcal · 75 Punkte“. Tippen öffnet die Details mit dem Foto, unbeschnitten in einem Rahmen 4:3 über die volle Breite, darunter bei einer Strecke die starre Karte mit der Strecke. Nach „… Minuten“ stehen dann Distanz und Schritte („2,43 km“, „3.120 Schritte“). Dort gibt es „Foto hinzufügen“, mit Foto „Foto ändern“ und „Foto entfernen“ (Rückfrage „Foto entfernen?“ mit „Entfernen“ und „Abbrechen“), außerdem Löschen mit Rückfrage. Wartet noch ein Foto auf das Hochladen, steht dort zusätzlich „Foto erneut hochladen“. Das wartende Foto zeigen die Details nicht an. Ein neues Foto ersetzt es, „Foto entfernen“ betrifft nur das Foto auf dem Server. Löschen der Aktivität auf demselben Handy löscht auch das wartende Foto, wenn man in den Details die Antwort des Servers abwartet.
 - **Einstellungen:** eine Übersicht ohne Emojis mit den Abschnitten „Training“ (Wochenziel und Körpergewicht mit dem gespeicherten Wert, etwa „150 Minuten pro Woche“ und „78,5 kg“ oder „Nicht angegeben“) und „Konto“ (Passwort ändern, Abmelden), darunter mit Abstand „Konto löschen“ mit Rückfrage. Wochenziel, Körpergewicht und Passwort ändert man auf je einer eigenen Unterseite mit eigenem Knopf. Nach Erfolg geht es zurück zur Übersicht mit „Gespeichert.“ bzw. „Passwort geändert.“, Fehler bleiben auf der Unterseite. Zurück ohne Speichern verwirft die Eingaben, ein leeres Gewicht ändert nichts.
 
 ### Fotos
@@ -548,7 +552,7 @@ de.touchgrass
 ├── ui/record/      Timer + Formular
 ├── ui/achievements/
 ├── ui/friends/
-├── ui/profile/     Statistik, Verlauf, Einstellungen
+├── ui/profile/     Profil, Einstellungen
 ├── ui/photo/       Fotoauswahl, Verkleinern, Größenberechnung
 ├── AppContainer.kt
 ├── MainActivity.kt

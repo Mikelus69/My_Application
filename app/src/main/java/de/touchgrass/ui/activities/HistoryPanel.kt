@@ -13,6 +13,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -21,6 +22,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.ColorPainter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
@@ -32,12 +34,11 @@ import de.touchgrass.ui.components.LoadingIndicator
 import de.touchgrass.ui.components.SportPicker
 
 @Composable
-fun HistoryScreen(viewModel: HistoryViewModel, onOpen: (Long) -> Unit, onBack: () -> Unit) {
+fun HistoryPanel(viewModel: HistoryViewModel, onOpen: (Long) -> Unit) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     LaunchedEffect(Unit) { viewModel.refresh() }
 
     Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        TextButton(onClick = onBack) { Text("← Zurück") }
         Text("Verlauf", style = MaterialTheme.typography.headlineMedium)
         SportPicker(
             sports = state.sports,
@@ -68,6 +69,7 @@ fun HistoryScreen(viewModel: HistoryViewModel, onOpen: (Long) -> Unit, onBack: (
                             supportingContent = { Text(activity.summary()) },
                             leadingContent = activity.photoUrl()?.let { url -> { PhotoThumbnail(url) } },
                             modifier = Modifier.clickable { onOpen(activity.id) },
+                            colors = ListItemDefaults.colors(containerColor = Color.Transparent),
                         )
                     }
                 }

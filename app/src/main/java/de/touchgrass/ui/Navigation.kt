@@ -14,7 +14,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -35,8 +38,9 @@ import de.touchgrass.ui.achievements.AchievementsScreen
 import de.touchgrass.ui.achievements.AchievementsViewModel
 import de.touchgrass.ui.activities.ActivityDetailScreen
 import de.touchgrass.ui.activities.ActivityDetailViewModel
-import de.touchgrass.ui.activities.HistoryScreen
+import de.touchgrass.ui.activities.HistoryPanel
 import de.touchgrass.ui.activities.HistoryViewModel
+import de.touchgrass.ui.components.PullUpPanel
 import de.touchgrass.ui.friends.FriendsScreen
 import de.touchgrass.ui.friends.FriendsViewModel
 import de.touchgrass.ui.map.MapScreen
@@ -72,7 +76,6 @@ import kotlinx.serialization.Serializable
 @Serializable object WeightRoute
 @Serializable object PasswordRoute
 @Serializable object StatsRoute
-@Serializable object HistoryRoute
 @Serializable data class ActivityDetailRoute(val id: Long)
 
 private data class Tab<T : Any>(val route: T, val emoji: String, val label: String)
@@ -103,9 +106,12 @@ fun TouchGrassNavigation(container: AppContainer, openTimer: Boolean = false, on
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = backStackEntry?.destination
+    // Liegt hier und nicht im Timer, damit ein Tipp auf einen Tab oder die Benachrichtigung immer den Timer ohne Verlauf zeigt.
+    var historyOpen by rememberSaveable { mutableStateOf(false) }
     // Ein Tipp auf die Benachrichtigung wirkt wie ein Tipp auf „➕ Aktivität“ und nimmt dort alles über dem Timer vom Stapel.
     LaunchedEffect(openTimer) {
         if (openTimer) {
+            historyOpen = false
             navController.navigate(RecordGraph) {
                 popUpTo(navController.graph.findStartDestination().id) { saveState = true }
                 launchSingleTop = true
@@ -123,6 +129,7 @@ fun TouchGrassNavigation(container: AppContainer, openTimer: Boolean = false, on
                     NavigationBarItem(
                         selected = currentDestination?.hierarchy?.any { it.hasRoute(tab.route::class) } == true,
                         onClick = {
+                            historyOpen = false
                             navController.navigate(tab.route) {
                                 popUpTo(navController.graph.findStartDestination().id) { saveState = true }
                                 launchSingleTop = true
@@ -151,10 +158,30 @@ fun TouchGrassNavigation(container: AppContainer, openTimer: Boolean = false, on
             }
             navigation<RecordGraph>(startDestination = TimerRoute) {
                 screen<TimerRoute> {
-                    TimerScreen(
-                        viewModel = viewModel { TimerViewModel(container.api, container.timerStore, container.trackStore, container.recorder) },
-                        onOpenForm = { navController.navigate(RecordFormRoute(fromTimer = true)) },
-                        onRecordManually = { navController.navigate(RecordFormRoute(fromTimer = false)) },
+                    PullUpPanel(
+                        open = historyOpen,
+                        onOpenChange = { historyOpen = it },
+                        openLabel = "Verlauf öffnen",
+                        closeLabel = "Verlauf schließen",
+                        panel = {
+                            HistoryPanel(
+                                viewModel = viewModel { HistoryViewModel(container.api) },
+                                onOpen = { id -> navController.navigate(ActivityDetailRoute(id)) },
+                            )
+                        },
+                    ) {
+                        TimerScreen(
+                            viewModel = viewModel { TimerViewModel(container.api, container.timerStore, container.trackStore, container.recorder) },
+                            onOpenForm = { navController.navigate(RecordFormRoute(fromTimer = true)) },
+                            onRecordManually = { navController.navigate(RecordFormRoute(fromTimer = false)) },
+                        )
+                    }
+                }
+                screen<ActivityDetailRoute> { entry ->
+                    val id = entry.toRoute<ActivityDetailRoute>().id
+                    ActivityDetailScreen(
+                        viewModel = viewModel { ActivityDetailViewModel(container.api, id, container.photoPreparer, container.pendingPhotos) },
+                        onBack = { navController.popBackStack() },
                     )
                 }
                 screen<RecordFormRoute> { entry ->
@@ -184,7 +211,6 @@ fun TouchGrassNavigation(container: AppContainer, openTimer: Boolean = false, on
                         viewModel = viewModel { ProfileViewModel(container.api) },
                         onOpenFriends = { navController.navigate(FriendsRoute) },
                         onOpenStats = { navController.navigate(StatsRoute) },
-                        onOpenHistory = { navController.navigate(HistoryRoute) },
                         onOpenSettings = { navController.navigate(SettingsGraph) },
                         extra = { ServerStatusCard(container.api) },
                     )
@@ -229,20 +255,6 @@ fun TouchGrassNavigation(container: AppContainer, openTimer: Boolean = false, on
                             onBack = { navController.popBackStack() },
                         )
                     }
-                }
-                screen<HistoryRoute> {
-                    HistoryScreen(
-                        viewModel = viewModel { HistoryViewModel(container.api) },
-                        onOpen = { id -> navController.navigate(ActivityDetailRoute(id)) },
-                        onBack = { navController.popBackStack() },
-                    )
-                }
-                screen<ActivityDetailRoute> { entry ->
-                    val id = entry.toRoute<ActivityDetailRoute>().id
-                    ActivityDetailScreen(
-                        viewModel = viewModel { ActivityDetailViewModel(container.api, id, container.photoPreparer, container.pendingPhotos) },
-                        onBack = { navController.popBackStack() },
-                    )
                 }
             }
         }

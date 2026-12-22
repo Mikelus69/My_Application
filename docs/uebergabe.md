@@ -23,9 +23,10 @@ Abzugeben sind die laufende App, eine Projektdokumentation und eine Präsentatio
 - **Gebaut, erst kurz auf einem Handy getestet:** Strecke und Schritte (M9), zusammengeführt mit Michaels Änderung vom 01.12.: Screens laden ihre Daten gleichzeitig, die Sportarten einmal pro Start.
 - **Gebaut, noch nicht auf den Handys getestet:** als Nachtrag zu M9 ein Hinweis im Timer, wenn der Energiesparmodus den Standort einschränkt, seit dem 22.12. als Popup. Laut einer Messung am 09.12. auf dem A34 war der Energiesparmodus die Ursache der ungenauen Strecke.
 - **Gebaut, im Emulator geprüft:** Die Einstellungen sind eine Übersicht mit Unterseiten für Wochenziel, Körpergewicht und Passwort.
+- **Gebaut, im Emulator geprüft:** Der Verlauf liegt seit dem 22.12. im Tab „➕ Aktivität“ statt im Profil und lässt sich dort über einen Griff mit Pfeil hochziehen.
 - **Zwischen Freunden und Fotos dazugekommen:** Sportart-Auswahl mit Live-Suche, 25 Sportarten, Health-Check mit laufendem Commit, Tests der Wochengrenzen, App-Farben aus dem Logo. Michaels Speichern einer Aktivität in einer Transaktion vom 24.11. ist seit dem 08.12. per Pull Request in `master`.
 - **Begonnen:** die Projektdokumentation für die Berufsschule und die Präsentation, deren Konzept und Folien stehen.
-- **Tests:** 161 im Backend und 227 in der App, alle grün.
+- **Tests:** 161 im Backend und 230 in der App, alle grün.
 
 ## Erledigt
 

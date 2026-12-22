@@ -25,7 +25,6 @@ fun ProfileScreen(
     viewModel: ProfileViewModel,
     onOpenFriends: () -> Unit,
     onOpenStats: () -> Unit,
-    onOpenHistory: () -> Unit,
     onOpenSettings: () -> Unit,
     extra: @Composable () -> Unit = {},
 ) {
@@ -61,10 +60,6 @@ fun ProfileScreen(
         ListItem(
             headlineContent = { Text("📊 Statistik") },
             modifier = Modifier.clickable(onClick = onOpenStats),
-        )
-        ListItem(
-            headlineContent = { Text("📜 Verlauf") },
-            modifier = Modifier.clickable(onClick = onOpenHistory),
         )
         ListItem(
             headlineContent = { Text("⚙️ Einstellungen") },
